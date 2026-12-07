@@ -1,0 +1,1233 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#073a24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Invisibles">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="fond.jpg" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Les Invisibles du Showroom</title>
+<style>
+:root{--v0:#04261a;--v1:#073a24;--v2:#0c5232;--v3:#13703f;--or:#f4c64f;--or2:#c9962b;--rouge:#d3202f;--rouge2:#9c1220;--creme:#fcf3e1;--creme2:#f2e2c3;--encre:#12301f;--gris:#6b7a6e;--filet:#e6d6b4;--serif:"Playfair Display",Georgia,"Times New Roman",serif;--script:"Dancing Script","Brush Script MT",cursive}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+html,body{height:100%}
+body{font:1rem/1.5 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--creme);background:var(--v0);overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 12% 8%,#f4c64f26,transparent 70%),radial-gradient(50% 40% at 92% 28%,#d3202f1c,transparent 70%),radial-gradient(70% 50% at 50% 105%,#f4c64f1f,transparent 70%),linear-gradient(#0b4f30,#04261a)}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+#app{height:100dvh}
+.i{display:inline-flex}
+.i svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico svg{width:22px;height:22px}
+.deco{display:inline-block;line-height:0}
+.deco svg{width:100%;height:100%;display:block}
+
+/* Guirlande */
+.lum{position:fixed;top:0;left:0;right:0;height:30px;display:flex;justify-content:space-around;pointer-events:none;z-index:6}
+.lum::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#f4c64f55}
+.lum span{width:8px;height:12px;margin-top:calc(4px + var(--y));border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:currentColor;box-shadow:0 0 12px 2px currentColor;animation:twinkle 2.2s ease-in-out infinite}
+
+/* Titres */
+.tt{font-style:italic;font-weight:800;font-size:clamp(2.6rem,9vw,4.4rem);line-height:1;color:var(--creme);text-shadow:0 4px 18px #0008}
+.ts{display:inline-block;font-family:var(--script);font-style:normal;font-weight:700;font-size:clamp(1.9rem,6.2vw,3rem);line-height:1.1;color:var(--or);text-shadow:0 3px 12px #0008;position:relative}
+.ts::after{content:"";position:absolute;left:4%;right:-4%;bottom:-2px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--or),transparent)}
+
+/* Champs et boutons */
+input{width:100%;padding:14px 18px;border:2px solid transparent;border-radius:999px;background:var(--creme);color:var(--encre);outline:none;transition:border-color .2s,box-shadow .2s}
+input::placeholder{color:#8d8a78}
+input:focus{border-color:var(--or);box-shadow:0 0 0 4px #f4c64f33}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#e5303d,#b5121f);color:#fff;border:0;border-radius:999px;padding:14px 22px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px #d3202f55,inset 0 1px 0 #ffffff55;transition:transform .15s,filter .2s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:brille 4.5s ease-in-out infinite}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+.btn.clair{background:transparent;color:var(--or);border:2px solid var(--or);box-shadow:none}
+.btn.clair::after{display:none}
+.btn.or{background:linear-gradient(#ffd96b,#e0a82e);color:#3a2600;box-shadow:0 8px 20px #f4c64f44,inset 0 1px 0 #fff9;animation:lueur 1.8s infinite}
+.err{color:#ffb4ba;font-size:.9rem;font-weight:700}.err:empty{display:none}
+
+/* Cadre de l'app */
+.shell{height:100%;display:grid;grid-template-rows:auto 1fr auto;max-width:80rem;margin:0 auto}
+.side{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(30px + env(safe-area-inset-top)) 16px 8px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .lg{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(#ffd96b,#e0a82e);color:#3a2600;box-shadow:0 4px 14px #0006}
+.bt{display:flex;flex-direction:column;line-height:1}
+.bt b{font-family:var(--serif);font-style:italic;font-weight:800;font-size:1.3rem;color:var(--creme)}
+.bt small{font-family:var(--script);font-weight:700;font-size:1.1rem;color:var(--or)}
+.moi{display:flex;align-items:center;gap:10px;font-size:.9rem;font-weight:700;color:var(--creme2)}
+.moi button{display:inline-flex;align-items:center;gap:6px;background:#ffffff14;border:1px solid #f4c64f66;border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--creme)}
+.moi button:hover{background:#ffffff26}
+.main{min-height:0;overflow:auto;display:flex;flex-direction:column;overscroll-behavior:contain}
+.tabs{display:flex;background:#052e1bf7;border-top:1px solid #f4c64f45;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{position:relative;flex:1;background:none;border:0;padding:10px 2px 14px;color:#bcd3c3;font-size:.75rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:color .2s}
+.tabs button.actif{color:#ff5a63;font-weight:800}
+.tabs button.actif::after{content:"";position:absolute;bottom:5px;width:22px;height:3px;border-radius:3px;background:var(--rouge)}
+.ico{display:inline-flex;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.actif .ico{transform:translateY(-2px) scale(1.15)}
+.nouveau .ico{position:relative}
+.nouveau .ico::after{content:"";position:absolute;top:-2px;right:-6px;width:11px;height:11px;border-radius:50%;background:var(--rouge);border:2px solid #052e1b;animation:pouls 1.6s infinite}
+.page{width:100%;max-width:56rem;margin:0 auto;padding:12px 16px 32px}
+
+/* Entrées animées */
+.entre{animation:monte .55s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i,0) * 80ms)}
+
+/* Cartes */
+.carte{background:var(--creme);color:var(--encre);border-radius:24px;padding:22px;box-shadow:0 14px 34px #0007,inset 0 0 0 1px #f4c64f66}
+
+/* Accueil */
+.home{display:grid;gap:16px;grid-template-columns:1fr}
+.hero{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;padding:6px 0 4px}
+.hero-t{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bienv{margin-top:4px;font-weight:800;font-size:1.05rem;color:var(--creme)}
+.t1{width:clamp(44px,12vw,76px);height:clamp(54px,15vw,95px);animation:flotte 4s ease-in-out infinite}
+.t2{width:clamp(44px,11vw,70px);height:clamp(44px,11vw,70px);animation:flotte 3.2s ease-in-out infinite .6s}
+.revele{display:flex;flex-direction:column;gap:14px}
+.rh{display:flex;align-items:center;gap:14px;text-align:left}
+.rg{width:60px;height:60px;flex:none;animation:flotte 3s ease-in-out infinite}
+.revele .intro{font-family:var(--serif);font-weight:800;font-size:1.25rem;color:var(--encre);line-height:1.2}
+.revele .date{font-size:.9rem;color:var(--gris);font-weight:600}
+.revele .pause{text-align:center;color:var(--gris);font-weight:600}
+.compteur{display:flex;gap:10px;width:100%}
+.box{flex:1;background:var(--creme2);border-radius:16px;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:inset 0 0 0 1px #c9962b55}
+.box b{font-family:var(--serif);font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;color:var(--encre);line-height:1.1;font-variant-numeric:tabular-nums}
+.box span{font-size:.75rem;font-weight:800;color:var(--gris)}
+.box:last-child b{animation:tic 1s infinite}
+.revele .btn{width:100%}
+.fete{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--serif);font-style:italic;font-weight:800;font-size:1.6rem;color:var(--rouge);animation:flotte 1.6s ease-in-out infinite}
+.mot{border-left:6px solid var(--or2)}
+.poeme{font-style:italic;font-size:clamp(1.05rem,2.3vw,1.2rem);line-height:1.7;display:flex;flex-direction:column;gap:8px}
+.annonce{display:flex;flex-direction:column;gap:8px;border-left:6px solid var(--rouge)}
+.annonce .ent{display:flex;align-items:center;gap:8px;color:var(--rouge);font-weight:800}
+.annonce small{color:var(--gris)}
+
+/* Discussion */
+.chat{flex:1;min-height:0;width:100%;max-width:56rem;margin:0 auto;display:flex;flex-direction:column}
+.titre{padding:14px 18px;background:#052e1bcc;border-bottom:1px solid #f4c64f40}
+.titre h2{font-size:clamp(1.25rem,3vw,1.6rem);font-style:italic;color:var(--creme)}
+.titre small{display:block;color:#bcd3c3;font-size:.8rem;margin-top:2px}
+.titre .btn{width:100%;margin-top:12px}
+.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.vide{display:flex;flex-direction:column;align-items:center;gap:10px;margin:auto;color:var(--creme2);text-align:center;padding:20px}
+.vide .i svg{width:44px;height:44px;color:var(--or)}
+.bulle{max-width:min(78%,32rem);padding:10px 15px;border-radius:20px 20px 20px 6px;line-height:1.45;word-break:break-word;background:var(--creme);color:var(--encre);align-self:flex-start;animation:pop .25s both;transform-origin:bottom left;box-shadow:0 4px 12px #0004}
+.bulle.moi{background:#d8f5bf;color:var(--encre);font-size:1rem;font-weight:400;gap:2px 10px;border-radius:20px 20px 6px 20px;align-self:flex-end;transform-origin:bottom right}
+.saisie{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #f4c64f40;background:#052e1bcc}
+.saisie .btn{padding:0 22px}
+.liste{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));padding:16px}
+.liste .btn{background:var(--creme);color:var(--encre);box-shadow:inset 0 0 0 2px #f4c64f88;justify-content:flex-start;text-align:left}
+.liste .btn::after{display:none}
+.liste .btn:hover{background:#fff}
+
+/* Organisateur */
+.orga{display:grid;gap:16px;grid-template-columns:1fr}
+.orga .carte{display:flex;flex-direction:column;gap:12px}
+.orga h3{font-size:1.2rem;font-style:italic}
+.orga input{background:#fff;border:2px solid var(--filet)}
+.ligne{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--creme2);border-radius:12px;font-size:.95rem}
+.ligne span:last-child{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.ok{color:var(--v3)}.att{color:var(--gris)}
+.orga .btn.clair{color:var(--rouge);border-color:var(--rouge)}
+
+/* Connexion */
+.login{height:100%;overflow:auto;display:flex;overscroll-behavior:contain}
+.login-in{width:100%;max-width:70rem;margin:auto;padding:calc(34px + env(safe-area-inset-top)) 16px 28px;display:grid;gap:16px;align-items:center}
+.photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    border: 4px solid var(--creme);
+    box-shadow: 0 20px 50px #000a, 0 0 0 2px #f4c64f88;
+    aspect-ratio: 4/3;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    background: var(--v2);
+}
+
+.photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: var(--v2);
+}
+
+.photo-ov {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 70px 16px 18px;
+    text-align: center;
+    background: linear-gradient(transparent, #04261ad9 55%, #04261af2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.formulaire{position:relative;overflow:hidden;background:#052e1bd9;border-radius:28px;padding:24px 22px 46px;display:flex;flex-direction:column;gap:14px;text-align:center;box-shadow:0 20px 50px #0008,inset 0 0 0 1px #f4c64f66}
+.acc{font-weight:700;color:var(--creme)}
+.aide{font-size:.85rem;color:#bcd3c3}
+.champ{position:relative}
+.champ .i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--v3)}
+.champ input{padding-left:48px}
+.g1,.g2{position:absolute;bottom:-4px;opacity:.95;pointer-events:none}
+.g1{left:-6px;width:56px;height:56px;transform:rotate(-8deg)}
+.g2{right:-4px;width:50px;height:62px}
+.formulaire>*:not(.deco){position:relative;z-index:1}
+@media (min-width:900px){.login-in{grid-template-columns:1.25fr 1fr;gap:40px;padding:50px 40px}.photo{aspect-ratio:auto;max-height:none;height:min(78vh,44rem)}.formulaire{padding:36px 32px 40px}}
+
+/* Composants communs */
+.icobtn{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#ffffff14;border:1px solid #f4c64f55;color:var(--creme);cursor:pointer;transition:background .2s,transform .15s}
+.icobtn:hover{background:#ffffff26}
+.icobtn:active{transform:scale(.92)}
+.pousse{margin-left:auto}
+.bell.nouveau{position:relative}
+.bell.nouveau::after{content:"";position:absolute;top:8px;right:10px;width:11px;height:11px;border-radius:50%;background:var(--rouge);border:2px solid var(--v1);animation:pouls 1.6s infinite}
+.pt{display:inline-block;flex:none;width:11px;height:11px;border-radius:50%;background:var(--rouge);box-shadow:0 0 0 3px #d3202f33}
+.btn .pt{background:#fff;box-shadow:0 0 0 3px #ffffff55}
+.rond{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;color:#fff;background:#6b7a6e}
+.rond.rouge{background:linear-gradient(#e5303d,#b5121f)}
+.rond.vert{background:linear-gradient(#1a8a4b,#0f6a37)}
+.rond.or{background:linear-gradient(#ffd96b,#e0a82e);color:#3a2600}
+.av{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(#ffd96b,#e0a82e);color:#3a2600;font-family:var(--serif);font-weight:800;font-size:1.2rem;box-shadow:0 0 0 2px #fcf3e1}
+.entete{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.entete h2{font-style:italic;font-size:clamp(1.5rem,4vw,2rem);color:var(--creme)}
+.rang{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--encre)}
+button.carte{border:0;cursor:pointer;transition:transform .15s}
+button.carte:active{transform:scale(.985)}
+.nt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.nt b{font-size:1rem}
+.nt span{font-size:.9rem;color:var(--gris)}
+.nt small{font-size:.75rem;color:var(--gris);margin-top:2px}
+.rang>.i:last-child{color:var(--gris)}
+.colonne{display:flex;flex-direction:column;gap:12px}
+.texte{line-height:1.6}.texte.gris{color:var(--gris)}
+textarea{width:100%;padding:14px 18px;border:2px solid var(--filet);border-radius:20px;background:#fff;color:var(--encre);outline:none;resize:vertical}
+textarea:focus{border-color:var(--or);box-shadow:0 0 0 4px #f4c64f33}
+.btn.vert{background:linear-gradient(#0f6a3c,#0a4a2c);color:var(--creme);border:2px solid var(--or);box-shadow:none}
+.deco.mini{width:44px;height:54px;flex:none}
+.plus,.hub{display:grid;gap:14px;grid-template-columns:1fr}
+.profil{cursor:default}
+.notifs{display:flex;flex-direction:column;gap:12px}
+.notif{padding:16px 18px}
+.regles{list-style:none;display:flex;flex-direction:column;gap:16px;padding:0}
+.regles li{display:flex;gap:14px;align-items:flex-start}
+.regles b{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(#e5303d,#b5121f);color:#fff;font-family:var(--serif)}
+.regles span{padding-top:4px}
+
+/* Accueil des discussions */
+.invisible{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.invisible .btn{width:100%}
+.deco.big{width:104px;height:104px;animation:flotte 3.4s ease-in-out infinite}
+.kicker{font-family:var(--serif);font-style:italic;font-weight:800;font-size:1.5rem}
+.pastille{display:inline-flex;align-items:center;gap:10px;width:100%;justify-content:center;padding:14px 22px;border-radius:999px;background:var(--creme2);box-shadow:inset 0 0 0 2px #c9962b88;font-family:var(--serif);font-weight:800;font-size:1.7rem;color:var(--encre)}
+.pastille.mystere{letter-spacing:.15em;color:var(--gris)}
+.expl{color:var(--gris);line-height:1.5}
+.pause{color:var(--gris);font-weight:600}
+
+/* Discussion : en-tête et saisie */
+.titre{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)*0) 14px}
+.ti{min-width:0}
+.ti h2{font-size:1.15rem;font-style:italic;color:var(--creme);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bulle{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 10px}
+.bulle .h{margin-left:auto;font-size:.7rem;color:#6b7a6e;display:inline-flex;gap:4px;align-items:center}
+.bulle .tk{font-style:normal;color:#13703f;letter-spacing:-2px}
+.saisie input{flex:1}
+.saisie .btn.env{flex:none;width:48px;height:48px;padding:0;border-radius:50%;background:linear-gradient(#1a8a4b,#0f6a37);box-shadow:0 6px 16px #0006,inset 0 1px 0 #ffffff55}
+.saisie .btn.env::after{display:none}
+
+@media (min-width:1000px){.hub{grid-template-columns:1fr 1fr;align-items:start}.plus{max-width:34rem}.rules{grid-column:1/-1}}
+
+/* Souhaits, tiroir, organisateur */
+.tl{display:flex;align-items:center;gap:10px;min-width:0}
+.souhaits{display:flex;flex-direction:column;gap:8px}
+.souhait{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--creme2);border-radius:14px}
+.etoile{display:inline-flex;color:var(--rouge)}
+.st{flex:1;min-width:0;word-break:break-word}
+.icobtn.mini{width:34px;height:34px;background:#0000000f;border-color:#c9962b77;color:var(--encre)}
+.ajout{display:flex;gap:8px}
+.btn.env2{flex:none;width:48px;height:48px;padding:0;border-radius:50%;background:linear-gradient(#1a8a4b,#0f6a37)}
+.btn.env2::after{display:none}
+.btn.clair.vertc{color:var(--v3);border-color:var(--v3)}
+.ligne{align-items:center}
+.ligne .nom{flex:1}
+.drawer-bg{position:fixed;inset:0;z-index:140;background:#000a;opacity:0;transition:opacity .3s}
+.drawer-bg.open{opacity:1}
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:150;width:min(84vw,20rem);display:flex;flex-direction:column;gap:18px;padding:calc(30px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(#073a24,#04261a);border-right:1px solid #f4c64f66;box-shadow:12px 0 40px #000a;transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.drawer.open{transform:none}
+.drawer-t{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.drawer nav{display:flex;flex-direction:column;gap:4px;flex:1;overflow:auto}
+.drawer nav button{display:flex;align-items:center;gap:14px;background:none;border:0;border-radius:14px;padding:13px 14px;color:var(--creme);font-weight:700;cursor:pointer;text-align:left}
+.drawer nav button:hover,.drawer nav button:active{background:#ffffff1a}
+.drawer-b{display:flex;flex-direction:column;gap:12px;color:var(--creme2);font-weight:700}
+@media (min-width:1000px){.drawer,.drawer-bg{display:none}}
+
+/* Neige, toast, révélation */
+#neige{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5;contain:layout paint}
+#neige span{position:absolute;top:-20px;border-radius:50%;background:#fff;will-change:transform;animation:chute linear infinite}
+.toast{position:fixed;top:calc(40px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:200;background:linear-gradient(#ffd96b,#e0a82e);color:#3a2600;font-weight:800;padding:12px 20px;border-radius:30px;box-shadow:0 8px 30px #0008;animation:descend .4s both;max-width:90vw;text-align:center}
+.rv{position:fixed;inset:0;z-index:100;color:var(--creme);background:radial-gradient(circle at 50% 38%,#0f6a3c,#04261a 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:24px;overflow:hidden}
+.rv>*:not(.rv-rays){position:relative}
+.rv-rays{position:absolute;left:50%;top:40%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(#f4c64f30 0 7deg,transparent 7deg 20deg);-webkit-mask-image:radial-gradient(circle,#000,transparent 55%);mask-image:radial-gradient(circle,#000,transparent 55%);animation:tourne 40s linear infinite;will-change:transform}
+.rv-g{width:clamp(90px,22vw,150px);height:clamp(90px,22vw,150px);animation:rebond 1.4s ease-in-out infinite}
+.rv-attente{font-family:var(--serif);font-style:italic;font-weight:800;font-size:clamp(1.6rem,4vw,2.3rem);animation:fondu 1s both}
+.rv-points{font-size:1.5rem;letter-spacing:8px;color:var(--or);animation:clignote 1s infinite}
+.rv-nom{font-family:var(--serif);font-style:italic;color:var(--or);font-size:clamp(3rem,12vw,7rem);font-weight:800;opacity:0;transform:scale(.2) rotate(-8deg);transition:all .9s cubic-bezier(.2,1.4,.4,1);text-shadow:0 8px 40px #000a;word-break:break-word;line-height:1.05}
+.rv.go .rv-nom{opacity:1;transform:none}
+.rv.go .rv-points,.rv.go .rv-g{display:none}
+.rv-fermer{opacity:0;pointer-events:none;transition:opacity .6s .9s;width:70%;max-width:280px}
+.rv.go .rv-fermer{opacity:1;pointer-events:auto}
+.confetti{position:absolute;top:-16px;width:9px;height:14px;animation:confetti linear forwards}
+
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes monte{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes rebond{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.06)}}
+@keyframes twinkle{50%{opacity:.3}}
+@keyframes tic{0%{transform:scale(1.14);color:var(--rouge)}100%{transform:none}}
+@keyframes brille{0%,60%{left:-60%}100%{left:130%}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes pouls{50%{transform:scale(1.3)}}
+@keyframes lueur{0%,100%{box-shadow:0 8px 20px #f4c64f44,0 0 0 0 #f4c64f77}50%{box-shadow:0 8px 20px #f4c64f44,0 0 0 10px #f4c64f00}}
+@keyframes chute{from{transform:translate3d(0,-10vh,0)}to{transform:translate3d(var(--d),112vh,0)}}
+@keyframes fondu{from{opacity:0}to{opacity:1}}
+@keyframes clignote{50%{opacity:.2}}
+@keyframes descend{from{opacity:0;transform:translate(-50%,-20px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes confetti{to{transform:translate(var(--d),108vh) rotate(var(--r))}}
+
+/* Tablette */
+@media (min-width:700px){
+  .page{padding:20px 28px 40px}
+  .carte{padding:28px 30px}
+  .msgs{padding:20px 24px}
+  .saisie{padding-left:24px;padding-right:24px}
+  .top{padding-left:28px;padding-right:28px}
+}
+/* Ordinateur : menu latéral */
+@media (min-width:1000px){
+  .shell{grid-template-columns:17rem 1fr;grid-template-rows:100%}
+  .top,.tabs{display:none}
+  .side{display:flex;flex-direction:column;gap:26px;padding:48px 20px 28px;background:linear-gradient(#073a24f2,#04261af2);border-right:1px solid #f4c64f45}
+  .side nav{display:flex;flex-direction:column;gap:6px;flex:1}
+  .side nav button{position:relative;display:flex;align-items:center;gap:12px;background:none;border:0;border-radius:16px;padding:13px 14px;color:#cfe3d3;font-weight:700;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+  .side nav button:hover{background:#ffffff14;color:#fff}
+  .side nav button.actif{background:var(--creme);color:var(--rouge)}
+  .side nav button.actif .ico{transform:scale(1.1)}
+  .side .nouveau .ico::after{border-color:var(--v1)}
+  .side .moi{justify-content:space-between}
+  .home{grid-template-columns:1fr 1fr;align-items:stretch}
+  .hero{grid-column:1/-1;padding:14px 0}
+  .annonce{grid-column:1/-1}
+  .orga{grid-template-columns:1fr 1fr;align-items:start}
+  .orga .large{grid-column:1/-1}
+  .chat{max-width:50rem}
+}
+@media (min-width:1600px){html{font-size:19px}}
+@media (min-width:2200px){html{font-size:24px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#neige{display:none!important}.entre{opacity:1}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const ORGANISATEUR = "Northon";
+
+const MESSAGE = [
+  "Quelque part, dans l'ombre, quelqu'un pense à toi.",
+  "Il prépare une surprise, garde son secret et veille sur toi sans jamais se montrer.",
+  "Écris-lui, devine-le… mais ne le trahis pas.",
+  "Quand le rideau tombera, chacun saura qui a veillé sur lui."
+];
+
+firebase.initializeApp({
+  apiKey: "AIzaSyD_PN3lpBI6_BkSKi2fMN5C_Bi5GZRmiV8",
+  authDomain: "invisibles-showroom.firebaseapp.com",
+  projectId: "invisibles-showroom",
+  appId: "1:209745718393:web:f315ed8143ce45b23f78a8"
+});
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+const root = document.getElementById("app");
+const eventRef = db.collection("config").doc("event");
+
+const state = {
+  user: null, isOrga: false, users: {}, tab: "home", sub: null, seenMe: false, annonces: [], target: undefined, incoming: undefined,
+  revealAt: null, revealOpen: false, passed: false, shown: false, unsubs: [], chatUnsub: null,
+  annonce: null, unread: {}, msgs: {}, watchers: {}
+};
+
+const datePassed = () => state.revealAt !== null && Date.now() >= state.revealAt.getTime();
+
+const remaining = () => {
+  const s = Math.max(0, Math.floor((state.revealAt.getTime() - Date.now()) / 1000));
+  return { cj: Math.floor(s / 86400), ch: Math.floor((s % 86400) / 3600), cm: Math.floor((s % 3600) / 60), cs: s % 60 };
+};
+
+const countdown = () => {
+  if (state.revealOpen) return "C'est la révélation !";
+  if (state.revealAt === null) return "Date de révélation à définir";
+  if (datePassed()) return "Le dévoilement va bientôt commencer…";
+  const r = remaining();
+  return `Révélation dans ${r.cj} j ${r.ch} h ${r.cm} min`;
+};
+
+const dateText = d => {
+  const jour = d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const heure = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  return `${jour.charAt(0).toUpperCase()}${jour.slice(1)} à ${heure}`;
+};
+
+const toLocalInput = d => {
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+};
+
+const nameOf = id => (state.users[id] ? state.users[id].name : "…");
+
+const h = (tag, props = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "class") el.className = v;
+    else el[k] = v;
+  }
+  el.append(...kids.flat());
+  return el;
+};
+
+const emailOf = name =>
+  name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "") + "@invisibles.app";
+
+const errors = {
+  "auth/weak-password": "Le code doit faire 6 caractères minimum",
+  "auth/email-already-in-use": "Code incorrect",
+  "auth/invalid-email": "Prénom invalide"
+};
+
+const P = {
+  "eye-off": '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+  tree: '<path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/>',
+  sliders: '<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  unlock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+  megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  check: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+  logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  chevron: '<polyline points="9 18 15 12 9 6"/>',
+  back: '<polyline points="15 18 9 12 15 6"/>',
+  send: '<line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+  chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>',
+  star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  crown: '<path d="m2 4 3 12h14l3-12-6 7-4-9-4 9-6-7z"/><path d="M5 20h14"/>',
+  info: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/>',
+  pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  x: '<line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/>',
+  menu: '<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
+  arrow: '<line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+  key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>'
+};
+const ic = (n, s) => {
+  const w = document.createElement("span");
+  w.className = "i";
+  w.innerHTML = `<svg viewBox="0 0 24 24" width="${s || 20}" height="${s || 20}" aria-hidden="true">${P[n]}</svg>`;
+  return w;
+};
+const D = {
+  tree: '<svg viewBox="0 0 64 80"><polygon points="32,6 50,32 14,32" fill="#1a8a4b"/><polygon points="32,20 56,52 8,52" fill="#157a41"/><polygon points="32,36 62,70 2,70" fill="#0f6a37"/><rect x="28" y="70" width="8" height="9" fill="#7a4a21"/><polygon points="32,0 34,5 39,5 35,8 37,13 32,10 27,13 29,8 25,5 30,5" fill="#f4c64f"/><circle cx="24" cy="46" r="3" fill="#d3202f"/><circle cx="42" cy="58" r="3" fill="#f4c64f"/><circle cx="20" cy="62" r="3" fill="#f4c64f"/><circle cx="38" cy="30" r="2.5" fill="#d3202f"/></svg>',
+  gift: '<svg viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="32" rx="4" fill="#d3202f"/><rect x="5" y="18" width="54" height="12" rx="4" fill="#e63946"/><rect x="28" y="18" width="8" height="40" fill="#f4c64f"/><path d="M32 18C20 18 14 8 20 6c6-2 11 5 12 12zM32 18c12 0 18-10 12-12-6-2-11 5-12 12z" fill="#f4c64f"/><circle cx="32" cy="18" r="4" fill="#c9962b"/></svg>'
+};
+const deco = (n, cls) => {
+  const w = document.createElement("span");
+  w.className = "deco " + (cls || "");
+  w.innerHTML = D[n];
+  w.setAttribute("aria-hidden", "true");
+  return w;
+};
+const brand = () => h("div", { class: "brand" },
+  h("span", { class: "lg" }, ic("eye-off", 22)),
+  h("span", { class: "bt" }, h("b", {}, "Les Invisibles"), h("small", {}, "du Showroom")));
+
+function toast(text) {
+  const el = h("div", { class: "toast" }, text);
+  document.body.append(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
+/* ---------- Neige et guirlande ---------- */
+const neige = h("div", { id: "neige" });
+for (let i = 0; i < 18; i++) {
+  const t = 3 + Math.random() * 5;
+  const flocon = h("span");
+  flocon.style.cssText = `left:${Math.random() * 100}%;width:${t}px;height:${t}px;animation-duration:${9 + Math.random() * 9}s;animation-delay:${-Math.random() * 15}s;--d:${Math.random() * 80 - 40}px;opacity:${0.35 + Math.random() * 0.5}`;
+  neige.append(flocon);
+}
+const lum = h("div", { class: "lum" });
+lum.setAttribute("aria-hidden", "true");
+["#f4c64f", "#ff4b57", "#fff3c4", "#5fe08f"].forEach((c, k, a) => {
+  for (let i = k; i < 16; i += a.length) {
+    const s = h("span");
+    s.style.cssText = `color:${c};order:${i};animation-delay:${(i % 5) * 0.35}s;--y:${Math.round(Math.sin(i / 15 * Math.PI) * 10)}px`;
+    lum.append(s);
+  }
+});
+document.body.append(lum, neige);
+
+/* ---------- Non lus ---------- */
+const lsGet = k => { try { return Number(localStorage.getItem(k) || 0); } catch { return 0; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, String(v)); } catch {} };
+const threadOf = key => (key === "give" ? (state.target ? state.user.uid : null) : state.incoming);
+
+const hhmm = d => d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+const when = ms => {
+  const d = new Date(ms), n = new Date();
+  const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((day(n) - day(d)) / 864e5);
+  if (diff === 0) return `Aujourd'hui à ${hhmm(d)}`;
+  if (diff === 1) return `Hier à ${hhmm(d)}`;
+  return `${d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} à ${hhmm(d)}`;
+};
+
+const tabFlag = t => (t === "notifs" ? !!state.unread.annonce : t === "disc" ? !!(state.unread.give || state.unread.receive) : false);
+
+function refreshBadges() {
+  document.querySelectorAll("[data-tab]").forEach(b =>
+    b.classList.toggle("nouveau", tabFlag(b.dataset.tab) && state.tab !== b.dataset.tab));
+  const any = !!(state.unread.annonce || state.unread.give || state.unread.receive);
+  document.querySelectorAll(".bell").forEach(b => b.classList.toggle("nouveau", any));
+  const total = ["notifs", "disc"].filter(t => tabFlag(t) && state.tab !== t).length;
+  document.title = (total ? `(${total}) ` : "") + "Les Invisibles du Showroom";
+}
+
+function markRead(key) {
+  if (document.hidden) return;
+  if (key === "home" || key === "notifs") {
+    if (state.annonce) lsSet("annonce-vu", state.annonce.at);
+    state.unread.annonce = false;
+  } else if (state.msgs[key]) {
+    lsSet("lu:" + threadOf(key), state.msgs[key].newest);
+    state.unread[key] = false;
+  }
+  refreshBadges();
+}
+
+const go = (tab, sub = null) => {
+  state.tab = tab;
+  state.sub = sub;
+  render();
+  if (tab === "home" || tab === "notifs") markRead(tab);
+  else if (sub === "give" || sub === "receive") markRead(sub);
+};
+
+const inChat = () => state.tab === "disc" && ((state.sub === "give" && state.target) || (state.sub === "receive" && state.incoming));
+const renderSafe = () => {
+  const a = document.activeElement;
+  if (inChat() || (a && a.matches && a.matches("input,textarea"))) return;
+  render();
+};
+
+function watch(key, threadId, other) {
+  if (state.watchers[key]) { state.watchers[key](); delete state.watchers[key]; }
+  state.msgs[key] = null;
+  state.unread[key] = false;
+  if (!threadId) return refreshBadges();
+  state.watchers[key] = db.collection("threads").doc(threadId).collection("messages").orderBy("at").onSnapshot(snap => {
+    const seen = lsGet("lu:" + threadId);
+    let fresh = 0, newest = 0, lastOther = 0;
+    snap.forEach(d => {
+      const m = d.data({ serverTimestamps: "estimate" });
+      const t = m.at ? m.at.toMillis() : Date.now();
+      newest = Math.max(newest, t);
+      if (m.from === other) { lastOther = Math.max(lastOther, t); if (t > seen) fresh++; }
+    });
+    state.msgs[key] = { newest, lastOther };
+    state.unread[key] = fresh > 0;
+    if (state.tab === "disc" && state.sub === key) markRead(key);
+    else {
+      refreshBadges();
+      if (state.tab === "notifs" || (state.tab === "disc" && !state.sub)) renderSafe();
+    }
+  });
+}
+
+/* ---------- Révélation ---------- */
+function confetti(parent) {
+  const couleurs = ["#f4c64f", "#d3202f", "#ffffff", "#13703f", "#ff7a85"];
+  for (let i = 0; i < 90; i++) {
+    const c = h("i", { class: "confetti" });
+    c.style.cssText = `left:${Math.random() * 100}%;background:${couleurs[i % couleurs.length]};animation-duration:${2.5 + Math.random() * 2.5}s;animation-delay:${Math.random() * 0.8}s;--r:${Math.random() * 720 - 360}deg;--d:${Math.random() * 120 - 60}px`;
+    parent.append(c);
+  }
+}
+
+function playReveal() {
+  const overlay = h("div", { class: "rv" },
+    h("div", { class: "rv-rays" }),
+    deco("gift", "rv-g"),
+    h("div", { class: "rv-attente" }, "Ton invisible est…"),
+    h("div", { class: "rv-points" }, "● ● ●"),
+    h("div", { class: "rv-nom" }, nameOf(state.incoming)),
+    h("button", {
+      class: "btn or rv-fermer",
+      onclick: () => { overlay.remove(); go("disc"); }
+    }, "Génial !")
+  );
+  document.body.append(overlay);
+  setTimeout(() => {
+    state.shown = true;
+    overlay.classList.add("go");
+    confetti(overlay);
+  }, 2600);
+}
+
+function revealMine() {
+  if (!state.incoming) return toast("Ton invisible n'a pas encore ouvert la discussion.");
+  playReveal();
+}
+
+const revealButton = () =>
+  h("button", { class: "btn or", onclick: revealMine }, ic("gift"), state.shown ? "Revoir mon invisible" : "Dévoiler mon invisible");
+
+/* ---------- Connexion ---------- */
+async function enter(name, code) {
+  const email = emailOf(name);
+  let cred;
+  try {
+    cred = await auth.signInWithEmailAndPassword(email, code);
+  } catch {
+    cred = await auth.createUserWithEmailAndPassword(email, code);
+  }
+  const ref = db.collection("users").doc(cred.user.uid);
+  const s = await ref.get();
+  if (!s.exists) await ref.set({ name: name.trim(), chosen: false });
+}
+
+function loginView() {
+  const name = h("input", { placeholder: "Ton prénom", autocomplete: "given-name" });
+  const code = h("input", { type: "password", placeholder: "Ton code secret" });
+  const err = h("div", { class: "err" });
+  const submit = async () => {
+    err.textContent = "";
+    if (!name.value.trim() || !code.value) return;
+    try {
+      await enter(name.value, code.value);
+    } catch (e) {
+      err.textContent = errors[e.code] || "Connexion impossible";
+    }
+  };
+  code.addEventListener("keydown", e => e.key === "Enter" && submit());
+  return h("div", { class: "login" },
+    h("div", { class: "login-in" },
+      h("div", { class: "photo entre", style: "--i:0" },
+        h("img", { src: "fond.jpg", alt: "Les Invisibles du Showroom", decoding: "async", fetchPriority: "high" }),
+        h("div", { class: "photo-ov" }, h("h1", { class: "tt" }, "Les Invisibles"), h("em", { class: "ts" }, "du Showroom"))),
+      h("div", { class: "formulaire entre", style: "--i:2" },
+        h("p", { class: "acc" }, "Échangez, partagez et vivez la magie de Noël !"),
+        h("div", { class: "champ" }, ic("user"), name),
+        h("div", { class: "champ" }, ic("key"), code),
+        h("p", { class: "aide" }, "Première fois ? Choisis un code secret (6 caractères min.), il te servira à revenir."),
+        err,
+        h("button", { class: "btn", onclick: submit }, "Entrer dans le jeu", ic("arrow")),
+        deco("gift", "g1"), deco("tree", "g2")
+      )
+    )
+  );
+}
+
+/* ---------- Petits composants ---------- */
+const rond = (ico, c) => h("span", { class: "rond " + (c || "") }, ic(ico, 22));
+const avatarOf = name => h("span", { class: "av" }, (name || "?").trim().charAt(0).toUpperCase());
+const avatarMask = () => h("span", { class: "av" }, ic("eye-off", 22));
+const pt = () => h("i", { class: "pt" });
+
+function chatHead(title, sub, avatar, back) {
+  return h("div", { class: "titre" },
+    h("button", { class: "icobtn", ariaLabel: "Retour", onclick: back || (() => go("disc")) }, ic("back", 22)),
+    avatar,
+    h("div", { class: "ti" },
+      h("h2", {}, title),
+      sub ? h("small", { class: sub === true ? "compte" : "" }, sub === true ? countdown() : sub) : []));
+}
+
+const entete = (titre, back) => h("div", { class: "entete" },
+  back ? h("button", { class: "icobtn", ariaLabel: "Retour", onclick: back }, ic("back", 22)) : [],
+  h("h2", {}, titre));
+
+/* ---------- Accueil ---------- */
+function annonceCard() {
+  return h("section", { class: "carte annonce entre", style: "--i:3" },
+    h("div", { class: "ent" }, ic("megaphone"), "Message de l'organisateur"),
+    h("p", {}, state.annonce.text),
+    h("small", {}, dateText(new Date(state.annonce.at))));
+}
+
+function homeView() {
+  const bloc = h("section", { class: "carte revele entre", style: "--i:1" });
+  if (state.revealOpen) {
+    bloc.append(h("div", { class: "fete" }, ic("sparkles", 26), "C'est le grand jour !"), h("div", { class: "pause" }, "Le moment de découvrir ton invisible est arrivé."),
+      h("button", { class: "btn or", onclick: () => go("disc") }, ic("gift"), "Découvrir mon invisible"));
+  } else if (state.revealAt === null) {
+    bloc.append(h("div", { class: "rh" }, deco("gift", "rg"), h("div", {}, h("div", { class: "intro" }, "Le grand dévoilement"), h("div", { class: "date" }, "Date bientôt annoncée"))),
+      h("button", { class: "btn", onclick: () => go("disc") }, "Accéder à ma discussion", ic("arrow")));
+  } else if (datePassed()) {
+    bloc.append(
+      h("div", { class: "rh" }, deco("gift", "rg"), h("div", {}, h("div", { class: "intro" }, "Le grand dévoilement"), h("div", { class: "date" }, dateText(state.revealAt)))),
+      h("div", { class: "pause" }, "Le moment approche, encore un instant de patience…")
+    );
+  } else {
+    const r = remaining();
+    const box = (id, label) => h("div", { class: "box" }, h("b", { id }, String(r[id])), h("span", {}, label));
+    bloc.append(
+      h("div", { class: "rh" }, deco("gift", "rg"), h("div", {}, h("div", { class: "intro" }, "Ton cadeau à préparer"), h("div", { class: "date" }, dateText(state.revealAt)))),
+      h("div", { class: "compteur" }, box("cj", "Jours"), box("ch", "Heures"), box("cm", "Min"), box("cs", "Sec")),
+      h("button", { class: "btn", onclick: () => go("disc") }, "Accéder à ma discussion", ic("arrow"))
+    );
+  }
+
+  return h("div", { class: "page home" },
+    h("section", { class: "hero entre", style: "--i:0" },
+      deco("tree", "t1"),
+      h("div", { class: "hero-t" },
+        h("h1", { class: "tt" }, "Les Invisibles"),
+        h("em", { class: "ts" }, "du Showroom"),
+        h("p", { class: "bienv" }, `Bienvenue ${state.user.name} !`)),
+      deco("gift", "t2")),
+    bloc,
+    h("section", { class: "carte mot entre", style: "--i:2" }, h("div", { class: "poeme" }, MESSAGE.map(l => h("p", {}, l)))),
+    state.annonce ? annonceCard() : [],
+    h("button", { class: "carte rang rules entre", style: "--i:4", onclick: () => go("plus", "rules") },
+      rond("info", "vert"),
+      h("div", { class: "nt" }, h("b", {}, "Les règles du jeu"), h("span", {}, "Découvre comment ça marche et profite de l'aventure !")),
+      ic("chevron", 20))
+  );
+}
+
+/* ---------- Discussion : accueil ---------- */
+function hubView() {
+  const act = (label, ico, cls, fn, dot) =>
+    h("button", { class: "btn " + cls, onclick: fn }, ic(ico, 20), label, dot ? pt() : []);
+  const t = state.target;
+
+  const nom = state.shown && state.incoming ? nameOf(state.incoming) : "Mystère";
+  const inv = h("section", { class: "carte invisible entre", style: "--i:0" },
+    deco("gift", "big"),
+    h("p", { class: "kicker" }, "Ton invisible est…"),
+    h("div", { class: "pastille" + (state.shown ? "" : " mystere") }, ic(state.shown ? "user" : "lock", 22), h("span", {}, nom)),
+    h("p", { class: "expl" }, state.incoming === undefined ? "Chargement…"
+      : state.incoming ? "Il veille sur toi en secret. Écris-lui sans te dévoiler."
+      : "Ton invisible n'a pas encore ouvert la discussion. Patience…"),
+    h("p", { class: "compte pause" }, countdown()),
+    state.incoming ? act("Discuter avec mon invisible", "chat", "", () => go("disc", "receive"), state.unread.receive) : [],
+    state.incoming && state.revealOpen ? revealButton() : []);
+
+  const off = h("section", { class: "carte invisible entre", style: "--i:1" },
+    deco("tree", "big"),
+    h("p", { class: "kicker" }, t ? "Tu offres à…" : "À qui offres-tu ?"),
+    t ? h("div", { class: "pastille" }, ic("user", 22), h("span", {}, nameOf(t))) : [],
+    h("p", { class: "expl" }, t === undefined ? "Chargement…" : t ? "Garde ton secret et prépare un beau cadeau." : "Choisis la personne à qui tu offres. Ce choix est définitif."),
+    t === undefined ? []
+      : t ? [act("Discuter anonymement", "chat", "", () => go("disc", "give"), state.unread.give), act("Voir sa liste de souhaits", "star", "vert", () => go("disc", "prefsOf"))]
+      : act("Choisir la personne", "gift", "", () => go("disc", "give")));
+
+  return h("div", { class: "page hub" }, inv, off);
+}
+
+/* ---------- Discussion : conversation ---------- */
+function chatView(giverId, role, title, avatar) {
+  const list = h("div", { class: "msgs" });
+  const input = h("input", { placeholder: "Écris un message…", maxLength: 2000, autocomplete: "off" });
+  const col = db.collection("threads").doc(giverId).collection("messages");
+  const els = new Map();
+
+  const fill = (el, m) => {
+    const d = m.at ? hhmm(m.at.toDate()) : "";
+    el.querySelector(".h").firstChild.textContent = d;
+  };
+  const make = m => {
+    const mine = m.from === role;
+    const el = h("div", { class: "bulle" + (mine ? " moi" : "") },
+      h("span", {}, m.text),
+      h("small", { class: "h" }, "", mine ? h("i", { class: "tk" }, "✓✓") : []));
+    fill(el, m);
+    return el;
+  };
+  const vide = () => h("div", { class: "vide" }, ic("gift"), h("p", {}, "Aucun message. Lance la discussion."));
+  list.append(vide());
+
+  state.chatUnsub = col.orderBy("at").onSnapshot(snap => {
+    snap.docChanges().forEach(c => {
+      const id = c.doc.id;
+      if (c.type === "removed") { const e = els.get(id); if (e) e.remove(); els.delete(id); return; }
+      const m = c.doc.data({ serverTimestamps: "estimate" });
+      const el = els.get(id);
+      if (el) fill(el, m);
+      else { const n = make(m); els.set(id, n); list.append(n); }
+    });
+    const v = list.querySelector(".vide");
+    if (els.size && v) v.remove();
+    else if (!els.size && !v) list.append(vide());
+    list.scrollTop = list.scrollHeight;
+  });
+
+  const send = async () => {
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    try { await col.add({ text, from: role, at: firebase.firestore.FieldValue.serverTimestamp() }); }
+    catch { toast("Message non envoyé"); input.value = text; }
+  };
+  input.addEventListener("keydown", e => e.key === "Enter" && send());
+
+  return h("div", { class: "chat" },
+    chatHead(title, true, avatar),
+    list,
+    h("div", { class: "saisie" }, input, h("button", { class: "btn env", ariaLabel: "Envoyer", onclick: send }, ic("send", 20)))
+  );
+}
+
+function pickerView() {
+  const others = Object.entries(state.users)
+    .filter(([id]) => id !== state.user.uid)
+    .sort((a, b) => a[1].name.localeCompare(b[1].name));
+
+  const choose = async (id, name) => {
+    if (!confirm(`Confirmer : tu offres à ${name} ? Ce choix est définitif.`)) return;
+    const batch = db.batch();
+    batch.set(db.collection("threads").doc(state.user.uid), { giver: state.user.uid, receiver: id });
+    batch.update(db.collection("users").doc(state.user.uid), { chosen: true });
+    await batch.commit();
+  };
+
+  return h("div", { class: "chat" },
+    chatHead("Qui offres-tu ?", "Choix définitif", h("span", { class: "av" }, ic("gift", 22))),
+    others.length
+      ? h("div", { class: "liste" }, others.map(([id, u]) => h("button", { class: "btn", onclick: () => choose(id, u.name) }, u.name)))
+      : h("div", { class: "vide" }, ic("users", 40), h("p", {}, "Personne d'autre n'est inscrit pour l'instant."))
+  );
+}
+
+function giveView() {
+  if (state.target === undefined) return h("div", { class: "vide" }, "Chargement…");
+  if (!state.target) return pickerView();
+  return chatView(state.user.uid, "giver", `Tu offres à ${nameOf(state.target)}`, avatarOf(nameOf(state.target)));
+}
+
+function receiveView() {
+  if (state.incoming === undefined) return h("div", { class: "vide" }, "Chargement…");
+  if (!state.incoming) {
+    return h("div", { class: "chat" },
+      chatHead("Ton invisible", true, avatarMask()),
+      h("div", { class: "vide" }, ic("eye-off", 44), h("p", {}, "Ton invisible n'a pas encore ouvert la discussion. Patience…")));
+  }
+  const title = state.shown ? `Ton invisible, c'est ${nameOf(state.incoming)}` : "Ton invisible";
+  return chatView(state.incoming, "receiver", title, state.shown ? avatarOf(nameOf(state.incoming)) : avatarMask());
+}
+
+function prefsOfView() {
+  const u = state.users[state.target] || {};
+  const nom = nameOf(state.target);
+  const w = Array.isArray(u.wishes) ? u.wishes : [];
+  return h("div", { class: "chat" },
+    chatHead("Sa liste de souhaits", `Pour choisir le cadeau de ${nom}`, avatarOf(nom)),
+    h("div", { class: "page" },
+      h("section", { class: "carte entre colonne" },
+        h("h3", {}, `Ce que ${nom} aimerait`),
+        w.length ? h("div", { class: "souhaits" }, w.map(t => h("div", { class: "souhait" }, h("span", { class: "etoile" }, ic("gift", 18)), h("span", { class: "st" }, t))))
+          : h("p", { class: "texte gris" }, `${nom} n'a pas encore ajouté de souhaits. Pose-lui la question en discutant !`),
+        u.prefs ? [h("h3", {}, "Notes"), h("p", { class: "texte" }, u.prefs)] : [])));
+}
+
+function discView() {
+  if (state.sub === "receive") return receiveView();
+  if (state.sub === "give") return giveView();
+  if (state.sub === "prefsOf" && state.target) return prefsOfView();
+  return hubView();
+}
+
+/* ---------- Notifications ---------- */
+function notifItems() {
+  const cleared = lsGet("notifs-clear");
+  const vu = lsGet("annonce-vu");
+  const items = [];
+  state.annonces.forEach(a => items.push({ t: a.at, icon: "megaphone", c: "rouge", title: "Annonce importante", text: a.text, unread: a.at > vu }));
+  if (state.msgs.receive && state.msgs.receive.lastOther)
+    items.push({ t: state.msgs.receive.lastOther, icon: "chat", c: "vert", title: "Nouveau message", text: "Ton invisible t'a écrit", unread: state.unread.receive, go: () => go("disc", "receive") });
+  if (state.msgs.give && state.msgs.give.lastOther)
+    items.push({ t: state.msgs.give.lastOther, icon: "chat", c: "vert", title: "Nouveau message", text: `${nameOf(state.target)} t'a répondu`, unread: state.unread.give, go: () => go("disc", "give") });
+  if (state.revealOpen)
+    items.push({ t: state.revealAt ? state.revealAt.getTime() : Date.now(), icon: "sparkles", c: "or", title: "Le dévoilement est ouvert !", text: "Découvre enfin qui est ton invisible.", go: () => go("disc") });
+  else if (state.revealAt && !datePassed() && state.revealAt.getTime() - Date.now() < 3 * 864e5) {
+    const r = remaining();
+    items.push({ t: state.revealAt.getTime() - 3 * 864e5, icon: "star", c: "or", title: "Le dévoilement approche !", text: r.cj ? `Encore ${r.cj} jour${r.cj > 1 ? "s" : ""} avant la révélation.` : `Plus que ${r.ch} h ${r.cm} min avant la révélation.`, go: () => go("home") });
+  }
+  const list = items.filter(n => n.t > cleared).sort((a, b) => b.t - a.t);
+  list.push({ icon: "info", c: "vert", title: "Règles du jeu", text: "N'oublie pas de garder le secret jusqu'au bout !", go: () => go("plus", "rules") });
+  return list;
+}
+
+function notifsView() {
+  const items = notifItems();
+  return h("div", { class: "page" },
+    h("div", { class: "entete" }, h("h2", {}, "Notifications"),
+      h("button", { class: "icobtn pousse", ariaLabel: "Tout effacer", onclick: () => { lsSet("notifs-clear", Date.now()); render(); } }, ic("trash", 20))),
+    h("div", { class: "notifs" }, items.map((n, i) =>
+      h(n.go ? "button" : "div", { class: "carte rang notif entre", style: `--i:${i}`, onclick: n.go },
+        rond(n.icon, n.c),
+        h("div", { class: "nt" }, h("b", {}, n.title), h("span", {}, n.text), n.t ? h("small", {}, when(n.t)) : []),
+        n.unread ? pt() : n.go ? ic("chevron", 18) : []))));
+}
+
+/* ---------- Plus ---------- */
+function rulesView() {
+  const steps = [
+    "Dans Discussion, choisis la personne à qui tu offres. Ce choix est définitif.",
+    "Reste anonyme : ne révèle jamais que tu es son invisible.",
+    "Discute avec ton invisible et complète ta liste de souhaits dans Plus pour l'aider.",
+    "Prépare un beau cadeau pour le jour J.",
+    "Le jour du dévoilement, l'organisateur ouvre la révélation : tu découvres qui veillait sur toi."
+  ];
+  return h("div", { class: "page" },
+    entete("Les règles du jeu", () => go("plus")),
+    h("section", { class: "carte entre" },
+      h("ol", { class: "regles" }, steps.map((s, i) => h("li", {}, h("b", {}, String(i + 1)), h("span", {}, s))))));
+}
+
+function wishesView() {
+  const me = state.users[state.user.uid] || {};
+  const items = Array.isArray(me.wishes) ? me.wishes.slice() : [];
+  const ref = db.collection("users").doc(state.user.uid);
+  const persist = () => ref.update({ wishes: items }).catch(() => toast("Enregistrement impossible"));
+  const list = h("div", { class: "souhaits" });
+  const paint = () => {
+    list.replaceChildren(...(items.length
+      ? items.map((t, i) => h("div", { class: "souhait" },
+          h("span", { class: "etoile" }, ic("gift", 18)),
+          h("span", { class: "st" }, t),
+          h("button", { class: "icobtn mini", ariaLabel: "Modifier", onclick: () => {
+            const v = prompt("Modifier le souhait", t);
+            if (v !== null && v.trim()) { items[i] = v.trim().slice(0, 80); paint(); persist(); }
+          } }, ic("pencil", 16)),
+          h("button", { class: "icobtn mini", ariaLabel: "Supprimer", onclick: () => { items.splice(i, 1); paint(); persist(); } }, ic("x", 16))))
+      : [h("p", { class: "texte gris" }, "Ta liste est vide. Ajoute ce qui te ferait plaisir !")]));
+  };
+  paint();
+  const inp = h("input", { placeholder: "Ajouter un souhait…", maxLength: 80 });
+  const add = () => {
+    const v = inp.value.trim();
+    if (!v) return;
+    if (items.length >= 20) return toast("20 souhaits maximum");
+    items.push(v); inp.value = ""; paint(); persist();
+  };
+  inp.addEventListener("keydown", e => e.key === "Enter" && add());
+
+  const notes = h("textarea", { rows: 4, maxLength: 400, placeholder: "Tailles, couleurs, allergies, ce que tu n'aimes pas…" });
+  notes.value = me.prefs || "";
+  const saveNotes = async () => {
+    try { await ref.update({ prefs: notes.value.trim().slice(0, 400) }); toast("Notes enregistrées"); }
+    catch { toast("Enregistrement impossible"); }
+  };
+
+  return h("div", { class: "page" },
+    entete("Ma liste de souhaits", () => go("plus")),
+    h("section", { class: "carte entre colonne" },
+      h("p", { class: "texte" }, "Ton invisible lira cette liste pour t'offrir quelque chose qui te plaît. Chaque changement est enregistré tout de suite."),
+      h("div", { class: "ajout" }, inp, h("button", { class: "btn env2", ariaLabel: "Ajouter", onclick: add }, ic("check", 20))),
+      list,
+      h("h3", {}, "Notes"),
+      notes,
+      h("button", { class: "btn clair vertc", onclick: saveNotes }, "Enregistrer les notes")));
+}
+
+async function wipeThread(id) {
+  const ms = await db.collection("threads").doc(id).collection("messages").get();
+  let b = db.batch(), n = 0;
+  for (const d of ms.docs) {
+    b.delete(d.ref);
+    if (++n === 450) { await b.commit(); b = db.batch(); n = 0; }
+  }
+  b.delete(db.collection("threads").doc(id));
+  await b.commit();
+}
+
+async function removeUser(uid) {
+  await wipeThread(uid);
+  const inc = await db.collection("threads").where("receiver", "==", uid).get();
+  for (const d of inc.docs) {
+    await wipeThread(d.id);
+    await db.collection("users").doc(d.id).update({ chosen: false }).catch(() => {});
+  }
+  await db.collection("users").doc(uid).delete();
+}
+
+async function wipeAll() {
+  const ths = await db.collection("threads").get();
+  for (const d of ths.docs) await wipeThread(d.id);
+  const us = await db.collection("users").get();
+  const b = db.batch();
+  us.docs.forEach(d => { if (d.id === state.user.uid) b.update(d.ref, { chosen: false }); else b.delete(d.ref); });
+  await b.commit();
+}
+
+function orgaView() {
+  const input = h("input", { type: "datetime-local" });
+  if (state.revealAt) input.value = toLocalInput(state.revealAt);
+  const annonce = h("input", { placeholder: "Message pour tout le monde…", maxLength: 200 });
+
+  const save = () => input.value && eventRef.set({ revealAt: firebase.firestore.Timestamp.fromDate(new Date(input.value)) }, { merge: true });
+  const clear = () => eventRef.set({ revealAt: null }, { merge: true });
+  const toggle = () => {
+    const question = state.revealOpen ? "Verrouiller le dévoilement ?" : "Activer le dévoilement ? Tout le monde pourra découvrir son invisible.";
+    if (confirm(question)) eventRef.set({ revealOpen: !state.revealOpen }, { merge: true });
+  };
+  const sendAnnonce = async () => {
+    const text = annonce.value.trim();
+    if (!text || !confirm("Envoyer cette annonce à tout le monde ?")) return;
+    await db.collection("annonces").add({ text, at: firebase.firestore.FieldValue.serverTimestamp() });
+    annonce.value = "";
+    toast("Annonce envoyée");
+  };
+  const busy = (p, ok) => {
+    toast("Suppression en cours…");
+    return p.then(() => toast(ok)).catch(() => toast("Échec : vérifie les règles Firestore"));
+  };
+  const delOne = (id, nom) => {
+    if (confirm(`Retirer ${nom} du jeu ? Ses discussions seront supprimées.`)) busy(removeUser(id), `${nom} a été retiré`);
+  };
+  const delAll = () => {
+    if (confirm("Vider TOUS les participants ? Leurs discussions et leurs choix seront supprimés. C'est définitif.") && confirm("Dernière confirmation : tout vider ?"))
+      busy(wipeAll(), "Participants vidés");
+  };
+
+  const users = Object.entries(state.users).sort((a, b) => a[1].name.localeCompare(b[1].name));
+  const pending = users.filter(([, u]) => !u.chosen).length;
+
+  return h("div", { class: "page orga" },
+    h("div", { class: "large" }, entete("Espace organisateur", () => go("plus"))),
+    h("section", { class: "carte colonne entre", style: "--i:0" },
+      h("div", { class: "rang" }, rond("calendar", "rouge"),
+        h("div", { class: "nt" }, h("b", {}, "Date de l'événement"), h("span", {}, state.revealAt ? dateText(state.revealAt) : "À définir")),
+        deco("tree", "mini")),
+      input,
+      h("button", { class: "btn", onclick: save }, "Enregistrer la date"),
+      h("button", { class: "btn clair", onclick: clear }, "Retirer la date")),
+    h("section", { class: "carte colonne entre", style: "--i:1" },
+      h("div", { class: "rang" }, rond(state.revealOpen ? "unlock" : "lock", "vert"),
+        h("div", { class: "nt" }, h("b", {}, "Dévoilement"), h("span", {}, state.revealOpen ? "Ouvert : tout le monde peut découvrir" : "Verrouillé pour l'instant"))),
+      h("button", { class: state.revealOpen ? "btn clair" : "btn vert", onclick: toggle },
+        ic(state.revealOpen ? "lock" : "unlock", 20), state.revealOpen ? "Verrouiller le dévoilement" : "Ouvrir le dévoilement")),
+    h("section", { class: "carte colonne entre", style: "--i:2" },
+      h("div", { class: "rang" }, rond("megaphone", "or"), h("div", { class: "nt" }, h("b", {}, "Annonces"), h("span", {}, "Envoyées à tout le monde"))),
+      annonce,
+      h("button", { class: "btn", onclick: sendAnnonce }, ic("megaphone", 20), "Envoyer à tous"),
+      state.annonces.slice(0, 3).map(a => h("div", { class: "ligne" }, h("span", {}, a.text), h("small", {}, when(a.at))))),
+    h("section", { class: "carte colonne entre", style: "--i:3" },
+      h("div", { class: "rang" }, rond("users", "vert"),
+        h("div", { class: "nt" }, h("b", {}, "Participants"), h("span", {}, `${users.length} inscrit${users.length > 1 ? "s" : ""} · ${pending} n'ont pas encore choisi`))),
+      users.map(([id, u]) => h("div", { class: "ligne" },
+        h("span", { class: "nom" }, u.name, id === state.user.uid ? h("small", {}, " (toi)") : []),
+        h("span", { class: u.chosen ? "ok" : "att" }, ic(u.chosen ? "check" : "clock", 18), u.chosen ? "a choisi" : "en attente"),
+        id === state.user.uid ? [] : h("button", { class: "icobtn mini", ariaLabel: `Retirer ${u.name}`, onclick: () => delOne(id, u.name) }, ic("trash", 16)))),
+      h("button", { class: "btn clair", onclick: delAll }, ic("trash", 20), "Vider tous les participants"))
+  );
+}
+
+function plusView() {
+  if (state.sub === "rules") return rulesView();
+  if (state.sub === "wishes") return wishesView();
+  if (state.sub === "orga" && state.isOrga) return orgaView();
+  const row = (ico, c, titre, sous, fn, i) =>
+    h("button", { class: "carte rang entre", style: `--i:${i}`, onclick: fn },
+      rond(ico, c), h("div", { class: "nt" }, h("b", {}, titre), sous ? h("span", {}, sous) : []), ic("chevron", 20));
+  return h("div", { class: "page plus" },
+    h("section", { class: "carte rang profil entre", style: "--i:0" },
+      avatarOf(state.user.name),
+      h("div", { class: "nt" }, h("b", {}, state.user.name), h("span", {}, state.isOrga ? "Organisateur" : "Participant"))),
+    row("info", "vert", "Les règles du jeu", "Comment ça marche", () => go("plus", "rules"), 1),
+    row("star", "or", "Ma liste de souhaits", "Aide ton invisible à bien choisir", () => go("plus", "wishes"), 2),
+    state.isOrga ? row("crown", "rouge", "Espace organisateur", "Date, dévoilement, annonces, participants", () => go("plus", "orga"), 3) : [],
+    h("button", { class: "btn clair entre", style: "--i:4", onclick: () => auth.signOut() }, ic("logout", 20), "Quitter"));
+}
+
+/* ---------- Affichage ---------- */
+const tabsList = () => [
+  ["home", "tree", "Accueil"],
+  ["disc", "chat", "Discussion"],
+  ["notifs", "bell", "Notifs"],
+  ["plus", "sliders", "Plus"]
+];
+
+const navBtn = ([id, ico, label]) => {
+  const b = h("button", { class: state.tab === id ? "actif" : "", onclick: () => go(id) },
+    h("span", { class: "ico" }, ic(ico, 22)), h("span", {}, label));
+  b.dataset.tab = id;
+  return b;
+};
+
+function openDrawer() {
+  const esc = e => { if (e.key === "Escape") close(); };
+  const close = () => {
+    bg.classList.remove("open");
+    panel.classList.remove("open");
+    document.removeEventListener("keydown", esc);
+    setTimeout(() => { bg.remove(); panel.remove(); }, 300);
+  };
+  const link = (ico, label, fn) => h("button", { onclick: () => { close(); fn(); } }, ic(ico, 22), label);
+  const bg = h("div", { class: "drawer-bg", onclick: close });
+  const panel = h("aside", { class: "drawer" },
+    h("div", { class: "drawer-t" }, brand(), h("button", { class: "icobtn", ariaLabel: "Fermer le menu", onclick: close }, ic("x", 20))),
+    h("nav", {},
+      link("tree", "Accueil", () => go("home")),
+      link("chat", "Discussion", () => go("disc")),
+      link("bell", "Notifs", () => go("notifs")),
+      link("gift", "Ma liste de souhaits", () => go("plus", "wishes")),
+      link("info", "Règles du jeu", () => go("plus", "rules")),
+      state.isOrga ? link("crown", "Espace organisateur", () => go("plus", "orga")) : [],
+      link("sliders", "Plus", () => go("plus"))),
+    h("div", { class: "drawer-b" }, h("span", {}, state.user.name),
+      h("button", { class: "btn clair", onclick: () => { close(); auth.signOut(); } }, ic("logout", 18), "Quitter")));
+  document.body.append(bg, panel);
+  document.addEventListener("keydown", esc);
+  requestAnimationFrame(() => { bg.classList.add("open"); panel.classList.add("open"); });
+}
+
+function render() {
+  if (state.chatUnsub) state.chatUnsub();
+  state.chatUnsub = null;
+  neige.style.display = !state.user || state.tab === "home" ? "block" : "none";
+
+  if (!state.user) return root.replaceChildren(loginView());
+
+  const views = { home: homeView, disc: discView, notifs: notifsView, plus: plusView };
+  const bell = h("button", { class: "icobtn bell", ariaLabel: "Notifications", onclick: () => go("notifs") }, ic("bell", 22));
+
+  root.replaceChildren(
+    h("div", { class: "shell" },
+      h("aside", { class: "side" },
+        brand(),
+        h("nav", {}, tabsList().map(navBtn)),
+        h("div", { class: "moi" }, h("span", {}, state.user.name),
+          h("button", { onclick: () => auth.signOut() }, ic("logout", 16), "Quitter"))),
+      h("header", { class: "top" },
+        h("div", { class: "tl" }, h("button", { class: "icobtn", ariaLabel: "Ouvrir le menu", onclick: openDrawer }, ic("menu", 22)), brand()),
+        bell),
+      h("main", { class: "main" }, views[state.tab]()),
+      h("nav", { class: "tabs" }, tabsList().map(navBtn)))
+  );
+  refreshBadges();
+}
+
+function stop() {
+  state.unsubs.forEach(u => u());
+  Object.values(state.watchers).forEach(u => u());
+  Object.assign(state, {
+    unsubs: [], users: {}, target: undefined, incoming: undefined,
+    revealAt: null, revealOpen: false, passed: false, shown: false, tab: "home", sub: null, seenMe: false, isOrga: false,
+    annonce: null, annonces: [], unread: {}, msgs: {}, watchers: {}
+  });
+}
+
+setInterval(() => {
+  if (datePassed() !== state.passed) {
+    state.passed = datePassed();
+    if (state.user) renderSafe();
+    return;
+  }
+  document.querySelectorAll(".compte").forEach(el => { el.textContent = countdown(); });
+  if (state.revealAt !== null && !state.passed) {
+    const r = remaining();
+    for (const id of Object.keys(r)) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(r[id]);
+    }
+  }
+}, 1000);
+
+auth.onAuthStateChanged(async u => {
+  stop();
+  if (!u) {
+    state.user = null;
+    return render();
+  }
+
+  const snap = await db.collection("users").doc(u.uid).get();
+  state.user = { uid: u.uid, name: snap.exists ? snap.data().name : "Moi" };
+  state.isOrga = u.email === emailOf(ORGANISATEUR);
+
+  let premier = true;
+  state.unsubs.push(
+    db.collection("annonces").orderBy("at", "desc").limit(10).onSnapshot(s => {
+      const list = s.docs.map(d => d.data()).filter(d => d.at).map(d => ({ text: d.text, at: d.at.toMillis() }));
+      const prev = state.annonce;
+      state.annonces = list;
+      state.annonce = list[0] || null;
+      state.unread.annonce = !!state.annonce && state.annonce.at > lsGet("annonce-vu");
+      if (!premier && state.annonce && (!prev || prev.at !== state.annonce.at) && state.tab !== "notifs") toast("Nouvelle annonce de l'organisateur");
+      premier = false;
+      if (state.tab === "home" || state.tab === "notifs") { markRead(state.tab); renderSafe(); } else refreshBadges();
+    }),
+    eventRef.onSnapshot(d => {
+      const data = d.exists ? d.data() : {};
+      state.revealAt = data.revealAt ? data.revealAt.toDate() : null;
+      state.revealOpen = data.revealOpen === true;
+      state.passed = datePassed();
+      renderSafe();
+    }),
+    db.collection("users").onSnapshot(s => {
+      state.users = Object.fromEntries(s.docs.map(d => [d.id, d.data()]));
+      const moi = state.users[u.uid];
+      if (moi) {
+        state.seenMe = true;
+        if (moi.name !== state.user.name) { state.user.name = moi.name; renderSafe(); return; }
+      } else if (state.seenMe) {
+        toast("Le jeu a été réinitialisé. Reconnecte-toi.");
+        auth.signOut();
+        return;
+      }
+      if (state.tab === "disc" || state.tab === "plus") renderSafe();
+    }),
+    db.collection("threads").doc(u.uid).onSnapshot(d => {
+      const target = d.exists ? d.data().receiver : null;
+      if (target !== state.target) { state.target = target; watch("give", target ? u.uid : null, "receiver"); render(); }
+    }),
+    db.collection("threads").where("receiver", "==", u.uid).onSnapshot(s => {
+      const id = s.docs[0] ? s.docs[0].id : null;
+      if (id !== state.incoming) { state.incoming = id; watch("receive", id, "giver"); render(); }
+    })
+  );
+  render();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && state.user) markRead(state.tab === "disc" ? state.sub : state.tab);
+});
+
+render();
+</script>
+</body>
+</html>

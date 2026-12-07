@@ -1,0 +1,128 @@
+// firestore.rules
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Compte organisateur : doit correspondre à ORGANISATEUR dans index.html
+    function isOrga() {
+      return request.auth != null
+        && request.auth.token.email == 'northon@invisibles.app';
+    }
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Participants
+    match /users/{uid} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'chosen'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.chosen == false;
+
+      // Choix de la personne à qui on offre (une seule fois)
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && resource.data.chosen == false
+        && request.resource.data.chosen == true
+        && request.resource.data.name == resource.data.name
+        && request.resource.data.keys().hasOnly(['name', 'chosen', 'wishes', 'prefs'])
+        && existsAfter(/databases/$(database)/documents/threads/$(uid));
+
+      // Liste de souhaits et notes : chacun modifie les siennes
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.name == resource.data.name
+        && request.resource.data.chosen == resource.data.chosen
+        && request.resource.data.keys().hasOnly(['name', 'chosen', 'wishes', 'prefs'])
+        && (!('wishes' in request.resource.data)
+            || (request.resource.data.wishes is list
+                && request.resource.data.wishes.size() <= 20))
+        && (!('prefs' in request.resource.data)
+            || (request.resource.data.prefs is string
+                && request.resource.data.prefs.size() <= 400));
+
+      // Organisateur : peut remettre "chosen" à false
+      allow update: if isOrga()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['chosen'])
+        && request.resource.data.chosen == false;
+
+      // Organisateur : retirer un participant
+      allow delete: if isOrga();
+    }
+
+    // Tirage : threads/{id du donneur}
+    match /threads/{giver} {
+      allow read: if signedIn()
+        && (request.auth.uid == giver
+            || resource.data.receiver == request.auth.uid);
+
+      allow read: if isOrga();
+
+      allow create: if signedIn()
+        && request.auth.uid == giver
+        && request.resource.data.keys().hasOnly(['giver', 'receiver'])
+        && request.resource.data.giver == giver
+        && request.resource.data.receiver is string
+        && request.resource.data.receiver != giver
+        && exists(/databases/$(database)/documents/users/$(request.resource.data.receiver));
+
+      allow update: if false;
+
+      // Organisateur : réinitialiser le jeu
+      allow delete: if isOrga();
+
+      match /messages/{id} {
+        function thread() {
+          return get(/databases/$(database)/documents/threads/$(giver)).data;
+        }
+
+        function isParticipant() {
+          return signedIn()
+            && (request.auth.uid == thread().giver
+                || request.auth.uid == thread().receiver);
+        }
+
+        allow read: if isParticipant();
+
+        allow create: if isParticipant()
+          && request.resource.data.keys().hasOnly(['text', 'from', 'at'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000
+          && request.resource.data.at == request.time
+          && ((request.resource.data.from == 'giver' && request.auth.uid == thread().giver)
+              || (request.resource.data.from == 'receiver' && request.auth.uid == thread().receiver));
+
+        allow update: if false;
+
+        // Organisateur : lire et supprimer pour vider les discussions
+        allow read, delete: if isOrga();
+      }
+    }
+
+    // Date et dévoilement : lecture pour tous, écriture organisateur seul
+    match /config/event {
+      allow read: if signedIn();
+      allow write: if isOrga()
+        && request.resource.data.keys().hasOnly(['revealAt', 'revealOpen']);
+    }
+
+    // Annonces de l'organisateur : lues par tous, créées par lui seul
+    match /annonces/{id} {
+      allow read: if signedIn();
+      allow create: if isOrga()
+        && request.resource.data.keys().hasOnly(['text', 'at'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 200
+        && request.resource.data.at == request.time;
+      allow update, delete: if false;
+    }
+  }
+}
