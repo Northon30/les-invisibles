@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maquette accueil – Les Invisibles du Showroom</title>
+<meta name="claude:search" content="Maquette de l'écran d'accueil de l'application de Père Noël invisible « Les Invisibles du Showroom », en version ordinateur et mobile. Fond vert profond de Noël, compte à rebours, calendrier de l'avent et cartes dorées.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700;1,800&family=Dancing+Script:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g0:#04261a;--or:#f4c64f;--or2:#c9962b;--ro:#d3202f;--cr:#fff8ea;--en:#12301f;--gr:#6b7a6e;--sf:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.4 Nunito,system-ui,sans-serif;background:#031a11;color:var(--cr);padding:24px 16px}
+.wrap{max-width:1380px;margin:0 auto;display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start;justify-content:center}
+.scroll{flex:1 1 880px;min-width:0;overflow-x:auto;padding-bottom:6px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bg{background:radial-gradient(circle at 30% 18%,#ffe9a077 0 3px,transparent 4px),radial-gradient(circle at 62% 12%,#ffe9a055 0 4px,transparent 5px),radial-gradient(circle at 80% 70%,#ffe9a044 0 3px,transparent 4px),radial-gradient(circle at 44% 88%,#ffe9a044 0 3px,transparent 4px),radial-gradient(60% 45% at 20% 0,#f4c64f26,transparent 70%),radial-gradient(50% 40% at 92% 60%,#f4c64f1a,transparent 70%),linear-gradient(160deg,#0d5a35,#06301f 70%)}
+.dk{position:relative;min-width:880px;display:grid;grid-template-columns:184px 1fr;border-radius:22px;overflow:hidden;border:1px solid #f4c64f55;box-shadow:0 30px 60px #000a}
+.sd{background:#052e1bd9;border-right:1px solid #f4c64f55;padding:24px 14px 18px;display:flex;flex-direction:column;gap:6px}
+.lg{text-align:center;margin-bottom:14px}
+.lg b{display:block;font:italic 800 1.25rem Playfair Display,var(--sf);color:#fff}
+.lg i{font:700 1.2rem "Dancing Script",cursive;color:var(--or)}
+.nv{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:12px;color:#d6e6da;font-weight:700;font-size:.9rem}
+.nv.on{background:linear-gradient(#2aa85a,#13703f);color:#fff;box-shadow:inset 0 1px 0 #fff5,0 6px 14px #0006}
+.sd .tree{margin-top:auto;width:120px;align-self:center}
+.sd p{text-align:center;font-size:.8rem;color:#d6e6da;margin-top:8px}
+.mn{position:relative;padding:26px 28px 22px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.hd{text-align:center;position:relative;z-index:1}
+.tt{font:italic 800 clamp(2.6rem,5vw,3.7rem)/1 "Playfair Display",var(--sf);color:#fff;text-shadow:0 4px 18px #0009}
+.ts{font:700 2.1rem "Dancing Script",cursive;color:var(--or);text-shadow:0 3px 12px #0008;display:inline-flex;align-items:center;gap:10px}
+.ts svg{width:34px;height:34px}
+.bv{display:flex;align-items:center;justify-content:center;gap:14px;font-weight:800;color:#fff;margin-top:4px}
+.bv::before,.bv::after{content:"";width:90px;height:2px;background:linear-gradient(90deg,transparent,var(--or))}
+.bv::after{background:linear-gradient(270deg,transparent,var(--or))}
+.pf{position:absolute;top:0;right:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#17844a,#0a4a2c);border:1.5px solid #f4c64f99;color:#fff;z-index:3}
+.ball{position:absolute;top:var(--t);left:var(--l);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 33% 28%,#fffc 0 8%,transparent 26%),radial-gradient(circle at 50% 62%,var(--c1),var(--c2));box-shadow:0 8px 14px #0007}
+.ball::before{content:"";position:absolute;left:50%;bottom:98%;width:1.5px;height:var(--h);background:#e8c96a}
+.ball::after{content:"";position:absolute;left:50%;top:-7px;width:14px;height:9px;margin-left:-7px;border-radius:3px;background:#c9962b}
+.br{position:absolute;top:-8px;right:-10px;width:330px;opacity:.95;z-index:0}
+.cd{position:relative;background:linear-gradient(#fffdf6,#f8ecd2);color:var(--en);border-radius:20px;padding:18px;box-shadow:0 16px 34px #0007,inset 0 0 0 1px #f4c64f77;overflow:hidden}
+.r1{display:grid;grid-template-columns:1fr 1.15fr;gap:18px}
+.r2{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;box-shadow:inset 0 2px 0 #fff5,0 4px 10px #0004}
+.ro{background:linear-gradient(#ee3b48,#b5121f)}.vr{background:linear-gradient(#1fa055,#0f6a37)}.go{background:linear-gradient(#ffd96b,#e0a82e);color:#3a2600}
+.hh{display:flex;gap:12px;align-items:center}
+.hh h3{font:italic 800 1.2rem "Playfair Display",var(--sf)}
+.hh small{color:var(--gr);font-size:.82rem;display:block;font-family:Nunito,sans-serif;font-style:normal;font-weight:400}
+.rb{position:absolute;top:0;right:0;width:110px;pointer-events:none}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.tl div{background:linear-gradient(#fbeecb,#f1dba8);border:1px solid #e0b860;border-radius:12px;text-align:center;padding:10px 0;font:800 1.9rem "Playfair Display",var(--sf);line-height:1.1}
+.tl span{display:block;font:700 .72rem Nunito,sans-serif;color:var(--gr)}
+.tl div:last-child{color:var(--ro)}
+.bt{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:13px 18px;font-weight:800;color:#fff;background:linear-gradient(#f0303d,#b5121f);box-shadow:0 8px 18px #d3202f66,inset 0 1px 0 #fff6}
+.bt::after{content:"";position:absolute;top:0;left:-45%;width:30%;height:100%;background:linear-gradient(100deg,transparent,#fff5,transparent);transform:skewX(-20deg)}
+.bt.lt{background:linear-gradient(#f4fff6,#dff3e3);color:#0f6a37;box-shadow:inset 0 0 0 1.5px #13703f;padding:10px 16px}
+.bt.gd{background:linear-gradient(#fff0b8,#f4d06a);color:#5a3d00;box-shadow:inset 0 0 0 1.5px #c9962b;padding:10px 16px}
+.bt.lt::after,.bt.gd::after{display:none}
+.av{display:grid;gap:8px;margin-top:14px;grid-template-columns:repeat(6,1fr)}
+.dr{aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font:800 1.3rem "Playfair Display",var(--sf);background:linear-gradient(155deg,#17844a,#0a4a2c);box-shadow:inset 0 0 0 1.5px #f4c64f88,inset 0 2px 0 #fff3,0 6px 10px #0004}
+.dr.o{background:linear-gradient(#fffaf0,#f4e4c4);color:#13703f;font-size:1rem;box-shadow:inset 0 0 0 1.5px #c9962b}
+.dr.j{box-shadow:inset 0 0 0 2px var(--or),0 0 0 4px #f4c64f44,0 0 18px #f4c64f99}
+.sm{min-height:156px;display:flex;flex-direction:column;gap:8px}
+.sm .bt{margin-top:auto;align-self:flex-start}
+.sm p{color:var(--gr);font-size:.9rem;max-width:62%}
+.gh{position:absolute;right:-10px;bottom:-14px;width:120px;height:120px;opacity:.13;transform:rotate(12deg);stroke-width:1.4}
+.pt{margin-left:auto;width:11px;height:11px;border-radius:50%;background:var(--ro);box-shadow:0 0 0 4px #d3202f33}
+.ft{display:flex;align-items:center;justify-content:center;gap:16px;font:700 1.6rem "Dancing Script",cursive;color:#fff}
+.ft::before,.ft::after{content:"";width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--or))}
+.ft::after{background:linear-gradient(270deg,transparent,var(--or))}
+.ph{width:300px;flex:none;border-radius:44px;border:9px solid #151515;overflow:hidden;box-shadow:0 30px 60px #000a;position:relative}
+.ph .in{padding:12px 12px 14px;display:flex;flex-direction:column;gap:11px}
+.st{display:flex;justify-content:space-between;font-weight:800;font-size:.78rem;padding:0 8px}
+.tb2{display:flex;justify-content:space-between;align-items:center}
+.rd{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#17844a,#0a4a2c);border:1.5px solid #f4c64f99}
+.ph .tt{font-size:2.3rem}.ph .ts{font-size:1.4rem}.ph .ts svg{width:24px;height:24px}
+.ph .bv{font-size:.9rem}.ph .bv::before,.ph .bv::after{width:34px}
+.ph .cd{padding:14px;border-radius:18px}
+.ph .tl{margin:10px 0;gap:6px}.ph .tl div{font-size:1.35rem;padding:7px 0}
+.ph .av{grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.ph .hh h3{font-size:1rem}
+.rw{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.rw b{display:block;font-weight:800}.rw span{font-size:.8rem;color:var(--gr)}
+.rw .i:last-child{margin-left:auto;color:var(--gr)}
+.ph .ft{font-size:1.15rem}.ph .ft::before,.ph .ft::after{width:36px}
+.tab{display:flex;background:#052e1bf5;border-top:1px solid #f4c64f45;padding:8px 0 14px}
+.tab div{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 .7rem Nunito,sans-serif;color:#bcd3c3}
+.tab .on{color:#ff5a63}
+.note{flex:1 1 100%;text-align:center;color:#9fc3ac;font-size:.85rem}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="sl" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+<symbol id="cg" viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="32" rx="4" fill="#d3202f"/><rect x="5" y="18" width="54" height="12" rx="4" fill="#ee3b48"/><rect x="28" y="18" width="8" height="40" fill="#f4c64f"/><path d="M32 18C20 18 14 8 20 6c6-2 11 5 12 12zM32 18c12 0 18-10 12-12-6-2-11 5-12 12z" fill="#f4c64f"/></symbol>
+</svg>
+
+<div class="wrap">
+<div class="scroll">
+<div class="dk bg">
+  <aside class="sd">
+    <div class="lg"><b>Les Invisibles</b><i>du Showroom</i></div>
+    <div class="nv on"><svg class="i"><use href="#home"/></svg>Accueil</div>
+    <div class="nv"><svg class="i"><use href="#eye"/></svg>Mon invisible</div>
+    <div class="nv"><svg class="i"><use href="#gift"/></svg>Mon cadeau</div>
+    <div class="nv"><svg class="i"><use href="#bell"/></svg>Notifs</div>
+    <div class="nv"><svg class="i"><use href="#sl"/></svg>Plus</div>
+    <svg class="tree" viewBox="0 0 120 170"><polygon points="60,14 92,66 28,66" fill="#1a8a4b"/><polygon points="60,40 104,108 16,108" fill="#157a41"/><polygon points="60,70 114,142 6,142" fill="#0f6a37"/><rect x="54" y="142" width="12" height="16" fill="#7a4a21"/><polygon points="60,0 64,10 75,10 66,17 70,28 60,21 50,28 54,17 45,10 56,10" fill="#f4c64f"/><circle cx="46" cy="52" r="7" fill="#f4c64f" opacity=".25"/><circle cx="46" cy="52" r="3" fill="#ffe08a"/><circle cx="74" cy="88" r="7" fill="#ff5a63" opacity=".3"/><circle cx="74" cy="88" r="3" fill="#ff7a85"/><circle cx="40" cy="104" r="7" fill="#f4c64f" opacity=".25"/><circle cx="40" cy="104" r="3" fill="#ffe08a"/><circle cx="78" cy="126" r="3" fill="#fff"/><circle cx="34" cy="130" r="3" fill="#ff7a85"/><circle cx="62" cy="78" r="3" fill="#fff"/></svg>
+    <p>Les Invisibles, c'est plus qu'un jeu…</p>
+  </aside>
+  <main class="mn">
+    <svg class="br" viewBox="0 0 330 180" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M340 18C260 26 190 60 120 130" stroke="#0e5a30" stroke-width="5"/><path d="M340 18C260 26 190 60 120 130" stroke="#22a55a" stroke-width="30" stroke-dasharray="2 7" opacity=".9"/><path d="M340 70C285 78 240 105 205 160" stroke="#0e5a30" stroke-width="4"/><path d="M340 70C285 78 240 105 205 160" stroke="#1d8f4c" stroke-width="24" stroke-dasharray="2 7" opacity=".85"/></g><circle cx="196" cy="96" r="22" fill="#d3202f"/><circle cx="188" cy="88" r="7" fill="#fff" opacity=".5"/><circle cx="262" cy="52" r="16" fill="#f4c64f"/><circle cx="257" cy="46" r="5" fill="#fff" opacity=".6"/></svg>
+    <span class="ball" style="--t:0;--l:7%;--s:52px;--h:30px;--c1:#ffe38a;--c2:#b8841c"></span>
+    <span class="ball" style="--t:0;--l:17%;--s:40px;--h:62px;--c1:#ff5a63;--c2:#8d0f1b"></span>
+    <div class="pf"><svg class="i"><use href="#user"/></svg></div>
+    <div class="hd">
+      <div class="tt">Les Invisibles</div>
+      <div class="ts">du Showroom <svg viewBox="0 0 64 64"><use href="#cg"/></svg></div>
+      <div class="bv">Bienvenue Awa !</div>
+    </div>
+    <div class="r1">
+      <section class="cd">
+        <svg class="rb" viewBox="0 0 120 90" aria-hidden="true"><path d="M0 4C40-8 74 30 120 14V38C74 54 40 18 0 30z" fill="#f4c64f"/><path d="M0 4C40-8 74 30 120 14" fill="none" stroke="#fff6" stroke-width="2"/></svg>
+        <div class="hh"><div class="ic ro"><svg class="i"><use href="#gift"/></svg></div><h3>Ton cadeau à préparer<small>Vendredi 19 décembre à 08h53</small></h3></div>
+        <div class="tl"><div>9<span>Jours</span></div><div>23<span>Heures</span></div><div>58<span>Min</span></div><div>50<span>Sec</span></div></div>
+        <div class="bt"><svg class="i"><use href="#search"/></svg>Faire mon pari</div>
+      </section>
+      <section class="cd">
+        <div class="hh"><div class="ic ro"><svg class="i"><use href="#cal"/></svg></div><h3>Calendrier de l'avent<small>Une case chaque jour avant la révélation</small></h3></div>
+        <div class="av" data-n="12"></div>
+      </section>
+    </div>
+    <div class="r2">
+      <section class="cd sm"><svg class="i gh" style="color:#0f6a37"><use href="#info"/></svg><div class="hh"><div class="ic go"><svg class="i"><use href="#info"/></svg></div><h3>Règles du jeu</h3></div><p>Découvre comment ça marche.</p><div class="bt lt"><svg class="i"><use href="#info"/></svg>En savoir plus</div></section>
+      <section class="cd sm"><svg class="i gh" style="color:#d3202f"><use href="#eye"/></svg><div class="hh"><div class="ic ro"><svg class="i"><use href="#eye"/></svg></div><h3>Mon invisible</h3><span class="pt"></span></div><p>Ton pari : Koffi</p><div class="bt lt"><svg class="i"><use href="#eye"/></svg>Voir mon invisible</div></section>
+      <section class="cd sm"><svg class="i gh" style="color:#c9962b"><use href="#gift"/></svg><div class="hh"><div class="ic vr"><svg class="i"><use href="#gift"/></svg></div><h3>Mon cadeau</h3></div><p>Tu offres à Yao.</p><div class="bt gd"><svg class="i"><use href="#gift"/></svg>Ouvrir le chat</div></section>
+    </div>
+    <div class="ft">Les Invisibles, c'est plus qu'un jeu…</div>
+  </main>
+</div>
+</div>
+
+<div class="ph bg">
+  <div class="in">
+    <div class="st"><span>9:41</span><span>●●● 5G</span></div>
+    <div class="tb2"><div class="rd"><svg class="i"><use href="#menu"/></svg></div><div class="rd"><svg class="i"><use href="#bell"/></svg></div></div>
+    <div style="text-align:center"><div class="tt">Les Invisibles</div><div class="ts">du Showroom</div><div class="bv">Bienvenue Awa !</div></div>
+    <section class="cd">
+      <div class="hh"><div class="ic ro"><svg class="i"><use href="#gift"/></svg></div><h3>Ton cadeau à préparer<small>Ven. 19 déc. à 08h53</small></h3></div>
+      <div class="tl"><div>9<span>J</span></div><div>23<span>H</span></div><div>58<span>Min</span></div><div>50<span>Sec</span></div></div>
+      <div class="bt"><svg class="i"><use href="#search"/></svg>Faire mon pari</div>
+    </section>
+    <section class="cd"><div class="hh"><div class="ic ro"><svg class="i"><use href="#cal"/></svg></div><h3>Calendrier de l'avent</h3></div><div class="av" data-n="12"></div></section>
+    <section class="cd rw"><div class="ic ro"><svg class="i"><use href="#eye"/></svg></div><div><b>Mon invisible</b><span>Ton pari : Koffi</span></div><svg class="i"><use href="#chev"/></svg></section>
+    <section class="cd rw"><div class="ic vr"><svg class="i"><use href="#gift"/></svg></div><div><b>Mon cadeau</b><span>Tu offres à Yao</span></div><svg class="i"><use href="#chev"/></svg></section>
+    <section class="cd rw"><div class="ic go"><svg class="i"><use href="#info"/></svg></div><div><b>Règles du jeu</b><span>Comment ça marche</span></div><svg class="i"><use href="#chev"/></svg></section>
+    <div class="ft">C'est plus qu'un jeu…</div>
+  </div>
+  <div class="tab"><div class="on"><svg class="i"><use href="#home"/></svg>Accueil</div><div><svg class="i"><use href="#eye"/></svg>Invisible</div><div><svg class="i"><use href="#gift"/></svg>Cadeau</div><div><svg class="i"><use href="#bell"/></svg>Notifs</div><div><svg class="i"><use href="#sl"/></svg>Plus</div></div>
+</div>
+<p class="note">Maquette : le bouton rouge remplace « Écrire à mon invisible » par « Faire mon pari ». « Mon invisible » n'existe plus qu'à un seul endroit sur l'accueil.</p>
+</div>
+<script>
+document.querySelectorAll(".av").forEach(function(el){
+  var n=+el.dataset.n,h="";
+  for(var i=1;i<=n;i++){
+    var o=i<=2,j=i===3;
+    h+='<div class="dr'+(o?" o":"")+(j?" j":"")+'">'+(o?'<svg class="i"><use href="#check"/></svg>':"")+"<b>"+i+"</b></div>";
+  }
+  el.innerHTML=h;
+});
+</script>
+</body>
+</html>

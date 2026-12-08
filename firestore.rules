@@ -1,128 +1,124 @@
-// firestore.rules
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Compte organisateur : doit correspondre à ORGANISATEUR dans index.html
-    function isOrga() {
-      return request.auth != null
-        && request.auth.token.email == 'northon@invisibles.app';
+    function signed() { return request.auth != null; }
+    function orga() { return signed() && request.auth.token.email == 'northon@invisibles.app'; }
+    function revealOpen() {
+      return exists(/databases/$(database)/documents/config/event)
+        && get(/databases/$(database)/documents/config/event).data.get('revealOpen', false) == true;
+    }
+    function lienPath(uid) { return /databases/$(database)/documents/liens/$(uid); }
+
+    match /config/{id} {
+      allow read: if signed();
+      allow write: if orga();
     }
 
-    function signedIn() {
-      return request.auth != null;
+    match /annonces/{id} {
+      allow read: if signed();
+      allow create, delete: if orga();
     }
 
-    // Participants
+    // Profils : le prénom ne peut plus être modifié par le joueur lui-même
     match /users/{uid} {
-      allow read: if signedIn();
-
-      allow create: if signedIn()
-        && request.auth.uid == uid
+      function selfUpdateOk() {
+        let aff = request.resource.data.diff(resource.data).affectedKeys();
+        return aff.hasOnly(['wishes', 'prefs', 'chosen', 'portes', 'codeTemp'])
+          && (!aff.hasAny(['codeTemp']) || request.resource.data.codeTemp == false)
+          && (!aff.hasAny(['chosen']) || (request.resource.data.chosen == true && existsAfter(lienPath(uid))));
+      }
+      allow read: if signed();
+      allow create: if signed() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['name', 'chosen'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 40
         && request.resource.data.chosen == false;
-
-      // Choix de la personne à qui on offre (une seule fois)
-      allow update: if signedIn()
-        && request.auth.uid == uid
-        && resource.data.chosen == false
-        && request.resource.data.chosen == true
-        && request.resource.data.name == resource.data.name
-        && request.resource.data.keys().hasOnly(['name', 'chosen', 'wishes', 'prefs'])
-        && existsAfter(/databases/$(database)/documents/threads/$(uid));
-
-      // Liste de souhaits et notes : chacun modifie les siennes
-      allow update: if signedIn()
-        && request.auth.uid == uid
-        && request.resource.data.name == resource.data.name
-        && request.resource.data.chosen == resource.data.chosen
-        && request.resource.data.keys().hasOnly(['name', 'chosen', 'wishes', 'prefs'])
-        && (!('wishes' in request.resource.data)
-            || (request.resource.data.wishes is list
-                && request.resource.data.wishes.size() <= 20))
-        && (!('prefs' in request.resource.data)
-            || (request.resource.data.prefs is string
-                && request.resource.data.prefs.size() <= 400));
-
-      // Organisateur : peut remettre "chosen" à false
-      allow update: if isOrga()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['chosen'])
-        && request.resource.data.chosen == false;
-
-      // Organisateur : retirer un participant
-      allow delete: if isOrga();
+      allow update: if orga() || (signed() && request.auth.uid == uid && selfUpdateOk());
+      allow delete: if orga();
     }
 
-    // Tirage : threads/{id du donneur}
-    match /threads/{giver} {
-      allow read: if signedIn()
-        && (request.auth.uid == giver
-            || resource.data.receiver == request.auth.uid);
-
-      allow read: if isOrga();
-
-      allow create: if signedIn()
-        && request.auth.uid == giver
-        && request.resource.data.keys().hasOnly(['giver', 'receiver'])
-        && request.resource.data.giver == giver
+    // Lien SECRET donneur -> fil de discussion. Lisible par son propriétaire,
+    // par l'organisateur, et par tout le monde une fois le dévoilement ouvert.
+    match /liens/{uid} {
+      allow read: if signed() && (request.auth.uid == uid || orga() || revealOpen());
+      allow create: if signed() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['thread', 'receiver'])
+        && request.resource.data.thread is string
         && request.resource.data.receiver is string
-        && request.resource.data.receiver != giver
-        && exists(/databases/$(database)/documents/users/$(request.resource.data.receiver));
+        && request.resource.data.receiver != uid
+        && exists(/databases/$(database)/documents/users/$(request.resource.data.receiver))
+        && existsAfter(/databases/$(database)/documents/threads/$(request.resource.data.thread))
+        && existsAfter(/databases/$(database)/documents/taken/$(request.resource.data.receiver));
+      allow delete: if orga();
+    }
 
-      allow update: if false;
+    // Personnes déjà choisies : ne contient plus QUI les a choisies
+    match /taken/{receiver} {
+      allow read: if signed();
+      allow create: if signed()
+        && receiver != request.auth.uid
+        && request.resource.data.keys().hasOnly(['at'])
+        && getAfter(lienPath(request.auth.uid)).data.receiver == receiver;
+      allow delete: if orga();
+    }
 
-      // Organisateur : réinitialiser le jeu
-      allow delete: if isOrga();
+    // Paris : privés jusqu'au dévoilement, définitifs une fois créés
+    match /guesses/{uid} {
+      allow read: if signed() && (request.auth.uid == uid || revealOpen() || orga());
+      allow create: if signed()
+        && request.auth.uid == uid
+        && !revealOpen()
+        && request.resource.data.pick is string
+        && request.resource.data.pick != uid;
+      allow delete: if orga();
+    }
 
-      match /messages/{id} {
-        function thread() {
-          return get(/databases/$(database)/documents/threads/$(giver)).data;
-        }
-
-        function isParticipant() {
-          return signedIn()
-            && (request.auth.uid == thread().giver
-                || request.auth.uid == thread().receiver);
-        }
-
-        allow read: if isParticipant();
-
-        allow create: if isParticipant()
-          && request.resource.data.keys().hasOnly(['text', 'from', 'at'])
-          && request.resource.data.text is string
-          && request.resource.data.text.size() > 0
-          && request.resource.data.text.size() <= 2000
-          && request.resource.data.at == request.time
-          && ((request.resource.data.from == 'giver' && request.auth.uid == thread().giver)
-              || (request.resource.data.from == 'receiver' && request.auth.uid == thread().receiver));
-
-        allow update: if false;
-
-        // Organisateur : lire et supprimer pour vider les discussions
-        allow read, delete: if isOrga();
+    // Fils de discussion : identifiant aléatoire, ne contient QUE le receveur
+    match /threads/{tid} {
+      function isGiver() {
+        return signed() && exists(lienPath(request.auth.uid))
+          && get(lienPath(request.auth.uid)).data.thread == tid;
       }
-    }
+      function isReceiver() {
+        return signed()
+          && get(/databases/$(database)/documents/threads/$(tid)).data.receiver == request.auth.uid;
+      }
+      function myRole() { return isGiver() ? 'giver' : 'receiver'; }
+      function participant() { return isGiver() || isReceiver(); }
 
-    // Date et dévoilement : lecture pour tous, écriture organisateur seul
-    match /config/event {
-      allow read: if signedIn();
-      allow write: if isOrga()
-        && request.resource.data.keys().hasOnly(['revealAt', 'revealOpen']);
-    }
+      allow read: if signed() && (
+        resource.data.receiver == request.auth.uid
+        || isGiver()
+        || orga()
+        || revealOpen()
+      );
+      allow create: if signed()
+        && request.resource.data.keys().hasOnly(['receiver'])
+        && getAfter(lienPath(request.auth.uid)).data.thread == tid
+        && getAfter(lienPath(request.auth.uid)).data.receiver == request.resource.data.receiver;
+      allow delete: if orga();
 
-    // Annonces de l'organisateur : lues par tous, créées par lui seul
-    match /annonces/{id} {
-      allow read: if signedIn();
-      allow create: if isOrga()
-        && request.resource.data.keys().hasOnly(['text', 'at'])
-        && request.resource.data.text is string
-        && request.resource.data.text.size() > 0
-        && request.resource.data.text.size() <= 200
-        && request.resource.data.at == request.time;
-      allow update, delete: if false;
+      match /messages/{mid} {
+        allow read: if participant() || orga();
+        allow create: if participant()
+          && request.resource.data.from == myRole()
+          && request.resource.data.text is string
+          && request.resource.data.text.size() <= 2000;
+        allow update: if participant()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions'])
+          && request.resource.data.reactions
+               .diff(resource.data.get('reactions', {}))
+               .affectedKeys().hasOnly([myRole()]);
+        allow delete: if orga();
+      }
+
+      match /typing/{role} {
+        allow read: if participant() || orga();
+        allow create, update: if participant() && role == myRole();
+        allow delete: if (participant() && role == myRole()) || orga();
+      }
     }
   }
 }

@@ -1,4 +1,3 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -20,47 +19,42 @@
 <style>
 :root{--v0:#04261a;--v1:#073a24;--v2:#0c5232;--v3:#13703f;--or:#f4c64f;--or2:#c9962b;--rouge:#d3202f;--rouge2:#9c1220;--creme:#fcf3e1;--creme2:#f2e2c3;--encre:#12301f;--gris:#6b7a6e;--filet:#e6d6b4;--serif:"Playfair Display",Georgia,"Times New Roman",serif;--script:"Dancing Script","Brush Script MT",cursive}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html{height:100%}
 html,body{height:100%}
 body{font:1rem/1.5 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--creme);background:var(--v0);overflow:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 12% 8%,#f4c64f26,transparent 70%),radial-gradient(50% 40% at 92% 28%,#d3202f1c,transparent 70%),radial-gradient(70% 50% at 50% 105%,#f4c64f1f,transparent 70%),linear-gradient(#0b4f30,#04261a)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 30% 18%,#ffe9a077 0 3px,transparent 4px),radial-gradient(circle at 62% 12%,#ffe9a055 0 4px,transparent 5px),radial-gradient(circle at 80% 70%,#ffe9a044 0 3px,transparent 4px),radial-gradient(circle at 44% 88%,#ffe9a044 0 3px,transparent 4px),radial-gradient(60% 40% at 12% 8%,#f4c64f26,transparent 70%),radial-gradient(50% 40% at 92% 28%,#f4c64f1a,transparent 70%),linear-gradient(#0b4f30,#04261a)}
 h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
 #app{height:100dvh}
 .i{display:inline-flex}
 .i svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ico svg{width:22px;height:22px}
 .deco{display:inline-block;line-height:0}
 .deco svg{width:100%;height:100%;display:block}
 
-/* Guirlande */
-.lum{position:fixed;top:0;left:0;right:0;height:30px;display:flex;justify-content:space-around;pointer-events:none;z-index:6}
-.lum::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#f4c64f55}
-.lum span{width:8px;height:12px;margin-top:calc(4px + var(--y));border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:currentColor;box-shadow:0 0 12px 2px currentColor;animation:twinkle 2.2s ease-in-out infinite}
-
-/* Titres */
 .tt{font-style:italic;font-weight:800;font-size:clamp(2.6rem,9vw,4.4rem);line-height:1;color:var(--creme);text-shadow:0 4px 18px #0008}
 .ts{display:inline-block;font-family:var(--script);font-style:normal;font-weight:700;font-size:clamp(1.9rem,6.2vw,3rem);line-height:1.1;color:var(--or);text-shadow:0 3px 12px #0008;position:relative}
 .ts::after{content:"";position:absolute;left:4%;right:-4%;bottom:-2px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--or),transparent)}
 
-/* Champs et boutons */
 input{width:100%;padding:14px 18px;border:2px solid transparent;border-radius:999px;background:var(--creme);color:var(--encre);outline:none;transition:border-color .2s,box-shadow .2s}
 input::placeholder{color:#8d8a78}
 input:focus{border-color:var(--or);box-shadow:0 0 0 4px #f4c64f33}
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#e5303d,#b5121f);color:#fff;border:0;border-radius:999px;padding:14px 22px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px #d3202f55,inset 0 1px 0 #ffffff55;transition:transform .15s,filter .2s}
+textarea{width:100%;padding:14px 18px;border:2px solid var(--filet);border-radius:20px;background:#fff;color:var(--encre);outline:none;resize:vertical}
+textarea:focus{border-color:var(--or);box-shadow:0 0 0 4px #f4c64f33}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#f0303d,#b5121f);color:#fff;border:0;border-radius:999px;padding:14px 22px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px #d3202f55,inset 0 1px 0 #ffffff55;transition:transform .15s,filter .2s}
 .btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:brille 4.5s ease-in-out infinite}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:default}
 .btn.clair{background:transparent;color:var(--or);border:2px solid var(--or);box-shadow:none}
-.btn.clair::after{display:none}
+.btn.clair::after,.btn.env::after,.btn.env2::after{display:none}
 .btn.or{background:linear-gradient(#ffd96b,#e0a82e);color:#3a2600;box-shadow:0 8px 20px #f4c64f44,inset 0 1px 0 #fff9;animation:lueur 1.8s infinite}
+.btn.vert{background:linear-gradient(#0f6a3c,#0a4a2c);color:var(--creme);border:2px solid var(--or);box-shadow:none}
+.btn.clair.vertc{color:var(--v3);border-color:var(--v3)}
 .err{color:#ffb4ba;font-size:.9rem;font-weight:700}.err:empty{display:none}
 
-/* Cadre de l'app */
-.shell{height:100%;display:grid;grid-template-rows:auto 1fr auto;max-width:80rem;margin:0 auto}
+.shell{height:100%;display:grid;grid-template-rows:auto 1fr auto;max-width:90rem;margin:0 auto}
 .side{display:none}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(30px + env(safe-area-inset-top)) 16px 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 16px 8px}
 .brand{display:flex;align-items:center;gap:10px}
 .brand .lg{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(#ffd96b,#e0a82e);color:#3a2600;box-shadow:0 4px 14px #0006}
 .bt{display:flex;flex-direction:column;line-height:1}
@@ -71,114 +65,147 @@ input:focus{border-color:var(--or);box-shadow:0 0 0 4px #f4c64f33}
 .moi button:hover{background:#ffffff26}
 .main{min-height:0;overflow:auto;display:flex;flex-direction:column;overscroll-behavior:contain}
 .tabs{display:flex;background:#052e1bf7;border-top:1px solid #f4c64f45;padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{position:relative;flex:1;background:none;border:0;padding:10px 2px 14px;color:#bcd3c3;font-size:.75rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:color .2s}
+.tabs button{position:relative;flex:1;min-width:0;background:none;border:0;padding:10px 2px 14px;color:#bcd3c3;font-size:.7rem;font-weight:700;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:color .2s}
 .tabs button.actif{color:#ff5a63;font-weight:800}
 .tabs button.actif::after{content:"";position:absolute;bottom:5px;width:22px;height:3px;border-radius:3px;background:var(--rouge)}
 .ico{display:inline-flex;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.ico svg{width:22px;height:22px}
 .actif .ico{transform:translateY(-2px) scale(1.15)}
 .nouveau .ico{position:relative}
 .nouveau .ico::after{content:"";position:absolute;top:-2px;right:-6px;width:11px;height:11px;border-radius:50%;background:var(--rouge);border:2px solid #052e1b;animation:pouls 1.6s infinite}
 .page{width:100%;max-width:56rem;margin:0 auto;padding:12px 16px 32px}
 
-/* Entrées animées */
 .entre{animation:monte .55s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i,0) * 80ms)}
 
-/* Cartes */
-.carte{background:var(--creme);color:var(--encre);border-radius:24px;padding:22px;box-shadow:0 14px 34px #0007,inset 0 0 0 1px #f4c64f66}
+.carte{position:relative;background:linear-gradient(#fffdf6,#f8ecd2);color:var(--encre);border-radius:24px;padding:22px;box-shadow:0 14px 34px #0007,inset 0 0 0 1px #f4c64f77}
 
-/* Accueil */
-.home{display:grid;gap:16px;grid-template-columns:1fr}
-.hero{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;padding:6px 0 4px}
-.hero-t{display:flex;flex-direction:column;align-items:center;gap:6px}
-.bienv{margin-top:4px;font-weight:800;font-size:1.05rem;color:var(--creme)}
-.t1{width:clamp(44px,12vw,76px);height:clamp(54px,15vw,95px);animation:flotte 4s ease-in-out infinite}
-.t2{width:clamp(44px,11vw,70px);height:clamp(44px,11vw,70px);animation:flotte 3.2s ease-in-out infinite .6s}
-.revele{display:flex;flex-direction:column;gap:14px}
+.home{position:relative;display:grid;gap:16px;grid-template-columns:1fr}
+.page.home{max-width:72rem}
+.ball,.branche{display:none}
+.hero{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px 0 4px}
+.hero-s{display:flex;align-items:center;justify-content:center;gap:10px}
+.hero-s .deco{width:clamp(30px,8vw,40px);height:clamp(30px,8vw,40px);animation:flotte 3.2s ease-in-out infinite}
+.bienv{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px;font-weight:800;font-size:1.05rem;color:var(--creme)}
+.bienv::before,.bienv::after{content:"";width:clamp(24px,10vw,90px);height:2px;background:linear-gradient(90deg,transparent,var(--or))}
+.bienv::after{background:linear-gradient(270deg,transparent,var(--or))}
+.hero .desk{display:none}
+.revele{display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.ruban{position:absolute;top:0;right:0;width:96px;pointer-events:none}
 .rh{display:flex;align-items:center;gap:14px;text-align:left}
-.rg{width:60px;height:60px;flex:none;animation:flotte 3s ease-in-out infinite}
+.rg{width:56px;height:56px;flex:none;animation:flotte 3s ease-in-out infinite}
 .revele .intro{font-family:var(--serif);font-weight:800;font-size:1.25rem;color:var(--encre);line-height:1.2}
 .revele .date{font-size:.9rem;color:var(--gris);font-weight:600}
-.revele .pause{text-align:center;color:var(--gris);font-weight:600}
+.pause{text-align:center;color:var(--gris);font-weight:600}
 .compteur{display:flex;gap:10px;width:100%}
-.box{flex:1;background:var(--creme2);border-radius:16px;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:inset 0 0 0 1px #c9962b55}
+.box{flex:1;background:linear-gradient(#fbeecb,#f1dba8);border-radius:16px;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:inset 0 0 0 1px #e0b860}
 .box b{font-family:var(--serif);font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;color:var(--encre);line-height:1.1;font-variant-numeric:tabular-nums}
 .box span{font-size:.75rem;font-weight:800;color:var(--gris)}
 .box:last-child b{animation:tic 1s infinite}
-.revele .btn{width:100%}
+.revele .btn{width:100%;margin-top:auto}
 .fete{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--serif);font-style:italic;font-weight:800;font-size:1.6rem;color:var(--rouge);animation:flotte 1.6s ease-in-out infinite}
-.mot{border-left:6px solid var(--or2)}
-.poeme{font-style:italic;font-size:clamp(1.05rem,2.3vw,1.2rem);line-height:1.7;display:flex;flex-direction:column;gap:8px}
+.mot{text-align:center;font-style:italic;color:var(--creme2);font-size:.95rem;line-height:1.6;max-width:40rem;margin:4px auto 0}
 .annonce{display:flex;flex-direction:column;gap:8px;border-left:6px solid var(--rouge)}
 .annonce .ent{display:flex;align-items:center;gap:8px;color:var(--rouge);font-weight:800}
 .annonce small{color:var(--gris)}
+.trio{display:grid;gap:12px;grid-template-columns:1fr}
+.sm{flex-wrap:wrap}
+.sm .pill{display:none}
 
-/* Discussion */
+.avent{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (min-width:700px){.avent{grid-template-columns:repeat(6,1fr);gap:10px}}
+.porte{position:relative;aspect-ratio:1;border:0;border-radius:12px;cursor:pointer;background:linear-gradient(#fffaf0,#f4e4c4);box-shadow:inset 0 0 0 2px #e0a82e,0 6px 10px #0004;perspective:600px;font:inherit}
+.porte .dedans{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--v3)}
+.porte .dedans svg{stroke-width:3.4}
+.porte .dedans b{font-family:var(--serif);font-weight:800;font-size:1.15rem;line-height:1.1;color:var(--encre)}
+.porte .van{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:linear-gradient(155deg,#17844a,#0a4a2c);box-shadow:inset 0 0 0 1.5px #f4c64f88,inset 0 2px 0 #fff3;color:#fff;font-family:var(--serif);font-weight:800;font-size:1.3rem;transform-origin:left center;transition:transform .7s cubic-bezier(.3,1.3,.5,1);backface-visibility:hidden}
+.porte.ouverte .van{transform:rotateY(-115deg)}
+.porte.agite{animation:secoue 3s ease-in-out infinite,halo 1.8s ease-in-out infinite}
+.porte.agite .van{box-shadow:inset 0 0 0 2px var(--or),inset 0 2px 0 #fff3}
+.porte.fermee{cursor:default}
+.porte.fermee .van{background:linear-gradient(155deg,#0d4a2c,#072e1c);color:#ffffff59;box-shadow:inset 0 0 0 1.5px #ffffff1f}
+.porte.dispo .van{box-shadow:inset 0 0 0 2px var(--or),inset 0 2px 0 #fff3}
+.porte .cad{position:absolute;right:5px;bottom:5px;opacity:.7;display:flex}
+
 .chat{flex:1;min-height:0;width:100%;max-width:56rem;margin:0 auto;display:flex;flex-direction:column}
-.titre{padding:14px 18px;background:#052e1bcc;border-bottom:1px solid #f4c64f40}
-.titre h2{font-size:clamp(1.25rem,3vw,1.6rem);font-style:italic;color:var(--creme)}
-.titre small{display:block;color:#bcd3c3;font-size:.8rem;margin-top:2px}
-.titre .btn{width:100%;margin-top:12px}
+.chat>.page{flex:1;overflow:auto}
+.titre{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#052e1bcc;border-bottom:1px solid #f4c64f40}
+.chat.recu .titre{background:linear-gradient(#6b1a24f2,#052e1bcc);border-bottom-color:#ff5a6366}
+.chat.offre .titre{background:linear-gradient(#0f6a3cf2,#052e1bcc);border-bottom-color:#5fe08f66}
+.ti{min-width:0}
+.ti h2{font-size:1.15rem;font-style:italic;color:var(--creme);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti small{display:block;color:#d6e6da;font-size:.8rem;margin-top:2px}
+.bandeau{padding:10px 14px;background:#052e1bcc;border-bottom:1px solid #f4c64f40}
+.bandeau .btn{width:100%}
+.duo{display:flex;flex-direction:column;gap:8px}
+.mission{display:flex;flex-direction:column;gap:8px;text-align:left}
+.mission .ml{display:flex;align-items:center;gap:6px;color:var(--or)}
+.mission p{color:var(--creme);font-size:.95rem}
+.mission .mb{display:flex;gap:8px}
+.mission .btn{flex:1;width:auto;padding:10px 12px;font-size:.9rem}
 .msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
 .vide{display:flex;flex-direction:column;align-items:center;gap:10px;margin:auto;color:var(--creme2);text-align:center;padding:20px}
 .vide .i svg{width:44px;height:44px;color:var(--or)}
-.bulle{max-width:min(78%,32rem);padding:10px 15px;border-radius:20px 20px 20px 6px;line-height:1.45;word-break:break-word;background:var(--creme);color:var(--encre);align-self:flex-start;animation:pop .25s both;transform-origin:bottom left;box-shadow:0 4px 12px #0004}
-.bulle.moi{background:#d8f5bf;color:var(--encre);font-size:1rem;font-weight:400;gap:2px 10px;border-radius:20px 20px 6px 20px;align-self:flex-end;transform-origin:bottom right}
+.bulle{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 10px;max-width:min(78%,32rem);padding:10px 15px;border-radius:20px 20px 20px 6px;line-height:1.45;word-break:break-word;background:var(--creme);color:var(--encre);align-self:flex-start;animation:pop .25s both;transform-origin:bottom left;box-shadow:0 4px 12px #0004;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.bulle.moi{background:#d8f5bf;border-radius:20px 20px 6px 20px;align-self:flex-end;transform-origin:bottom right}
+.bulle .h{margin-left:auto;font-size:.7rem;color:var(--gris);display:inline-flex;gap:4px;align-items:center}
+.bulle .tk{font-style:normal;color:var(--v3);letter-spacing:-2px}
+.rxs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px}
+.rxs:empty{display:none}
+.rx{background:#0000000f;border-radius:999px;padding:1px 8px;font-size:1rem;line-height:1.5;animation:pop .25s both}
+.rx.mine{background:#f4c64f55;box-shadow:inset 0 0 0 1px var(--or2)}
+.picker{flex-basis:100%;display:flex;justify-content:space-around;gap:2px;background:#fff;border-radius:999px;padding:4px 6px;box-shadow:0 4px 14px #0004;animation:pop .18s both}
+.picker button{background:none;border:0;font-size:1.4rem;line-height:1.2;cursor:pointer;padding:2px 6px;border-radius:50%;transition:transform .15s}
+.picker button:hover{transform:scale(1.25)}
+.ecrit{padding:4px 18px 6px;font-size:.85rem;font-style:italic;color:var(--creme2);background:#052e1bcc}
+.ecrit:empty{display:none}
+.ecrit .pts{margin-left:6px;letter-spacing:3px;color:var(--or);animation:clignote 1s infinite}
 .saisie{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #f4c64f40;background:#052e1bcc}
-.saisie .btn{padding:0 22px}
-.liste{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));padding:16px}
+.saisie input{flex:1}
+.saisie .btn.env{flex:none;width:48px;height:48px;padding:0;border-radius:50%;background:linear-gradient(#1a8a4b,#0f6a37);box-shadow:0 6px 16px #0006,inset 0 1px 0 #ffffff55}
+.liste{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));padding:16px;overflow:auto}
 .liste .btn{background:var(--creme);color:var(--encre);box-shadow:inset 0 0 0 2px #f4c64f88;justify-content:flex-start;text-align:left}
 .liste .btn::after{display:none}
 .liste .btn:hover{background:#fff}
+.liste2{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 
-/* Organisateur */
 .orga{display:grid;gap:16px;grid-template-columns:1fr}
 .orga .carte{display:flex;flex-direction:column;gap:12px}
 .orga h3{font-size:1.2rem;font-style:italic}
 .orga input{background:#fff;border:2px solid var(--filet)}
-.ligne{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--creme2);border-radius:12px;font-size:.95rem}
+.ligne{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--creme2);border-radius:12px;font-size:.95rem}
 .ligne span:last-child{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.ligne .nom{flex:1}
 .ok{color:var(--v3)}.att{color:var(--gris)}
-.orga .btn.clair{color:var(--rouge);border-color:var(--rouge)}
+.page.orga{max-width:64rem}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+.stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:20px;background:#052e1bd9;box-shadow:inset 0 0 0 1px #f4c64f66}
+.stat b{font-family:var(--serif);font-size:2rem;font-weight:800;line-height:1.1;color:var(--or)}
+.stat span{font-size:.78rem;font-weight:800;color:var(--creme2)}
+.suivi{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:20px;background:#052e1bd9;box-shadow:inset 0 0 0 1px #f4c64f66;font-weight:700;color:var(--creme)}
+.barre{height:10px;border-radius:99px;background:#ffffff1f;overflow:hidden}
+.barre i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#1fa055,var(--or));transition:width .6s}
+.oh{display:flex;align-items:center;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;flex:none;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:800;white-space:nowrap}
+.chip.ok{background:#dff3e3;color:#0f6a37;box-shadow:inset 0 0 0 1.5px #13703f}
+.chip.att{background:#fff0b8;color:#5a3d00;box-shadow:inset 0 0 0 1.5px #c9962b}
+.chip.off{background:#ece4d2;color:var(--gris);box-shadow:inset 0 0 0 1.5px #c9b88f}
+.dateg{font-family:var(--serif);font-style:italic;font-weight:800;font-size:1.3rem;line-height:1.3}
+.duo2{display:flex;gap:10px}
+.duo2 .btn{flex:1;padding:12px 10px}
+.pers{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--creme2);border-radius:16px}
+.pers .av{width:40px;height:40px;font-size:1.05rem}
+.ann{display:flex;flex-direction:column;gap:2px;padding:10px 14px;background:var(--creme2);border-radius:14px}
+.ann small{color:var(--gris)}
+.carte.danger{box-shadow:inset 0 0 0 2px #d3202f66,0 14px 34px #0007}
+.btn.clair.danger{color:var(--rouge);border-color:var(--rouge)}
+@media (min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
 
-/* Connexion */
 .login{height:100%;overflow:auto;display:flex;overscroll-behavior:contain}
-.login-in{width:100%;max-width:70rem;margin:auto;padding:calc(34px + env(safe-area-inset-top)) 16px 28px;display:grid;gap:16px;align-items:center}
-.photo {
-    position: relative;
-    overflow: hidden;
-    border-radius: 28px;
-    border: 4px solid var(--creme);
-    box-shadow: 0 20px 50px #000a, 0 0 0 2px #f4c64f88;
-    aspect-ratio: 4/3;
-    width: 100%;
-    height: auto;
-    max-height: none;
-    background: var(--v2);
-}
-
-.photo img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    background: var(--v2);
-}
-
-.photo-ov {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 70px 16px 18px;
-    text-align: center;
-    background: linear-gradient(transparent, #04261ad9 55%, #04261af2);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-}
+.login-in{width:100%;max-width:70rem;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px 28px;display:grid;gap:16px;align-items:center}
+.photo{position:relative;overflow:hidden;border-radius:28px;border:4px solid var(--creme);box-shadow:0 20px 50px #000a,0 0 0 2px #f4c64f88;aspect-ratio:4/3;width:100%;background:var(--v2)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:var(--v2)}
+.photo-ov{position:absolute;left:0;right:0;bottom:0;padding:70px 16px 18px;text-align:center;background:linear-gradient(transparent,#04261ad9 55%,#04261af2);display:flex;flex-direction:column;align-items:center;gap:4px}
 .formulaire{position:relative;overflow:hidden;background:#052e1bd9;border-radius:28px;padding:24px 22px 46px;display:flex;flex-direction:column;gap:14px;text-align:center;box-shadow:0 20px 50px #0008,inset 0 0 0 1px #f4c64f66}
 .acc{font-weight:700;color:var(--creme)}
 .aide{font-size:.85rem;color:#bcd3c3}
@@ -189,20 +216,19 @@ input:focus{border-color:var(--or);box-shadow:0 0 0 4px #f4c64f33}
 .g1{left:-6px;width:56px;height:56px;transform:rotate(-8deg)}
 .g2{right:-4px;width:50px;height:62px}
 .formulaire>*:not(.deco){position:relative;z-index:1}
-@media (min-width:900px){.login-in{grid-template-columns:1.25fr 1fr;gap:40px;padding:50px 40px}.photo{aspect-ratio:auto;max-height:none;height:min(78vh,44rem)}.formulaire{padding:36px 32px 40px}}
+@media (min-width:900px){.login-in{grid-template-columns:1.25fr 1fr;gap:40px;padding:50px 40px}.photo{aspect-ratio:auto;height:min(78vh,44rem)}.formulaire{padding:36px 32px 40px}}
 
-/* Composants communs */
-.icobtn{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#ffffff14;border:1px solid #f4c64f55;color:var(--creme);cursor:pointer;transition:background .2s,transform .15s}
-.icobtn:hover{background:#ffffff26}
+.icobtn{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(#17844a,#0a4a2c);border:1.5px solid #f4c64f99;color:var(--creme);cursor:pointer;transition:filter .2s,transform .15s}
+.icobtn:hover{filter:brightness(1.15)}
 .icobtn:active{transform:scale(.92)}
+.icobtn.mini{width:34px;height:34px;background:#0000000f;border-color:#c9962b77;color:var(--encre)}
 .pousse{margin-left:auto}
 .bell.nouveau{position:relative}
 .bell.nouveau::after{content:"";position:absolute;top:8px;right:10px;width:11px;height:11px;border-radius:50%;background:var(--rouge);border:2px solid var(--v1);animation:pouls 1.6s infinite}
 .pt{display:inline-block;flex:none;width:11px;height:11px;border-radius:50%;background:var(--rouge);box-shadow:0 0 0 3px #d3202f33}
-.btn .pt{background:#fff;box-shadow:0 0 0 3px #ffffff55}
-.rond{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;color:#fff;background:#6b7a6e}
-.rond.rouge{background:linear-gradient(#e5303d,#b5121f)}
-.rond.vert{background:linear-gradient(#1a8a4b,#0f6a37)}
+.rond{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;color:#fff;background:var(--gris);box-shadow:inset 0 2px 0 #fff5,0 4px 10px #0004}
+.rond.rouge{background:linear-gradient(#ee3b48,#b5121f)}
+.rond.vert{background:linear-gradient(#1fa055,#0f6a37)}
 .rond.or{background:linear-gradient(#ffd96b,#e0a82e);color:#3a2600}
 .av{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(#ffd96b,#e0a82e);color:#3a2600;font-family:var(--serif);font-weight:800;font-size:1.2rem;box-shadow:0 0 0 2px #fcf3e1}
 .entete{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
@@ -217,11 +243,8 @@ button.carte:active{transform:scale(.985)}
 .rang>.i:last-child{color:var(--gris)}
 .colonne{display:flex;flex-direction:column;gap:12px}
 .texte{line-height:1.6}.texte.gris{color:var(--gris)}
-textarea{width:100%;padding:14px 18px;border:2px solid var(--filet);border-radius:20px;background:#fff;color:var(--encre);outline:none;resize:vertical}
-textarea:focus{border-color:var(--or);box-shadow:0 0 0 4px #f4c64f33}
-.btn.vert{background:linear-gradient(#0f6a3c,#0a4a2c);color:var(--creme);border:2px solid var(--or);box-shadow:none}
 .deco.mini{width:44px;height:54px;flex:none}
-.plus,.hub{display:grid;gap:14px;grid-template-columns:1fr}
+.plus{display:grid;gap:14px;grid-template-columns:1fr}
 .profil{cursor:default}
 .notifs{display:flex;flex-direction:column;gap:12px}
 .notif{padding:16px 18px}
@@ -229,88 +252,78 @@ textarea:focus{border-color:var(--or);box-shadow:0 0 0 4px #f4c64f33}
 .regles li{display:flex;gap:14px;align-items:flex-start}
 .regles b{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(#e5303d,#b5121f);color:#fff;font-family:var(--serif)}
 .regles span{padding-top:4px}
-
-/* Accueil des discussions */
-.invisible{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.invisible .btn{width:100%}
-.deco.big{width:104px;height:104px;animation:flotte 3.4s ease-in-out infinite}
-.kicker{font-family:var(--serif);font-style:italic;font-weight:800;font-size:1.5rem}
-.pastille{display:inline-flex;align-items:center;gap:10px;width:100%;justify-content:center;padding:14px 22px;border-radius:999px;background:var(--creme2);box-shadow:inset 0 0 0 2px #c9962b88;font-family:var(--serif);font-weight:800;font-size:1.7rem;color:var(--encre)}
-.pastille.mystere{letter-spacing:.15em;color:var(--gris)}
-.expl{color:var(--gris);line-height:1.5}
-.pause{color:var(--gris);font-weight:600}
-
-/* Discussion : en-tête et saisie */
-.titre{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)*0) 14px}
-.ti{min-width:0}
-.ti h2{font-size:1.15rem;font-style:italic;color:var(--creme);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bulle{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 10px}
-.bulle .h{margin-left:auto;font-size:.7rem;color:#6b7a6e;display:inline-flex;gap:4px;align-items:center}
-.bulle .tk{font-style:normal;color:#13703f;letter-spacing:-2px}
-.saisie input{flex:1}
-.saisie .btn.env{flex:none;width:48px;height:48px;padding:0;border-radius:50%;background:linear-gradient(#1a8a4b,#0f6a37);box-shadow:0 6px 16px #0006,inset 0 1px 0 #ffffff55}
-.saisie .btn.env::after{display:none}
-
-@media (min-width:1000px){.hub{grid-template-columns:1fr 1fr;align-items:start}.plus{max-width:34rem}.rules{grid-column:1/-1}}
-
-/* Souhaits, tiroir, organisateur */
-.tl{display:flex;align-items:center;gap:10px;min-width:0}
 .souhaits{display:flex;flex-direction:column;gap:8px}
 .souhait{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--creme2);border-radius:14px}
 .etoile{display:inline-flex;color:var(--rouge)}
 .st{flex:1;min-width:0;word-break:break-word}
-.icobtn.mini{width:34px;height:34px;background:#0000000f;border-color:#c9962b77;color:var(--encre)}
 .ajout{display:flex;gap:8px}
 .btn.env2{flex:none;width:48px;height:48px;padding:0;border-radius:50%;background:linear-gradient(#1a8a4b,#0f6a37)}
-.btn.env2::after{display:none}
-.btn.clair.vertc{color:var(--v3);border-color:var(--v3)}
-.ligne{align-items:center}
-.ligne .nom{flex:1}
-.drawer-bg{position:fixed;inset:0;z-index:140;background:#000a;opacity:0;transition:opacity .3s}
-.drawer-bg.open{opacity:1}
-.drawer{position:fixed;top:0;bottom:0;left:0;z-index:150;width:min(84vw,20rem);display:flex;flex-direction:column;gap:18px;padding:calc(30px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(#073a24,#04261a);border-right:1px solid #f4c64f66;box-shadow:12px 0 40px #000a;transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
-.drawer.open{transform:none}
-.drawer-t{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.drawer nav{display:flex;flex-direction:column;gap:4px;flex:1;overflow:auto}
-.drawer nav button{display:flex;align-items:center;gap:14px;background:none;border:0;border-radius:14px;padding:13px 14px;color:var(--creme);font-weight:700;cursor:pointer;text-align:left}
-.drawer nav button:hover,.drawer nav button:active{background:#ffffff1a}
-.drawer-b{display:flex;flex-direction:column;gap:12px;color:var(--creme2);font-weight:700}
-@media (min-width:1000px){.drawer,.drawer-bg{display:none}}
+.verdict{font-weight:800;font-size:1.05rem;line-height:1.4}
 
-/* Neige, toast, révélation */
+
 #neige{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5;contain:layout paint}
 #neige span{position:absolute;top:-20px;border-radius:50%;background:#fff;will-change:transform;animation:chute linear infinite}
-.toast{position:fixed;top:calc(40px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:200;background:linear-gradient(#ffd96b,#e0a82e);color:#3a2600;font-weight:800;padding:12px 20px;border-radius:30px;box-shadow:0 8px 30px #0008;animation:descend .4s both;max-width:90vw;text-align:center}
+.toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:200;background:linear-gradient(#ffd96b,#e0a82e);color:#3a2600;font-weight:800;padding:12px 20px;border-radius:30px;box-shadow:0 8px 30px #0008;animation:descend .4s both;max-width:90vw;text-align:center}
+
+.dlg-bg{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:#000b;animation:fondu .2s both}
+.dlg{width:min(100%,24rem);display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 22px 20px;text-align:center;color:var(--encre);background:linear-gradient(#fffdf6,#f8ecd2);border-radius:24px;box-shadow:0 24px 60px #000c,inset 0 0 0 1px #f4c64f99;animation:pop .22s both}
+.dlg .rond{width:58px;height:58px}
+.dlg h3{font-size:1.35rem;font-style:italic}
+.dlg p{color:var(--gris);line-height:1.5}
+.dlg input{background:#fff;border:2px solid var(--filet)}
+.dlg .num{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:linear-gradient(155deg,#17844a,#0a4a2c);box-shadow:inset 0 0 0 2px var(--or),0 8px 18px #0005;color:#fff;font-family:var(--serif);font-weight:800;font-size:2.2rem}
+.dlg .sur{font-family:var(--script);font-size:1.5rem;line-height:1;color:var(--or2)}
+.dlg .msg{font-family:var(--serif);font-style:italic;font-weight:800;font-size:1.3rem;line-height:1.45;color:var(--encre)}
+.dlg-b{display:flex;gap:10px;width:100%;margin-top:6px}
+.dlg-b .btn{flex:1;padding:12px 14px}
+.dlg .btn.clair{color:var(--v3);border-color:var(--v3)}
 .rv{position:fixed;inset:0;z-index:100;color:var(--creme);background:radial-gradient(circle at 50% 38%,#0f6a3c,#04261a 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:24px;overflow:hidden}
 .rv>*:not(.rv-rays){position:relative}
 .rv-rays{position:absolute;left:50%;top:40%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(#f4c64f30 0 7deg,transparent 7deg 20deg);-webkit-mask-image:radial-gradient(circle,#000,transparent 55%);mask-image:radial-gradient(circle,#000,transparent 55%);animation:tourne 40s linear infinite;will-change:transform}
-.rv-g{width:clamp(90px,22vw,150px);height:clamp(90px,22vw,150px);animation:rebond 1.4s ease-in-out infinite}
+.rv>.rv-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.rv>.rv-flash{position:absolute;left:50%;top:42%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;opacity:0;pointer-events:none;z-index:2}
+.rv.ouvert>.rv-flash{animation:flash 1s ease-out}
+.rv-box{width:clamp(120px,30vw,190px);height:clamp(120px,30vw,190px);animation:rebond 1.4s ease-in-out infinite}
+.rv-box svg{width:100%;height:100%;overflow:visible;display:block}
+.rv-box .lid{transform-box:fill-box;transform-origin:left bottom;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .7s}
+.rv.tremble .rv-box{animation:tremble .18s linear infinite}
+.rv.fort .rv-box{animation:tremble .07s linear infinite}
+.rv.ouvert .rv-box{animation:none;transform:scale(1.15);transition:transform .5s}
+.rv.ouvert .rv-box .lid{transform:translate(20px,-70px) rotate(24deg);opacity:0}
+.rv.nom .rv-box{display:none}
 .rv-attente{font-family:var(--serif);font-style:italic;font-weight:800;font-size:clamp(1.6rem,4vw,2.3rem);animation:fondu 1s both}
 .rv-points{font-size:1.5rem;letter-spacing:8px;color:var(--or);animation:clignote 1s infinite}
-.rv-nom{font-family:var(--serif);font-style:italic;color:var(--or);font-size:clamp(3rem,12vw,7rem);font-weight:800;opacity:0;transform:scale(.2) rotate(-8deg);transition:all .9s cubic-bezier(.2,1.4,.4,1);text-shadow:0 8px 40px #000a;word-break:break-word;line-height:1.05}
-.rv.go .rv-nom{opacity:1;transform:none}
-.rv.go .rv-points,.rv.go .rv-g{display:none}
-.rv-fermer{opacity:0;pointer-events:none;transition:opacity .6s .9s;width:70%;max-width:280px}
-.rv.go .rv-fermer{opacity:1;pointer-events:auto}
-.confetti{position:absolute;top:-16px;width:9px;height:14px;animation:confetti linear forwards}
+.rv.nom .rv-points{display:none}
+.rv-flaps{display:none;flex-wrap:wrap;justify-content:center;gap:clamp(4px,1vw,10px);max-width:96vw;perspective:600px}
+.rv.nom .rv-flaps{display:flex}
+.flap{position:relative;display:grid;place-items:center;width:clamp(34px,10vw,84px);height:clamp(52px,15vw,120px);overflow:hidden;border-radius:10px;background:linear-gradient(#1c1c1c 50%,#0d0d0d 50%);color:var(--or);font-family:var(--serif);font-weight:800;font-size:clamp(2rem,9vw,5rem);box-shadow:0 6px 18px #000a,inset 0 0 0 1px #ffffff1a}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#000c}
+.flap.set{animation:claque .35s cubic-bezier(.3,1.6,.5,1)}
+.flap.esp{width:.5em;background:none;box-shadow:none}
+.flap.esp::after{display:none}
+.rv-actions{display:flex;flex-direction:column;gap:10px;width:76%;max-width:300px;opacity:0;pointer-events:none;transition:opacity .6s}
+.rv.fini .rv-actions{opacity:1;pointer-events:auto}
+.rv-actions .btn{width:100%}
 
 @keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 @keyframes monte{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes rebond{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.06)}}
-@keyframes twinkle{50%{opacity:.3}}
+@keyframes tremble{0%{transform:translateX(0) rotate(0)}25%{transform:translateX(-6px) rotate(-4deg)}75%{transform:translateX(6px) rotate(4deg)}100%{transform:none}}
+@keyframes claque{0%{transform:rotateX(-85deg)}100%{transform:none}}
+@keyframes flash{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(110)}}
 @keyframes tic{0%{transform:scale(1.14);color:var(--rouge)}100%{transform:none}}
 @keyframes brille{0%,60%{left:-60%}100%{left:130%}}
 @keyframes tourne{to{transform:rotate(360deg)}}
 @keyframes pouls{50%{transform:scale(1.3)}}
 @keyframes lueur{0%,100%{box-shadow:0 8px 20px #f4c64f44,0 0 0 0 #f4c64f77}50%{box-shadow:0 8px 20px #f4c64f44,0 0 0 10px #f4c64f00}}
+@keyframes secoue{0%,58%,100%{transform:none}62%{transform:rotate(-10deg) translateX(-2px)}66%{transform:rotate(10deg) translateX(2px)}70%{transform:rotate(-8deg)}74%{transform:rotate(8deg)}78%{transform:rotate(-5deg)}82%{transform:rotate(4deg)}86%{transform:rotate(-2deg)}90%{transform:none}}
+@keyframes halo{0%,100%{box-shadow:inset 0 0 0 2px var(--or),0 0 8px #f4c64f88}50%{box-shadow:inset 0 0 0 2px var(--or),0 0 22px #f4c64fdd}}
 @keyframes chute{from{transform:translate3d(0,-10vh,0)}to{transform:translate3d(var(--d),112vh,0)}}
 @keyframes fondu{from{opacity:0}to{opacity:1}}
 @keyframes clignote{50%{opacity:.2}}
 @keyframes descend{from{opacity:0;transform:translate(-50%,-20px)}to{opacity:1;transform:translate(-50%,0)}}
-@keyframes confetti{to{transform:translate(var(--d),108vh) rotate(var(--r))}}
 
-/* Tablette */
 @media (min-width:700px){
   .page{padding:20px 28px 40px}
   .carte{padding:28px 30px}
@@ -318,21 +331,33 @@ textarea:focus{border-color:var(--or);box-shadow:0 0 0 4px #f4c64f33}
   .saisie{padding-left:24px;padding-right:24px}
   .top{padding-left:28px;padding-right:28px}
 }
-/* Ordinateur : menu latéral */
 @media (min-width:1000px){
-  .shell{grid-template-columns:17rem 1fr;grid-template-rows:100%}
+  .shell{grid-template-columns:15rem 1fr;grid-template-rows:100%}
   .top,.tabs{display:none}
-  .side{display:flex;flex-direction:column;gap:26px;padding:48px 20px 28px;background:linear-gradient(#073a24f2,#04261af2);border-right:1px solid #f4c64f45}
+  .side{display:flex;flex-direction:column;gap:22px;padding:28px 14px 22px;background:#052e1bd9;border-right:1px solid #f4c64f55}
   .side nav{display:flex;flex-direction:column;gap:6px;flex:1}
-  .side nav button{position:relative;display:flex;align-items:center;gap:12px;background:none;border:0;border-radius:16px;padding:13px 14px;color:#cfe3d3;font-weight:700;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+  .side nav button{position:relative;display:flex;align-items:center;gap:12px;background:none;border:0;border-radius:12px;padding:12px 14px;color:#d6e6da;font-weight:700;text-align:left;cursor:pointer;transition:background .2s,color .2s}
   .side nav button:hover{background:#ffffff14;color:#fff}
-  .side nav button.actif{background:var(--creme);color:var(--rouge)}
+  .side nav button.actif{background:linear-gradient(#2aa85a,#13703f);color:#fff;box-shadow:inset 0 1px 0 #fff5,0 6px 14px #0006}
   .side nav button.actif .ico{transform:scale(1.1)}
   .side .nouveau .ico::after{border-color:var(--v1)}
+  .side-tree{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:.8rem;color:#d6e6da}
+  .side-tree .deco{width:110px;height:138px}
   .side .moi{justify-content:space-between}
   .home{grid-template-columns:1fr 1fr;align-items:stretch}
-  .hero{grid-column:1/-1;padding:14px 0}
-  .annonce{grid-column:1/-1}
+  .hero,.annonce,.trio,.mot{grid-column:1/-1}
+  .hero{padding:14px 0 6px}
+  .hero .desk{display:inline-grid;position:absolute;top:0;right:0;z-index:3}
+  .ball{display:block;position:absolute;top:var(--t);left:var(--l);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 33% 28%,#fffc 0 8%,transparent 26%),radial-gradient(circle at 50% 62%,var(--c1),var(--c2));box-shadow:0 8px 14px #0007;pointer-events:none}
+  .ball::before{content:"";position:absolute;left:50%;bottom:98%;width:1.5px;height:var(--h);background:#e8c96a}
+  .branche{display:block;position:absolute;top:-8px;right:-10px;width:330px;opacity:.95;pointer-events:none}
+  .trio{grid-template-columns:repeat(3,1fr);gap:16px}
+  .sm{min-height:150px;align-content:flex-start}
+  .sm .chev{display:none}
+  .sm .pill{display:block;flex-basis:100%;margin-top:auto}
+  .sm .pill span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-weight:800;font-size:.9rem;color:#0f6a37;background:linear-gradient(#f4fff6,#dff3e3);box-shadow:inset 0 0 0 1.5px #13703f}
+  .sm .pill.or span{color:#5a3d00;background:linear-gradient(#fff0b8,#f4d06a);box-shadow:inset 0 0 0 1.5px #c9962b}
+  .plus{max-width:34rem}
   .orga{grid-template-columns:1fr 1fr;align-items:start}
   .orga .large{grid-column:1/-1}
   .chat{max-width:50rem}
@@ -347,6 +372,7 @@ textarea:focus{border-color:var(--or);box-shadow:0 0 0 4px #f4c64f33}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
 <script>
 const ORGANISATEUR = "Northon";
 
@@ -356,6 +382,57 @@ const MESSAGE = [
   "Écris-lui, devine-le… mais ne le trahis pas.",
   "Quand le rideau tombera, chacun saura qui a veillé sur lui."
 ];
+
+const PORTES = {
+  premier: "Aujourd'hui, le secret commence. Quelque part dans le Showroom, quelqu'un vient de recevoir ton nom… et toi, tu tiens désormais le bonheur d'une personne entre tes mains. Observe, écoute, souris : à partir de maintenant, chaque petit geste compte.",
+  // fin[0] = jour J, fin[1] = veille, fin[2] = avant-veille, fin[3] = J-3
+  fin: [
+    "C'est le grand jour ! Pendant des jours, quelqu'un a pensé à toi en silence, a cherché ce qui te ferait plaisir et a gardé son secret jusqu'au bout. Ce soir, les masques tombent. Quel que soit le cadeau, souviens-toi du plus beau : quelqu'un a pris le temps de penser à toi. Joyeux Noël !",
+    "C'est la veille. Ton cadeau est-il emballé ? Ton pari est-il fait ? C'est ta dernière chance de deviner qui veille sur toi, après il sera trop tard. Ce soir, dors bien : demain, tout sera révélé.",
+    "Plus que deux jours. Relis tes discussions avec ton invisible : un mot, une tournure, une heure d'envoi… Les indices sont souvent là, sous tes yeux. Et de ton côté, vérifie que tu ne t'es pas trahi !",
+    "Le compte à rebours s'accélère. Si ton cadeau n'est pas encore prêt, c'est le moment. Pas besoin qu'il soit cher : il doit simplement montrer que tu as écouté. Un cadeau choisi avec attention vaut plus que mille cadeaux achetés à la hâte."
+  ],
+  milieu: [
+    "Le vrai Noël, ce n'est pas le paquet, c'est l'attention. Aujourd'hui, essaie de découvrir une chose que ton destinataire aime vraiment, une chose que personne d'autre ne remarque. C'est souvent là que se cache le cadeau parfait.",
+    "As-tu rempli ta liste de souhaits ? Ton invisible la consulte peut-être en ce moment même. Sois précis : une couleur, une taille, une marque, un rêve… Aide-le à te faire plaisir.",
+    "Un invisible digne de ce nom ne se trahit jamais. Varie tes heures de message, change ta façon d'écrire, glisse un faux indice de temps en temps. Le mystère fait partie du cadeau.",
+    "Prends un instant aujourd'hui pour remercier quelqu'un du Showroom : un collègue qui t'a aidé, un sourire le matin, un coup de main inattendu. Noël commence par la gratitude.",
+    "Pose une vraie question à ton destinataire aujourd'hui : son meilleur souvenir d'enfance, son plat préféré de Noël, le cadeau qu'il n'a jamais osé demander. Les réponses te surprendront peut-être.",
+    "As-tu remarqué ? Quelqu'un t'observe peut-être plus que d'habitude… ou au contraire t'évite soigneusement. Les invisibles les plus doués sont ceux qu'on soupçonne le moins.",
+    "Un compliment sincère ne coûte rien et peut illuminer une journée entière. Envoie aujourd'hui à ton destinataire un message qui le fera sourire, sans rien attendre en retour.",
+    "À Abidjan, Noël a le goût de l'attiéké partagé, des rires en famille et de la musique jusque tard. Et toi, quelle tradition de fin d'année te tient le plus à cœur ? Raconte-la à ton invisible.",
+    "Petit défi du jour : trouve un détail sur ton destinataire que personne ne connaît encore. Une passion cachée, un talent secret, une chanson fétiche. Le meilleur cadeau naît souvent d'un détail.",
+    "Pense à l'emballage ! Un joli papier, un ruban, un petit mot écrit à la main… La façon d'offrir compte autant que ce qu'on offre. Prépare ce moment avec soin.",
+    "Et si tu écrivais une petite carte à glisser avec ton cadeau ? Quelques lignes sincères resteront bien plus longtemps que l'objet lui-même. Commence à y réfléchir dès aujourd'hui.",
+    "As-tu déjà une piste sur ton invisible ? Note tes soupçons quelque part. Le pari ne se fait qu'une fois et il est définitif : mieux vaut réunir tous les indices avant de te lancer.",
+    "La générosité est contagieuse. Aujourd'hui, fais un petit geste pour quelqu'un sans qu'il le sache : un café, un rangement, une aide discrète. Deviens invisible pour tout le monde, pas seulement pour ton destinataire.",
+    "Une année se termine. Quels moments du Showroom garderas-tu en mémoire ? Une réussite, un fou rire, une épreuve surmontée ensemble… Ce jeu existe pour célébrer tout ça.",
+    "Ton invisible a peut-être déjà trouvé ton cadeau. Ou il cherche encore… Aide-le subtilement : lâche un indice sur tes goûts au détour d'une conversation, l'air de rien.",
+    "Le secret pèse parfois lourd, surtout quand ton destinataire est juste à côté de toi. Tiens bon ! Le plaisir de la révélation sera d'autant plus grand que tu auras su garder le silence.",
+    "Aujourd'hui, demande à ton destinataire ce qui le rend heureux en ce moment. Les petites joies du quotidien en disent souvent plus long que les grandes envies.",
+    "Un cadeau n'a pas besoin d'être grand pour être juste. Un livre choisi avec soin, un parfum qui lui ressemble, un objet lié à un souvenir commun… L'intention fait toute la valeur.",
+    "Fais le point : sais-tu ce que ton destinataire aime ? Sa couleur, son style, ses passions ? S'il te manque une information, c'est le moment de la lui soutirer… avec finesse.",
+    "Quelqu'un pense à toi en ce moment, même si tu ne le sais pas. C'est toute la magie de ce jeu : chacun de nous est à la fois le secret de quelqu'un et le gardien du bonheur d'un autre."
+  ]
+};
+
+const MISSIONS = [
+  { t: "Demande-lui son plat ivoirien préféré.", q: "C'est quoi ton plat ivoirien préféré ?" },
+  { t: "Demande-lui la musique qu'il écoute en ce moment.", q: "Tu écoutes quoi en ce moment ?" },
+  { t: "Demande-lui son plus beau souvenir de Noël.", q: "C'est quoi ton plus beau souvenir de Noël ?" },
+  { t: "Envoie-lui une devinette à résoudre.", q: "Devinette : qu'est-ce qui t'appartient mais que les autres utilisent plus que toi ?" },
+  { t: "Demande-lui s'il préfère un cadeau utile ou un cadeau fou.", q: "Cadeau utile ou cadeau complètement fou, tu choisis quoi ?" },
+  { t: "Demande-lui sa couleur préférée, l'air de rien.", q: "Question sérieuse : c'est quoi ta couleur préférée ?" },
+  { t: "Fais-le sourire avec une blague.", q: "Pourquoi les invisibles sont nuls aux cache-cache ? Parce qu'on ne les cherche jamais !" },
+  { t: "Brouille les pistes avec un faux indice.", q: "Petit indice : ton invisible déteste le piment. Enfin, peut-être." }
+];
+
+function messageDe(i, total) {
+  const k = total - i;
+  if (k < PORTES.fin.length) return PORTES.fin[k];
+  if (i === 1) return PORTES.premier;
+  return PORTES.milieu[(i - 2) % PORTES.milieu.length];
+}
 
 firebase.initializeApp({
   apiKey: "AIzaSyD_PN3lpBI6_BkSKi2fMN5C_Bi5GZRmiV8",
@@ -370,9 +447,9 @@ const root = document.getElementById("app");
 const eventRef = db.collection("config").doc("event");
 
 const state = {
-  user: null, isOrga: false, users: {}, tab: "home", sub: null, seenMe: false, annonces: [], target: undefined, incoming: undefined,
-  revealAt: null, revealOpen: false, passed: false, shown: false, unsubs: [], chatUnsub: null,
-  annonce: null, unread: {}, msgs: {}, watchers: {}
+  user: null, isOrga: false, users: {}, taken: {}, tab: "home", sub: null, seenMe: false, annonces: [], target: undefined, incoming: undefined, giveThread: null, incomingGiver: null,
+  revealAt: null, debut: null, revealOpen: false, passed: false, shown: false, unsubs: [], chatUnsub: null,
+  annonce: null, unread: {}, msgs: {}, watchers: {}, myGuess: undefined, guessCount: null
 };
 
 const datePassed = () => state.revealAt !== null && Date.now() >= state.revealAt.getTime();
@@ -380,6 +457,11 @@ const datePassed = () => state.revealAt !== null && Date.now() >= state.revealAt
 const remaining = () => {
   const s = Math.max(0, Math.floor((state.revealAt.getTime() - Date.now()) / 1000));
   return { cj: Math.floor(s / 86400), ch: Math.floor((s % 86400) / 3600), cm: Math.floor((s % 3600) / 60), cs: s % 60 };
+};
+
+const daysLeft = () => {
+  const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  return Math.round((day(state.revealAt) - day(new Date())) / 864e5);
 };
 
 const countdown = () => {
@@ -401,7 +483,8 @@ const toLocalInput = d => {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 };
 
-const nameOf = id => (state.users[id] ? state.users[id].name : "…");
+const nameOf = id => (state.users[id] && state.users[id].name) || "…";
+const byName = (a, b) => (a[1].name || "").localeCompare(b[1].name || "");
 
 const h = (tag, props = {}, ...kids) => {
   const el = document.createElement(tag);
@@ -417,10 +500,15 @@ const h = (tag, props = {}, ...kids) => {
 const emailOf = name =>
   name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "") + "@invisibles.app";
 
+const fallbackName = u =>
+  (u.displayName || (u.email === emailOf(ORGANISATEUR) ? ORGANISATEUR : (u.email || "").split("@")[0].replace(/^./, c => c.toUpperCase()))).trim();
+
 const errors = {
+  "deja-pris": "Ce prénom est déjà inscrit : entre son code secret (attention aux majuscules). Code oublié ? Demande à l'organisateur.",
   "auth/weak-password": "Le code doit faire 6 caractères minimum",
-  "auth/email-already-in-use": "Code incorrect",
-  "auth/invalid-email": "Prénom invalide"
+  "auth/invalid-email": "Prénom invalide",
+  "auth/too-many-requests": "Trop d'essais, patiente quelques minutes",
+  "auth/network-request-failed": "Pas de connexion internet"
 };
 
 const P = {
@@ -433,6 +521,7 @@ const P = {
   unlock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
   megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
   check: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+  tick: '<path d="m5 12 5 5L20 7"/>',
   clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
   sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
@@ -440,7 +529,6 @@ const P = {
   chevron: '<polyline points="9 18 15 12 9 6"/>',
   back: '<polyline points="15 18 9 12 15 6"/>',
   send: '<line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
-  chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
   users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>',
@@ -449,9 +537,9 @@ const P = {
   info: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/>',
   pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   x: '<line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/>',
-  menu: '<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
   arrow: '<line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>',
-  key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>'
+  key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+  search: '<circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/>'
 };
 const ic = (n, s) => {
   const w = document.createElement("span");
@@ -461,7 +549,10 @@ const ic = (n, s) => {
 };
 const D = {
   tree: '<svg viewBox="0 0 64 80"><polygon points="32,6 50,32 14,32" fill="#1a8a4b"/><polygon points="32,20 56,52 8,52" fill="#157a41"/><polygon points="32,36 62,70 2,70" fill="#0f6a37"/><rect x="28" y="70" width="8" height="9" fill="#7a4a21"/><polygon points="32,0 34,5 39,5 35,8 37,13 32,10 27,13 29,8 25,5 30,5" fill="#f4c64f"/><circle cx="24" cy="46" r="3" fill="#d3202f"/><circle cx="42" cy="58" r="3" fill="#f4c64f"/><circle cx="20" cy="62" r="3" fill="#f4c64f"/><circle cx="38" cy="30" r="2.5" fill="#d3202f"/></svg>',
-  gift: '<svg viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="32" rx="4" fill="#d3202f"/><rect x="5" y="18" width="54" height="12" rx="4" fill="#e63946"/><rect x="28" y="18" width="8" height="40" fill="#f4c64f"/><path d="M32 18C20 18 14 8 20 6c6-2 11 5 12 12zM32 18c12 0 18-10 12-12-6-2-11 5-12 12z" fill="#f4c64f"/><circle cx="32" cy="18" r="4" fill="#c9962b"/></svg>'
+  gift: '<svg viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="32" rx="4" fill="#d3202f"/><rect x="5" y="18" width="54" height="12" rx="4" fill="#e63946"/><rect x="28" y="18" width="8" height="40" fill="#f4c64f"/><path d="M32 18C20 18 14 8 20 6c6-2 11 5 12 12zM32 18c12 0 18-10 12-12-6-2-11 5-12 12z" fill="#f4c64f"/><circle cx="32" cy="18" r="4" fill="#c9962b"/></svg>',
+  boite: '<svg viewBox="0 0 64 64"><g><rect x="8" y="28" width="48" height="30" rx="4" fill="#d3202f"/><rect x="28" y="28" width="8" height="30" fill="#f4c64f"/></g><g class="lid"><rect x="5" y="18" width="54" height="12" rx="4" fill="#e63946"/><rect x="28" y="18" width="8" height="12" fill="#f4c64f"/><path d="M32 18C20 18 14 8 20 6c6-2 11 5 12 12zM32 18c12 0 18-10 12-12-6-2-11 5-12 12z" fill="#f4c64f"/><circle cx="32" cy="18" r="4" fill="#c9962b"/></g></svg>',
+  ruban: '<svg viewBox="0 0 120 90"><path d="M0 4C40-8 74 30 120 14V38C74 54 40 18 0 30z" fill="#f4c64f"/><path d="M0 4C40-8 74 30 120 14" fill="none" stroke="#fff6" stroke-width="2"/></svg>',
+  branche: '<svg viewBox="0 0 330 180"><g fill="none" stroke-linecap="round"><path d="M340 18C260 26 190 60 120 130" stroke="#0e5a30" stroke-width="5"/><path d="M340 18C260 26 190 60 120 130" stroke="#22a55a" stroke-width="30" stroke-dasharray="2 7" opacity=".9"/><path d="M340 70C285 78 240 105 205 160" stroke="#0e5a30" stroke-width="4"/><path d="M340 70C285 78 240 105 205 160" stroke="#1d9150" stroke-width="24" stroke-dasharray="2 7" opacity=".85"/></g><circle cx="190" cy="62" r="7" fill="#d3202f"/><circle cx="240" cy="44" r="6" fill="#f4c64f"/><circle cx="150" cy="104" r="6" fill="#f4c64f"/><circle cx="262" cy="96" r="6" fill="#d3202f"/></svg>'
 };
 const deco = (n, cls) => {
   const w = document.createElement("span");
@@ -470,39 +561,69 @@ const deco = (n, cls) => {
   w.setAttribute("aria-hidden", "true");
   return w;
 };
+const ball = (t, l, s, hh, c1, c2) =>
+  h("span", { class: "ball", style: `--t:${t};--l:${l};--s:${s}px;--h:${hh}px;--c1:${c1};--c2:${c2}`, ariaHidden: "true" });
 const brand = () => h("div", { class: "brand" },
   h("span", { class: "lg" }, ic("eye-off", 22)),
   h("span", { class: "bt" }, h("b", {}, "Les Invisibles"), h("small", {}, "du Showroom")));
 
-function toast(text) {
+function toast(text, ms = 3500) {
   const el = h("div", { class: "toast" }, text);
   document.body.append(el);
-  setTimeout(() => el.remove(), 3500);
+  setTimeout(() => el.remove(), ms);
 }
 
-/* ---------- Neige et guirlande ---------- */
+function ask({ titre, texte, ok = "Confirmer", icone = "info", couleur = "or", danger = false, champ = null, type = "text" }) {
+  return new Promise(res => {
+    const inp = champ === null ? null : h("input", { value: champ, maxLength: 80, type });
+    const fin = v => { document.removeEventListener("keydown", key); bg.remove(); res(v); };
+    const annuler = () => fin(inp ? null : false);
+    const valider = () => fin(inp ? inp.value : true);
+    const key = e => {
+      if (e.key === "Escape") annuler();
+      else if (e.key === "Enter" && inp) valider();
+    };
+    const bouton = h("button", { class: danger ? "btn" : "btn vert", onclick: valider }, ok);
+    const bg = h("div", { class: "dlg-bg", onclick: e => { if (e.target === bg) annuler(); } },
+      h("div", { class: "dlg", role: "dialog", ariaModal: "true" },
+        rond(icone, couleur),
+        h("h3", {}, titre),
+        texte ? h("p", {}, texte) : [],
+        inp || [],
+        h("div", { class: "dlg-b" }, h("button", { class: "btn clair", onclick: annuler }, "Annuler"), bouton)));
+    document.body.append(bg);
+    document.addEventListener("keydown", key);
+    (inp || bouton).focus();
+  });
+}
+
+function porteModal({ num, verrou = false, sur, texte, ok }) {
+  const fin = () => { document.removeEventListener("keydown", key); bg.remove(); };
+  const key = e => { if (e.key === "Escape" || e.key === "Enter") fin(); };
+  const bouton = h("button", { class: "btn or", onclick: fin }, ok);
+  const bg = h("div", { class: "dlg-bg", onclick: e => { if (e.target === bg) fin(); } },
+    h("div", { class: "dlg", role: "dialog", ariaModal: "true" },
+      verrou ? rond("lock", "rouge") : h("span", { class: "num" }, String(num)),
+      h("span", { class: "sur" }, sur),
+      h("p", { class: verrou ? "" : "msg" }, texte),
+      bouton));
+  document.body.append(bg);
+  document.addEventListener("keydown", key);
+  bouton.focus();
+}
+
 const neige = h("div", { id: "neige" });
-for (let i = 0; i < 18; i++) {
+for (let i = 0; i < 14; i++) {
   const t = 3 + Math.random() * 5;
   const flocon = h("span");
   flocon.style.cssText = `left:${Math.random() * 100}%;width:${t}px;height:${t}px;animation-duration:${9 + Math.random() * 9}s;animation-delay:${-Math.random() * 15}s;--d:${Math.random() * 80 - 40}px;opacity:${0.35 + Math.random() * 0.5}`;
   neige.append(flocon);
 }
-const lum = h("div", { class: "lum" });
-lum.setAttribute("aria-hidden", "true");
-["#f4c64f", "#ff4b57", "#fff3c4", "#5fe08f"].forEach((c, k, a) => {
-  for (let i = k; i < 16; i += a.length) {
-    const s = h("span");
-    s.style.cssText = `color:${c};order:${i};animation-delay:${(i % 5) * 0.35}s;--y:${Math.round(Math.sin(i / 15 * Math.PI) * 10)}px`;
-    lum.append(s);
-  }
-});
-document.body.append(lum, neige);
+document.body.append(neige);
 
-/* ---------- Non lus ---------- */
 const lsGet = k => { try { return Number(localStorage.getItem(k) || 0); } catch { return 0; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, String(v)); } catch {} };
-const threadOf = key => (key === "give" ? (state.target ? state.user.uid : null) : state.incoming);
+const threadOf = key => (key === "give" ? state.giveThread : state.incoming);
 
 const hhmm = d => d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 const when = ms => {
@@ -514,14 +635,14 @@ const when = ms => {
   return `${d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} à ${hhmm(d)}`;
 };
 
-const tabFlag = t => (t === "notifs" ? !!state.unread.annonce : t === "disc" ? !!(state.unread.give || state.unread.receive) : false);
+const tabFlag = t => (t === "notifs" ? !!state.unread.annonce : t === "recu" ? !!state.unread.receive : t === "offre" ? !!state.unread.give : false);
 
 function refreshBadges() {
   document.querySelectorAll("[data-tab]").forEach(b =>
     b.classList.toggle("nouveau", tabFlag(b.dataset.tab) && state.tab !== b.dataset.tab));
   const any = !!(state.unread.annonce || state.unread.give || state.unread.receive);
   document.querySelectorAll(".bell").forEach(b => b.classList.toggle("nouveau", any));
-  const total = ["notifs", "disc"].filter(t => tabFlag(t) && state.tab !== t).length;
+  const total = ["notifs", "recu", "offre"].filter(t => tabFlag(t) && state.tab !== t).length;
   document.title = (total ? `(${total}) ` : "") + "Les Invisibles du Showroom";
 }
 
@@ -537,15 +658,16 @@ function markRead(key) {
   refreshBadges();
 }
 
+const viewKey = () => state.tab === "recu" ? "receive" : state.tab === "offre" && !state.sub ? "give" : state.tab;
+
 const go = (tab, sub = null) => {
   state.tab = tab;
   state.sub = sub;
   render();
-  if (tab === "home" || tab === "notifs") markRead(tab);
-  else if (sub === "give" || sub === "receive") markRead(sub);
+  markRead(viewKey());
 };
 
-const inChat = () => state.tab === "disc" && ((state.sub === "give" && state.target) || (state.sub === "receive" && state.incoming));
+const inChat = () => (state.tab === "recu" && !!state.incoming) || (state.tab === "offre" && !state.sub && !!state.giveThread);
 const renderSafe = () => {
   const a = document.activeElement;
   if (inChat() || (a && a.matches && a.matches("input,textarea"))) return;
@@ -568,64 +690,277 @@ function watch(key, threadId, other) {
     });
     state.msgs[key] = { newest, lastOther };
     state.unread[key] = fresh > 0;
-    if (state.tab === "disc" && state.sub === key) markRead(key);
+    if (viewKey() === key) markRead(key);
     else {
       refreshBadges();
-      if (state.tab === "notifs" || (state.tab === "disc" && !state.sub)) renderSafe();
+      if (state.tab === "notifs" || state.tab === "home") renderSafe();
     }
   });
 }
 
-/* ---------- Révélation ---------- */
-function confetti(parent) {
-  const couleurs = ["#f4c64f", "#d3202f", "#ffffff", "#13703f", "#ff7a85"];
-  for (let i = 0; i < 90; i++) {
-    const c = h("i", { class: "confetti" });
-    c.style.cssText = `left:${Math.random() * 100}%;background:${couleurs[i % couleurs.length]};animation-duration:${2.5 + Math.random() * 2.5}s;animation-delay:${Math.random() * 0.8}s;--r:${Math.random() * 720 - 360}deg;--d:${Math.random() * 120 - 60}px`;
-    parent.append(c);
+const Son = {
+  ctx: null,
+  init() {
+    if (!this.ctx) {
+      try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch {}
+    }
+    if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+  },
+  off() {
+    if (this.ctx) { try { this.ctx.close(); } catch {} }
+    this.ctx = null;
+  },
+  tone(f, d, type = "sine", v = 0.2, delay = 0) {
+    const c = this.ctx;
+    if (!c) return;
+    const t = c.currentTime + delay;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g);
+    g.connect(c.destination);
+    o.start(t);
+    o.stop(t + d + 0.05);
+  },
+  hit(v, delay) {
+    const c = this.ctx;
+    if (!c) return;
+    const t = c.currentTime + delay;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(170, t);
+    o.frequency.exponentialRampToValueAtTime(50, t + 0.13);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    o.connect(g);
+    g.connect(c.destination);
+    o.start(t);
+    o.stop(t + 0.2);
+  },
+  roll(sec) {
+    let t = 0, gap = 0.17;
+    while (t < sec) {
+      this.hit(0.25 + (t / sec) * 0.45, t);
+      t += gap;
+      gap = Math.max(0.035, gap * 0.9);
+    }
+  },
+  tick() { this.tone(2200, 0.03, "square", 0.04); },
+  ding() { [880, 1108.7, 1318.5, 1760].forEach((f, i) => this.tone(f, 1.8, "sine", 0.16, i * 0.05)); }
+};
+
+function confettiCanvas(cv) {
+  const ctx = cv.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = cv.width = Math.round(innerWidth * dpr), H = cv.height = Math.round(innerHeight * dpr);
+  const cols = ["#f4c64f", "#d3202f", "#ffffff", "#1a8a4b", "#ff7a85"];
+  const ps = Array.from({ length: 180 }, () => ({
+    x: W / 2, y: H * 0.42,
+    w: (6 + Math.random() * 8) * dpr, h: (10 + Math.random() * 10) * dpr,
+    vx: (Math.random() - 0.5) * 18 * dpr, vy: (-4 - Math.random() * 14) * dpr,
+    r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.35,
+    c: cols[Math.floor(Math.random() * cols.length)]
+  }));
+  let raf, run = true;
+  const loop = () => {
+    ctx.clearRect(0, 0, W, H);
+    let alive = 0;
+    for (const p of ps) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.22 * dpr; p.vx *= 0.99; p.r += p.vr;
+      if (p.y < H + 40) {
+        alive++;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+    }
+    if (run && alive) raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+  return () => { run = false; cancelAnimationFrame(raf); };
+}
+
+function flipName(box, nom, done, timers) {
+  const chars = [...nom.toUpperCase()];
+  const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const rnd = () => ABC[Math.floor(Math.random() * ABC.length)];
+  let n = 0;
+  chars.forEach((ch, i) => {
+    const space = ch === " ";
+    const s = h("span", { class: "flap" + (space ? " esp" : "") }, space ? "" : rnd());
+    box.append(s);
+    if (space) { n++; return; }
+    const spin = setInterval(() => { s.textContent = rnd(); }, 60);
+    timers.push(spin);
+    timers.push(setTimeout(() => {
+      clearInterval(spin);
+      s.textContent = ch;
+      s.classList.add("set");
+      Son.tick();
+      if (++n === chars.length) done();
+    }, 600 + i * 320));
+  });
+  if (n === chars.length) done();
+}
+
+async function shareCard(nom) {
+  try { await document.fonts.load('italic 800 100px "Playfair Display"'); } catch {}
+  const W = 1080, H = 1350;
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const c = cv.getContext("2d");
+  const bg = c.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#0f6a3c");
+  bg.addColorStop(1, "#04261a");
+  c.fillStyle = bg;
+  c.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70; i++) {
+    c.globalAlpha = 0.15 + ((i * 37) % 50) / 100;
+    c.fillStyle = "#fff";
+    c.beginPath();
+    c.arc((i * 211) % W, (i * 347) % H, 2 + (i % 5), 0, Math.PI * 2);
+    c.fill();
   }
+  c.globalAlpha = 1;
+  c.strokeStyle = "#f4c64f";
+  c.lineWidth = 6;
+  c.strokeRect(40, 40, W - 80, H - 80);
+  c.textAlign = "center";
+  c.fillStyle = "#fcf3e1";
+  c.font = 'italic 800 84px "Playfair Display", Georgia, serif';
+  c.fillText("Les Invisibles", W / 2, 230);
+  c.fillStyle = "#f4c64f";
+  c.font = '700 70px "Dancing Script", cursive';
+  c.fillText("du Showroom", W / 2, 320);
+  c.fillStyle = "#fcf3e1";
+  c.font = '700 54px Nunito, system-ui, sans-serif';
+  c.fillText("Mon invisible, c'était…", W / 2, 640);
+  let size = 190;
+  const label = nom.toUpperCase();
+  do {
+    c.font = `italic 800 ${size}px "Playfair Display", Georgia, serif`;
+    size -= 6;
+  } while (c.measureText(label).width > W - 200 && size > 40);
+  c.fillStyle = "#f4c64f";
+  c.shadowColor = "#000a";
+  c.shadowBlur = 30;
+  c.fillText(label, W / 2, 860);
+  c.shadowBlur = 0;
+  c.fillStyle = "#bcd3c3";
+  c.font = '700 40px Nunito, system-ui, sans-serif';
+  c.fillText("Noël au Showroom", W / 2, 1200);
+  const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+  if (!blob) return toast("Impossible de créer l'image");
+  const file = new File([blob], "mon-invisible.png", { type: "image/png" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], text: `Mon invisible, c'était ${nom} !` });
+      return;
+    }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mon-invisible.png";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  toast("Image enregistrée");
 }
 
 function playReveal() {
-  const overlay = h("div", { class: "rv" },
-    h("div", { class: "rv-rays" }),
-    deco("gift", "rv-g"),
+  Son.init();
+  const nom = nameOf(state.incomingGiver);
+  const timers = [];
+  let stopConf = null;
+
+  const box = h("div", { class: "rv-box" });
+  box.innerHTML = D.boite;
+  const cv = h("canvas", { class: "rv-cv" });
+  const flaps = h("div", { class: "rv-flaps" });
+  const close = () => {
+    timers.forEach(t => { clearTimeout(t); clearInterval(t); });
+    if (stopConf) stopConf();
+    Son.off();
+    overlay.remove();
+  };
+  const actions = h("div", { class: "rv-actions" },
+    h("button", { class: "btn vert", onclick: () => shareCard(nom) }, ic("send", 20), "Partager ma révélation"),
+    state.revealOpen ? h("button", { class: "btn clair", onclick: () => { close(); go("plus", "results"); } }, ic("crown", 20), "Voir qui a trouvé") : [],
+    h("button", { class: "btn or", onclick: () => { close(); go("recu"); } }, "Génial !"));
+  const overlay = h("div", { class: "rv tremble" },
+    h("div", { class: "rv-rays" }), cv, h("div", { class: "rv-flash" }), box,
     h("div", { class: "rv-attente" }, "Ton invisible est…"),
     h("div", { class: "rv-points" }, "● ● ●"),
-    h("div", { class: "rv-nom" }, nameOf(state.incoming)),
-    h("button", {
-      class: "btn or rv-fermer",
-      onclick: () => { overlay.remove(); go("disc"); }
-    }, "Génial !")
-  );
+    flaps, actions);
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
   document.body.append(overlay);
-  setTimeout(() => {
+
+  Son.roll(2.9);
+  timers.push(setTimeout(() => overlay.classList.add("fort"), 1700));
+  timers.push(setTimeout(() => {
+    overlay.classList.remove("tremble", "fort");
+    overlay.classList.add("ouvert");
+    try { navigator.vibrate && navigator.vibrate(80); } catch {}
+  }, 3000));
+  timers.push(setTimeout(() => {
     state.shown = true;
-    overlay.classList.add("go");
-    confetti(overlay);
-  }, 2600);
+    overlay.classList.add("nom");
+    flipName(flaps, nom, () => {
+      timers.push(setTimeout(() => {
+        Son.ding();
+        stopConf = confettiCanvas(cv);
+        overlay.classList.add("fini");
+        try { navigator.vibrate && navigator.vibrate([60, 40, 120]); } catch {}
+      }, 250));
+    }, timers);
+  }, 3600));
 }
 
-function revealMine() {
+async function revealMine() {
   if (!state.incoming) return toast("Ton invisible n'a pas encore ouvert la discussion.");
+  if (!state.incomingGiver) {
+    try {
+      const q = await db.collection("liens").where("thread", "==", state.incoming).limit(1).get();
+      state.incomingGiver = q.docs[0] ? q.docs[0].id : null;
+    } catch { return toast("Le dévoilement n'est pas encore ouvert."); }
+    if (!state.incomingGiver) return toast("Impossible de retrouver ton invisible.");
+  }
   playReveal();
 }
 
 const revealButton = () =>
   h("button", { class: "btn or", onclick: revealMine }, ic("gift"), state.shown ? "Revoir mon invisible" : "Dévoiler mon invisible");
 
-/* ---------- Connexion ---------- */
+const guessButton = () =>
+  h("button", { class: "btn clair", onclick: () => go("plus", "guess") }, ic("search", 20),
+    state.myGuess ? `Mon pari : ${nameOf(state.myGuess)}` : "Deviner mon invisible");
+
 async function enter(name, code) {
   const email = emailOf(name);
+  if (email.startsWith("@")) throw { code: "auth/invalid-email" };
   let cred;
   try {
     cred = await auth.signInWithEmailAndPassword(email, code);
-  } catch {
-    cred = await auth.createUserWithEmailAndPassword(email, code);
+  } catch (e) {
+    const echec = ["auth/invalid-credential", "auth/invalid-login-credentials", "auth/wrong-password", "auth/user-not-found"];
+    if (!echec.includes(e.code)) throw e;
+    try {
+      cred = await auth.createUserWithEmailAndPassword(email, code);
+    } catch (e2) {
+      throw e2.code === "auth/email-already-in-use" ? { code: "deja-pris" } : e2;
+    }
   }
   const ref = db.collection("users").doc(cred.user.uid);
   const s = await ref.get();
-  if (!s.exists) await ref.set({ name: name.trim(), chosen: false });
+  if (!s.exists) await ref.set({ name: email === emailOf(ORGANISATEUR) ? ORGANISATEUR : name.trim(), chosen: false });
 }
 
 function loginView() {
@@ -651,7 +986,7 @@ function loginView() {
         h("p", { class: "acc" }, "Échangez, partagez et vivez la magie de Noël !"),
         h("div", { class: "champ" }, ic("user"), name),
         h("div", { class: "champ" }, ic("key"), code),
-        h("p", { class: "aide" }, "Première fois ? Choisis un code secret (6 caractères min.), il te servira à revenir."),
+        h("p", { class: "aide" }, "Première fois ? Choisis un code secret (6 caractères min.). Majuscules et minuscules comptent pour le code, pas pour le prénom."),
         err,
         h("button", { class: "btn", onclick: submit }, "Entrer dans le jeu", ic("arrow")),
         deco("gift", "g1"), deco("tree", "g2")
@@ -660,26 +995,26 @@ function loginView() {
   );
 }
 
-/* ---------- Petits composants ---------- */
 const rond = (ico, c) => h("span", { class: "rond " + (c || "") }, ic(ico, 22));
 const avatarOf = name => h("span", { class: "av" }, (name || "?").trim().charAt(0).toUpperCase());
 const avatarMask = () => h("span", { class: "av" }, ic("eye-off", 22));
 const pt = () => h("i", { class: "pt" });
+const chev = () => { const c = ic("chevron", 20); c.classList.add("chev"); return c; };
 
-function chatHead(title, sub, avatar, back) {
+function chatHead(title, sub, avatar, { back, action } = {}) {
   return h("div", { class: "titre" },
-    h("button", { class: "icobtn", ariaLabel: "Retour", onclick: back || (() => go("disc")) }, ic("back", 22)),
+    back ? h("button", { class: "icobtn", ariaLabel: "Retour", onclick: back }, ic("back", 22)) : [],
     avatar,
     h("div", { class: "ti" },
       h("h2", {}, title),
-      sub ? h("small", { class: sub === true ? "compte" : "" }, sub === true ? countdown() : sub) : []));
+      sub ? h("small", { class: sub === true ? "compte" : "" }, sub === true ? countdown() : sub) : []),
+    action || []);
 }
 
 const entete = (titre, back) => h("div", { class: "entete" },
   back ? h("button", { class: "icobtn", ariaLabel: "Retour", onclick: back }, ic("back", 22)) : [],
   h("h2", {}, titre));
 
-/* ---------- Accueil ---------- */
 function annonceCard() {
   return h("section", { class: "carte annonce entre", style: "--i:3" },
     h("div", { class: "ent" }, ic("megaphone"), "Message de l'organisateur"),
@@ -687,107 +1022,179 @@ function annonceCard() {
     h("small", {}, dateText(new Date(state.annonce.at))));
 }
 
+function adventCard() {
+  const jourDe = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const cle = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const rev = jourDe(state.revealAt);
+  const deb = state.debut ? jourDe(state.debut) : new Date(rev.getFullYear(), rev.getMonth(), rev.getDate() - 11);
+  const total = Math.max(1, Math.round((rev - deb) / 864e5) + 1);
+  const auj = jourDe(new Date());
+  const me = state.users[state.user.uid] || {};
+  const lues = new Set(Array.isArray(me.portes) ? me.portes : []);
+  const grid = h("div", { class: "avent" });
+
+  for (let i = 1; i <= total; i++) {
+    const jour = new Date(deb.getFullYear(), deb.getMonth(), deb.getDate() + i - 1);
+    const id = cle(jour);
+    const lsKey = `porte:${state.user.uid}:${id}`;
+    const libre = auj >= jour;
+    const ouverte = libre && (lues.has(id) || lsGet(lsKey) === 1);
+    const msg = messageDe(i, total);
+    const num = jour.getDate();
+    const dateLongue = jour.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());
+
+    const b = h("button", {
+      class: "porte" + (!libre ? " fermee" : ouverte ? " ouverte" : " dispo") + (+jour === +auj && !ouverte ? " agite" : ""),
+      ariaLabel: `Case du ${dateLongue}${libre ? "" : " (verrouillée)"}`
+    },
+      h("span", { class: "dedans" }, ic("tick", 20), h("b", {}, String(num))),
+      h("span", { class: "van" }, String(num), libre ? [] : h("span", { class: "cad" }, ic("lock", 12))));
+
+    b.addEventListener("click", () => {
+      if (!libre) return porteModal({ verrou: true, sur: `Case du ${num}`, texte: `Patience… cette case s'ouvre le ${dateLongue.toLowerCase()}.`, ok: "D'accord" });
+      lsSet(lsKey, 1);
+      b.classList.add("ouverte");
+      b.classList.remove("agite", "dispo");
+      porteModal({ num, sur: dateLongue, texte: msg, ok: "Merci !" });
+      if (!lues.has(id)) {
+        lues.add(id);
+        db.collection("users").doc(state.user.uid)
+          .update({ portes: firebase.firestore.FieldValue.arrayUnion(id) }).catch(() => {});
+      }
+    });
+    grid.append(b);
+  }
+
+  return h("section", { class: "carte colonne entre", style: "--i:2" },
+    h("div", { class: "rang" }, rond("calendar", "rouge"),
+      h("div", { class: "nt" }, h("b", {}, "Calendrier de l'avent"),
+        h("span", {}, `${total} case${total > 1 ? "s" : ""} jusqu'à la révélation`))),
+    grid);
+}
+
+function homeCta() {
+  if (state.revealOpen && !state.shown) return h("button", { class: "btn or", onclick: revealMine }, ic("gift"), "Découvrir mon invisible");
+  if (state.revealOpen) return h("button", { class: "btn", onclick: () => go("plus", "results") }, ic("crown"), "Voir qui a trouvé");
+  return h("button", { class: "btn", onclick: () => go("plus", "guess") }, ic("search"),
+    state.myGuess ? `Mon pari : ${nameOf(state.myGuess)}` : "Faire mon pari");
+}
+
 function homeView() {
-  const bloc = h("section", { class: "carte revele entre", style: "--i:1" });
+  const bloc = h("section", { class: "carte revele entre", style: "--i:1" }, deco("ruban", "ruban"));
+  const entree = sous => h("div", { class: "rh" }, deco("gift", "rg"),
+    h("div", {}, h("div", { class: "intro" }, "Le grand dévoilement"), h("div", { class: "date" }, sous)));
   if (state.revealOpen) {
-    bloc.append(h("div", { class: "fete" }, ic("sparkles", 26), "C'est le grand jour !"), h("div", { class: "pause" }, "Le moment de découvrir ton invisible est arrivé."),
-      h("button", { class: "btn or", onclick: () => go("disc") }, ic("gift"), "Découvrir mon invisible"));
+    bloc.append(h("div", { class: "fete" }, ic("sparkles", 26), "C'est le grand jour !"),
+      h("div", { class: "pause" }, "Le moment de découvrir ton invisible est arrivé."), homeCta());
   } else if (state.revealAt === null) {
-    bloc.append(h("div", { class: "rh" }, deco("gift", "rg"), h("div", {}, h("div", { class: "intro" }, "Le grand dévoilement"), h("div", { class: "date" }, "Date bientôt annoncée"))),
-      h("button", { class: "btn", onclick: () => go("disc") }, "Accéder à ma discussion", ic("arrow")));
+    bloc.append(entree("Date bientôt annoncée"), homeCta());
   } else if (datePassed()) {
-    bloc.append(
-      h("div", { class: "rh" }, deco("gift", "rg"), h("div", {}, h("div", { class: "intro" }, "Le grand dévoilement"), h("div", { class: "date" }, dateText(state.revealAt)))),
-      h("div", { class: "pause" }, "Le moment approche, encore un instant de patience…")
-    );
+    bloc.append(entree(dateText(state.revealAt)), h("div", { class: "pause" }, "Le moment approche, encore un instant de patience…"), homeCta());
   } else {
     const r = remaining();
     const box = (id, label) => h("div", { class: "box" }, h("b", { id }, String(r[id])), h("span", {}, label));
-    bloc.append(
-      h("div", { class: "rh" }, deco("gift", "rg"), h("div", {}, h("div", { class: "intro" }, "Ton cadeau à préparer"), h("div", { class: "date" }, dateText(state.revealAt)))),
-      h("div", { class: "compteur" }, box("cj", "Jours"), box("ch", "Heures"), box("cm", "Min"), box("cs", "Sec")),
-      h("button", { class: "btn", onclick: () => go("disc") }, "Accéder à ma discussion", ic("arrow"))
-    );
+    bloc.append(entree(dateText(state.revealAt)),
+      h("div", { class: "compteur" }, box("cj", "Jours"), box("ch", "Heures"), box("cm", "Min"), box("cs", "Sec")), homeCta());
   }
 
+  const raccourci = (ico, c, titre, sous, action, flag, i, tab, sub = null) =>
+    h("button", { class: "carte rang sm entre", style: `--i:${i}`, onclick: () => go(tab, sub) },
+      rond(ico, c),
+      h("div", { class: "nt" }, h("b", {}, titre), h("span", {}, sous)),
+      flag ? pt() : chev(),
+      h("div", { class: "pill" + (c === "vert" ? " or" : "") }, h("span", {}, ic(ico, 18), action)));
+
   return h("div", { class: "page home" },
+    ball("0", "7%", 52, 30, "#ffe38a", "#b8841c"),
+    ball("0", "17%", 40, 62, "#ff5a63", "#8d0f1b"),
+    deco("branche", "branche"),
     h("section", { class: "hero entre", style: "--i:0" },
-      deco("tree", "t1"),
-      h("div", { class: "hero-t" },
-        h("h1", { class: "tt" }, "Les Invisibles"),
-        h("em", { class: "ts" }, "du Showroom"),
-        h("p", { class: "bienv" }, `Bienvenue ${state.user.name} !`)),
-      deco("gift", "t2")),
+      h("button", { class: "icobtn bell desk", ariaLabel: "Notifications", onclick: () => go("notifs") }, ic("bell", 22)),
+      h("h1", { class: "tt" }, "Les Invisibles"),
+      h("div", { class: "hero-s" }, h("em", { class: "ts" }, "du Showroom"), deco("gift")),
+      h("p", { class: "bienv" }, state.user.name ? `Bienvenue ${state.user.name} !` : "Bienvenue !")),
     bloc,
-    h("section", { class: "carte mot entre", style: "--i:2" }, h("div", { class: "poeme" }, MESSAGE.map(l => h("p", {}, l)))),
+    state.revealAt ? adventCard() : [],
     state.annonce ? annonceCard() : [],
-    h("button", { class: "carte rang rules entre", style: "--i:4", onclick: () => go("plus", "rules") },
-      rond("info", "vert"),
-      h("div", { class: "nt" }, h("b", {}, "Les règles du jeu"), h("span", {}, "Découvre comment ça marche et profite de l'aventure !")),
-      ic("chevron", 20))
+    h("div", { class: "trio" },
+      raccourci("info", "or", "Règles du jeu", "Découvre comment ça marche", "En savoir plus", false, 3, "plus", "rules"),
+      raccourci("eye-off", "rouge", "Mon invisible",
+        state.myGuess ? `Ton pari : ${nameOf(state.myGuess)}` : "Celui qui veille sur toi en secret", "Voir mon invisible", state.unread.receive, 4, "recu"),
+      raccourci("gift", "vert", "Mon cadeau",
+        state.target ? `Tu offres à ${nameOf(state.target)}` : "Choisis la personne à qui tu offres", state.target ? "Ouvrir le chat" : "Choisir", state.unread.give, 5, "offre")),
+    h("p", { class: "mot" }, MESSAGE.join(" "))
   );
 }
 
-/* ---------- Discussion : accueil ---------- */
-function hubView() {
-  const act = (label, ico, cls, fn, dot) =>
-    h("button", { class: "btn " + cls, onclick: fn }, ic(ico, 20), label, dot ? pt() : []);
-  const t = state.target;
-
-  const nom = state.shown && state.incoming ? nameOf(state.incoming) : "Mystère";
-  const inv = h("section", { class: "carte invisible entre", style: "--i:0" },
-    deco("gift", "big"),
-    h("p", { class: "kicker" }, "Ton invisible est…"),
-    h("div", { class: "pastille" + (state.shown ? "" : " mystere") }, ic(state.shown ? "user" : "lock", 22), h("span", {}, nom)),
-    h("p", { class: "expl" }, state.incoming === undefined ? "Chargement…"
-      : state.incoming ? "Il veille sur toi en secret. Écris-lui sans te dévoiler."
-      : "Ton invisible n'a pas encore ouvert la discussion. Patience…"),
-    h("p", { class: "compte pause" }, countdown()),
-    state.incoming ? act("Discuter avec mon invisible", "chat", "", () => go("disc", "receive"), state.unread.receive) : [],
-    state.incoming && state.revealOpen ? revealButton() : []);
-
-  const off = h("section", { class: "carte invisible entre", style: "--i:1" },
-    deco("tree", "big"),
-    h("p", { class: "kicker" }, t ? "Tu offres à…" : "À qui offres-tu ?"),
-    t ? h("div", { class: "pastille" }, ic("user", 22), h("span", {}, nameOf(t))) : [],
-    h("p", { class: "expl" }, t === undefined ? "Chargement…" : t ? "Garde ton secret et prépare un beau cadeau." : "Choisis la personne à qui tu offres. Ce choix est définitif."),
-    t === undefined ? []
-      : t ? [act("Discuter anonymement", "chat", "", () => go("disc", "give"), state.unread.give), act("Voir sa liste de souhaits", "star", "vert", () => go("disc", "prefsOf"))]
-      : act("Choisir la personne", "gift", "", () => go("disc", "give")));
-
-  return h("div", { class: "page hub" }, inv, off);
+function missionBox(input) {
+  let i = lsGet("mission-i") % MISSIONS.length;
+  const txt = h("p", {});
+  const paint = () => { txt.textContent = MISSIONS[i].t; };
+  paint();
+  return h("div", { class: "mission" },
+    h("b", { class: "ml" }, ic("sparkles", 18), "Mission secrète"),
+    txt,
+    h("div", { class: "mb" },
+      h("button", { class: "btn clair", onclick: () => { i = (i + 1) % MISSIONS.length; lsSet("mission-i", i); paint(); } }, "Une autre"),
+      h("button", { class: "btn or", onclick: () => { input.value = MISSIONS[i].q; input.focus(); } }, "Utiliser")));
 }
 
-/* ---------- Discussion : conversation ---------- */
-function chatView(giverId, role, title, avatar) {
+function chatView({ giver, role, cls, title, sub = true, avatar, hint, extra, action, back, typing }) {
   const list = h("div", { class: "msgs" });
-  const input = h("input", { placeholder: "Écris un message…", maxLength: 2000, autocomplete: "off" });
-  const col = db.collection("threads").doc(giverId).collection("messages");
+  const input = h("input", { placeholder: hint, maxLength: 2000, autocomplete: "off" });
+  const col = db.collection("threads").doc(giver).collection("messages");
+  const ty = db.collection("threads").doc(giver).collection("typing");
+  const other = role === "giver" ? "receiver" : "giver";
   const els = new Map();
+  const data = new Map();
+  const ecrit = h("div", { class: "ecrit" });
+  const EMOJIS = ["❤️", "😂", "😮", "👏", "🎁"];
+
+  const closePickers = () => list.querySelectorAll(".picker").forEach(p => p.remove());
+  const react = (id, e) => {
+    const cur = ((data.get(id) || {}).reactions || {})[role];
+    col.doc(id).update({ ["reactions." + role]: cur === e ? firebase.firestore.FieldValue.delete() : e })
+      .catch(() => toast("Réaction impossible"));
+  };
+  const openPicker = (el, id) => {
+    closePickers();
+    const p = h("div", { class: "picker" }, EMOJIS.map(e =>
+      h("button", { ariaLabel: e, onclick: ev => { ev.stopPropagation(); p.remove(); react(id, e); } }, e)));
+    el.append(p);
+    setTimeout(() => document.addEventListener("pointerdown", ev => { if (!ev.target.closest(".picker")) closePickers(); }, { once: true }), 0);
+  };
 
   const fill = (el, m) => {
-    const d = m.at ? hhmm(m.at.toDate()) : "";
-    el.querySelector(".h").firstChild.textContent = d;
+    el.querySelector(".h").firstChild.textContent = m.at ? hhmm(m.at.toDate()) : "";
+    el.querySelector(".rxs").replaceChildren(...Object.entries(m.reactions || {}).map(([r, e]) =>
+      h("span", { class: "rx" + (r === role ? " mine" : "") }, e)));
   };
-  const make = m => {
+  const make = (m, id) => {
     const mine = m.from === role;
     const el = h("div", { class: "bulle" + (mine ? " moi" : "") },
       h("span", {}, m.text),
-      h("small", { class: "h" }, "", mine ? h("i", { class: "tk" }, "✓✓") : []));
+      h("small", { class: "h" }, "", mine ? h("i", { class: "tk" }, "✓✓") : []),
+      h("div", { class: "rxs" }));
     fill(el, m);
+    let lp;
+    el.addEventListener("pointerdown", () => { lp = setTimeout(() => openPicker(el, id), 450); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => el.addEventListener(ev, () => clearTimeout(lp)));
+    el.addEventListener("contextmenu", e => { e.preventDefault(); openPicker(el, id); });
+    el.addEventListener("dblclick", () => openPicker(el, id));
     return el;
   };
   const vide = () => h("div", { class: "vide" }, ic("gift"), h("p", {}, "Aucun message. Lance la discussion."));
   list.append(vide());
 
-  state.chatUnsub = col.orderBy("at").onSnapshot(snap => {
+  const unMsgs = col.orderBy("at").onSnapshot(snap => {
     snap.docChanges().forEach(c => {
       const id = c.doc.id;
-      if (c.type === "removed") { const e = els.get(id); if (e) e.remove(); els.delete(id); return; }
+      if (c.type === "removed") { const e = els.get(id); if (e) e.remove(); els.delete(id); data.delete(id); return; }
       const m = c.doc.data({ serverTimestamps: "estimate" });
+      data.set(id, m);
       const el = els.get(id);
       if (el) fill(el, m);
-      else { const n = make(m); els.set(id, n); list.append(n); }
+      else { const n = make(m, id); els.set(id, n); list.append(n); }
     });
     const v = list.querySelector(".vide");
     if (els.size && v) v.remove();
@@ -795,66 +1202,77 @@ function chatView(giverId, role, title, avatar) {
     list.scrollTop = list.scrollHeight;
   });
 
+  let tHide = null, firstT = true, lastTyped = 0;
+  const unTyping = ty.doc(other).onSnapshot(d => {
+    if (firstT) { firstT = false; return; }
+    clearTimeout(tHide);
+    if (d.exists) {
+      ecrit.replaceChildren(typing || "Ton interlocuteur écrit…", h("span", { class: "pts" }, "●●●"));
+      tHide = setTimeout(() => ecrit.replaceChildren(), 4000);
+    } else ecrit.replaceChildren();
+  }, () => {});
+  state.chatUnsub = () => { unMsgs(); unTyping(); clearTimeout(tHide); };
+
+  input.addEventListener("input", () => {
+    const n = Date.now();
+    if (input.value && n - lastTyped > 2500) {
+      lastTyped = n;
+      ty.doc(role).set({ at: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+    }
+  });
+
   const send = async () => {
     const text = input.value.trim();
     if (!text) return;
     input.value = "";
+    lastTyped = 0;
+    ty.doc(role).delete().catch(() => {});
     try { await col.add({ text, from: role, at: firebase.firestore.FieldValue.serverTimestamp() }); }
     catch { toast("Message non envoyé"); input.value = text; }
   };
   input.addEventListener("keydown", e => e.key === "Enter" && send());
 
-  return h("div", { class: "chat" },
-    chatHead(title, true, avatar),
+  const ex = typeof extra === "function" ? extra(input) : extra;
+  return h("div", { class: "chat " + cls },
+    chatHead(title, sub, avatar, { back, action }),
+    ex ? h("div", { class: "bandeau" }, ex) : [],
     list,
+    ecrit,
     h("div", { class: "saisie" }, input, h("button", { class: "btn env", ariaLabel: "Envoyer", onclick: send }, ic("send", 20)))
   );
 }
 
 function pickerView() {
   const others = Object.entries(state.users)
-    .filter(([id]) => id !== state.user.uid)
-    .sort((a, b) => a[1].name.localeCompare(b[1].name));
+    .filter(([id]) => id !== state.user.uid && !state.taken[id])
+    .sort(byName);
 
   const choose = async (id, name) => {
-    if (!confirm(`Confirmer : tu offres à ${name} ? Ce choix est définitif.`)) return;
+    if (!await ask({ titre: `Tu as tiré ${name} ?`, texte: "Vérifie bien le nom tiré au sort : ce choix est définitif et personne d'autre ne pourra choisir cette personne.", ok: "Oui, je lui offre", icone: "gift", couleur: "vert" })) return;
+    const fil = db.collection("threads").doc();
     const batch = db.batch();
-    batch.set(db.collection("threads").doc(state.user.uid), { giver: state.user.uid, receiver: id });
+    batch.set(fil, { receiver: id });
+    batch.set(db.collection("liens").doc(state.user.uid), { thread: fil.id, receiver: id });
+    batch.set(db.collection("taken").doc(id), { at: firebase.firestore.FieldValue.serverTimestamp() });
     batch.update(db.collection("users").doc(state.user.uid), { chosen: true });
-    await batch.commit();
+    try { await batch.commit(); }
+    catch { toast("Cette personne vient d'être choisie par quelqu'un d'autre."); }
   };
 
-  return h("div", { class: "chat" },
+  return h("div", { class: "chat offre" },
     chatHead("Qui offres-tu ?", "Choix définitif", h("span", { class: "av" }, ic("gift", 22))),
     others.length
-      ? h("div", { class: "liste" }, others.map(([id, u]) => h("button", { class: "btn", onclick: () => choose(id, u.name) }, u.name)))
-      : h("div", { class: "vide" }, ic("users", 40), h("p", {}, "Personne d'autre n'est inscrit pour l'instant."))
+      ? h("div", { class: "liste" }, others.map(([id, u]) => h("button", { class: "btn", onclick: () => choose(id, u.name || "Joueur") }, u.name || "Joueur")))
+      : h("div", { class: "vide" }, ic("users", 40), h("p", {}, "Personne de disponible pour l'instant. Les autres participants ont déjà un invisible ou ne sont pas encore inscrits."))
   );
-}
-
-function giveView() {
-  if (state.target === undefined) return h("div", { class: "vide" }, "Chargement…");
-  if (!state.target) return pickerView();
-  return chatView(state.user.uid, "giver", `Tu offres à ${nameOf(state.target)}`, avatarOf(nameOf(state.target)));
-}
-
-function receiveView() {
-  if (state.incoming === undefined) return h("div", { class: "vide" }, "Chargement…");
-  if (!state.incoming) {
-    return h("div", { class: "chat" },
-      chatHead("Ton invisible", true, avatarMask()),
-      h("div", { class: "vide" }, ic("eye-off", 44), h("p", {}, "Ton invisible n'a pas encore ouvert la discussion. Patience…")));
-  }
-  const title = state.shown ? `Ton invisible, c'est ${nameOf(state.incoming)}` : "Ton invisible";
-  return chatView(state.incoming, "receiver", title, state.shown ? avatarOf(nameOf(state.incoming)) : avatarMask());
 }
 
 function prefsOfView() {
   const u = state.users[state.target] || {};
   const nom = nameOf(state.target);
   const w = Array.isArray(u.wishes) ? u.wishes : [];
-  return h("div", { class: "chat" },
-    chatHead("Sa liste de souhaits", `Pour choisir le cadeau de ${nom}`, avatarOf(nom)),
+  return h("div", { class: "chat offre" },
+    chatHead("Sa liste de souhaits", `Pour choisir le cadeau de ${nom}`, avatarOf(nom), { back: () => go("offre") }),
     h("div", { class: "page" },
       h("section", { class: "carte entre colonne" },
         h("h3", {}, `Ce que ${nom} aimerait`),
@@ -863,25 +1281,53 @@ function prefsOfView() {
         u.prefs ? [h("h3", {}, "Notes"), h("p", { class: "texte" }, u.prefs)] : [])));
 }
 
-function discView() {
-  if (state.sub === "receive") return receiveView();
-  if (state.sub === "give") return giveView();
-  if (state.sub === "prefsOf" && state.target) return prefsOfView();
-  return hubView();
+function recuView() {
+  if (state.incoming === undefined) return h("div", { class: "vide" }, "Chargement…");
+  if (!state.incoming) {
+    return h("div", { class: "chat recu" },
+      chatHead("Ton invisible", true, avatarMask()),
+      h("div", { class: "vide" }, ic("eye-off", 44), h("p", {}, "Ton invisible n'a pas encore ouvert la discussion. Patience…")));
+  }
+  const nom = state.shown && state.incomingGiver ? nameOf(state.incomingGiver) : null;
+  return chatView({
+    giver: state.incoming, role: "receiver", cls: "recu",
+    title: nom ? `Ton invisible, c'est ${nom}` : "Ton invisible",
+    avatar: nom ? avatarOf(nom) : avatarMask(),
+    hint: "Écris à ton invisible…",
+    typing: nom ? `${nom} écrit…` : "Ton invisible écrit…",
+    extra: state.revealOpen ? h("div", { class: "duo" }, revealButton()) : guessButton()
+  });
 }
 
-/* ---------- Notifications ---------- */
+function offreView() {
+  if (state.target === undefined) return h("div", { class: "vide" }, "Chargement…");
+  if (!state.target) return pickerView();
+  if (state.sub === "prefs") return prefsOfView();
+  if (!state.giveThread) return h("div", { class: "vide" }, "Chargement…");
+  const nom = nameOf(state.target);
+  return chatView({
+    giver: state.giveThread, role: "giver", cls: "offre",
+    title: `Tu offres à ${nom}`,
+    sub: "Il ou elle ne sait pas que c'est toi",
+    avatar: avatarOf(nom),
+    hint: `Écris à ${nom} (anonyme)…`,
+    typing: `${nom} écrit…`,
+    extra: input => missionBox(input),
+    action: h("button", { class: "icobtn pousse", ariaLabel: "Sa liste de souhaits", onclick: () => go("offre", "prefs") }, ic("star", 20))
+  });
+}
+
 function notifItems() {
   const cleared = lsGet("notifs-clear");
   const vu = lsGet("annonce-vu");
   const items = [];
   state.annonces.forEach(a => items.push({ t: a.at, icon: "megaphone", c: "rouge", title: "Annonce importante", text: a.text, unread: a.at > vu }));
   if (state.msgs.receive && state.msgs.receive.lastOther)
-    items.push({ t: state.msgs.receive.lastOther, icon: "chat", c: "vert", title: "Nouveau message", text: "Ton invisible t'a écrit", unread: state.unread.receive, go: () => go("disc", "receive") });
+    items.push({ t: state.msgs.receive.lastOther, icon: "eye-off", c: "rouge", title: "Message de ton invisible", text: "Ton invisible t'a écrit", unread: state.unread.receive, go: () => go("recu") });
   if (state.msgs.give && state.msgs.give.lastOther)
-    items.push({ t: state.msgs.give.lastOther, icon: "chat", c: "vert", title: "Nouveau message", text: `${nameOf(state.target)} t'a répondu`, unread: state.unread.give, go: () => go("disc", "give") });
+    items.push({ t: state.msgs.give.lastOther, icon: "gift", c: "vert", title: "Réponse à ton cadeau", text: `${nameOf(state.target)} t'a répondu`, unread: state.unread.give, go: () => go("offre") });
   if (state.revealOpen)
-    items.push({ t: state.revealAt ? state.revealAt.getTime() : Date.now(), icon: "sparkles", c: "or", title: "Le dévoilement est ouvert !", text: "Découvre enfin qui est ton invisible.", go: () => go("disc") });
+    items.push({ t: state.revealAt ? state.revealAt.getTime() : Date.now(), icon: "sparkles", c: "or", title: "Le dévoilement est ouvert !", text: "Découvre enfin qui est ton invisible.", go: () => go("recu") });
   else if (state.revealAt && !datePassed() && state.revealAt.getTime() - Date.now() < 3 * 864e5) {
     const r = remaining();
     items.push({ t: state.revealAt.getTime() - 3 * 864e5, icon: "star", c: "or", title: "Le dévoilement approche !", text: r.cj ? `Encore ${r.cj} jour${r.cj > 1 ? "s" : ""} avant la révélation.` : `Plus que ${r.ch} h ${r.cm} min avant la révélation.`, go: () => go("home") });
@@ -903,14 +1349,14 @@ function notifsView() {
         n.unread ? pt() : n.go ? ic("chevron", 18) : []))));
 }
 
-/* ---------- Plus ---------- */
 function rulesView() {
   const steps = [
-    "Dans Discussion, choisis la personne à qui tu offres. Ce choix est définitif.",
+    "Dans Mon cadeau, choisis la personne à qui tu offres. Ce choix est définitif et personne d'autre ne pourra la choisir.",
     "Reste anonyme : ne révèle jamais que tu es son invisible.",
-    "Discute avec ton invisible et complète ta liste de souhaits dans Plus pour l'aider.",
+    "Discute avec ton invisible dans Mon invisible et complète ta liste de souhaits dans Plus pour l'aider.",
+    "Fais ton pari avec le bouton rouge de l'accueil : une fois validé, il est définitif.",
     "Prépare un beau cadeau pour le jour J.",
-    "Le jour du dévoilement, l'organisateur ouvre la révélation : tu découvres qui veillait sur toi."
+    "Le jour du dévoilement, l'organisateur ouvre la révélation : tu découvres qui veillait sur toi, et la liste de ceux qui ont trouvé leur invisible s'affiche."
   ];
   return h("div", { class: "page" },
     entete("Les règles du jeu", () => go("plus")),
@@ -929,8 +1375,8 @@ function wishesView() {
       ? items.map((t, i) => h("div", { class: "souhait" },
           h("span", { class: "etoile" }, ic("gift", 18)),
           h("span", { class: "st" }, t),
-          h("button", { class: "icobtn mini", ariaLabel: "Modifier", onclick: () => {
-            const v = prompt("Modifier le souhait", t);
+          h("button", { class: "icobtn mini", ariaLabel: "Modifier", onclick: async () => {
+            const v = await ask({ titre: "Modifier le souhait", ok: "Enregistrer", icone: "pencil", champ: t });
             if (v !== null && v.trim()) { items[i] = v.trim().slice(0, 80); paint(); persist(); }
           } }, ic("pencil", 16)),
           h("button", { class: "icobtn mini", ariaLabel: "Supprimer", onclick: () => { items.splice(i, 1); paint(); persist(); } }, ic("x", 16))))
@@ -964,50 +1410,150 @@ function wishesView() {
       h("button", { class: "btn clair vertc", onclick: saveNotes }, "Enregistrer les notes")));
 }
 
-async function wipeThread(id) {
-  const ms = await db.collection("threads").doc(id).collection("messages").get();
+function guessView() {
+  const locked = state.revealOpen || !!state.myGuess;
+  const others = Object.entries(state.users).filter(([id]) => id !== state.user.uid).sort(byName);
+  const ref = db.collection("guesses").doc(state.user.uid);
+  const pari = async (id, name) => {
+    if (!await ask({ titre: `Ton invisible, c'est ${name} ?`, texte: "Ton pari sera définitif, tu ne pourras plus le changer.", ok: "Valider mon pari", icone: "search" })) return;
+    ref.set({ pick: id, at: firebase.firestore.FieldValue.serverTimestamp() })
+      .then(() => toast("Pari enregistré")).catch(() => toast("Pari impossible"));
+  };
+  const intro = state.myGuess ? "Ton pari est enregistré, il ne peut plus être modifié. Personne ne le voit avant le dévoilement."
+    : state.revealOpen ? "Le dévoilement est ouvert : les paris sont fermés."
+    : "Qui veille sur toi en secret ? Choisis bien : ton pari est définitif. Personne ne le voit avant le dévoilement.";
+
+  return h("div", { class: "page" },
+    entete("Devine ton invisible", () => go("plus")),
+    h("section", { class: "carte entre colonne" },
+      h("p", { class: "texte" }, intro),
+      state.myGuess ? h("p", { class: "verdict" }, `Ton pari : ${nameOf(state.myGuess)}`) : [],
+      others.length
+        ? h("div", { class: "liste2" }, others.map(([id, u]) =>
+            h("button", { class: "btn " + (state.myGuess === id ? "or" : "clair vertc"), disabled: locked, onclick: () => pari(id, u.name || "Joueur") }, u.name || "Joueur")))
+        : h("p", { class: "texte gris" }, "Personne d'autre n'est inscrit pour l'instant.")));
+}
+
+function resultsView() {
+  const body = h("section", { class: "carte entre colonne" });
+  const page = h("div", { class: "page" }, entete("Ils ont trouvé", () => go("plus")), body);
+  if (!state.revealOpen) {
+    body.append(h("p", { class: "texte gris" }, "La liste apparaît quand l'organisateur ouvre le dévoilement."));
+    return page;
+  }
+  body.append(h("p", { class: "texte gris" }, "Chargement…"));
+  Promise.all([db.collection("liens").get(), db.collection("guesses").get()]).then(([ls, gs]) => {
+    const pick = {};
+    gs.forEach(d => { pick[d.id] = d.data().pick; });
+    const win = ls.docs.map(d => ({ giver: d.id, receiver: d.data().receiver })).filter(r => r.receiver && pick[r.receiver] === r.giver);
+    body.replaceChildren(win.length
+      ? h("div", { class: "colonne" },
+          h("p", { class: "texte gris" }, `${win.length} participant${win.length > 1 ? "s ont" : " a"} deviné son invisible.`),
+          ...win.map(r => h("div", { class: "ligne" }, h("span", { class: "nom" }, `${nameOf(r.receiver)} a trouvé ${nameOf(r.giver)}`), ic("tick", 20))))
+      : h("p", { class: "texte gris" }, "Personne n'a trouvé son invisible. Les invisibles ont bien joué !"));
+  }).catch(() => body.replaceChildren(h("p", { class: "texte gris" }, "Impossible de charger la liste. Vérifie les règles Firestore.")));
+  return page;
+}
+
+async function wipeThread(tid) {
+  const ref = db.collection("threads").doc(tid);
+  const [ms, ty] = await Promise.all([ref.collection("messages").get(), ref.collection("typing").get()]);
   let b = db.batch(), n = 0;
-  for (const d of ms.docs) {
+  for (const d of [...ms.docs, ...ty.docs]) {
     b.delete(d.ref);
     if (++n === 450) { await b.commit(); b = db.batch(); n = 0; }
   }
-  b.delete(db.collection("threads").doc(id));
+  b.delete(ref);
+  await b.commit();
+}
+
+// Annule le choix d'un donneur : fil, lien secret et case "déjà choisi"
+async function wipeGiver(uid) {
+  const l = await db.collection("liens").doc(uid).get();
+  if (!l.exists) return;
+  const { thread, receiver } = l.data();
+  if (thread) await wipeThread(thread);
+  const b = db.batch();
+  if (receiver) b.delete(db.collection("taken").doc(receiver));
+  b.delete(l.ref);
   await b.commit();
 }
 
 async function removeUser(uid) {
-  await wipeThread(uid);
-  const inc = await db.collection("threads").where("receiver", "==", uid).get();
+  await wipeGiver(uid);
+  const inc = await db.collection("liens").where("receiver", "==", uid).get();
   for (const d of inc.docs) {
-    await wipeThread(d.id);
+    await wipeGiver(d.id);
     await db.collection("users").doc(d.id).update({ chosen: false }).catch(() => {});
   }
+  await db.collection("guesses").doc(uid).delete().catch(() => {});
   await db.collection("users").doc(uid).delete();
 }
 
 async function wipeAll() {
+  const ls = await db.collection("liens").get();
+  for (const d of ls.docs) await wipeGiver(d.id);
   const ths = await db.collection("threads").get();
   for (const d of ths.docs) await wipeThread(d.id);
-  const us = await db.collection("users").get();
+  const [gs, tk, us] = await Promise.all([db.collection("guesses").get(), db.collection("taken").get(), db.collection("users").get()]);
   const b = db.batch();
-  us.docs.forEach(d => { if (d.id === state.user.uid) b.update(d.ref, { chosen: false }); else b.delete(d.ref); });
+  [...gs.docs, ...tk.docs].forEach(d => b.delete(d.ref));
+  us.docs.forEach(d => { if (d.id === state.user.uid) b.update(d.ref, { chosen: false, portes: [] }); else b.delete(d.ref); });
   await b.commit();
 }
 
-function orgaView() {
-  const input = h("input", { type: "datetime-local" });
-  if (state.revealAt) input.value = toLocalInput(state.revealAt);
-  const annonce = h("input", { placeholder: "Message pour tout le monde…", maxLength: 200 });
+async function resetCode(id, nom) {
+  if (!await ask({ titre: `Nouveau code pour ${nom} ?`, texte: "Son ancien code ne fonctionnera plus. Tu recevras un code provisoire à lui transmettre.", ok: "Réinitialiser", icone: "key", couleur: "or" })) return;
+  toast("Réinitialisation…");
+  try {
+    const r = await firebase.functions().httpsCallable("resetCode")({ uid: id });
+    await ask({ titre: `Code provisoire de ${nom}`, texte: `Code : ${r.data.code}. Transmets-le-lui : il devra choisir son propre code à sa prochaine connexion.`, ok: "C'est noté", icone: "key", couleur: "vert" });
+  } catch (e) {
+    toast(e && e.message ? "Échec : " + e.message : "Réinitialisation impossible");
+  }
+}
 
-  const save = () => input.value && eventRef.set({ revealAt: firebase.firestore.Timestamp.fromDate(new Date(input.value)) }, { merge: true });
-  const clear = () => eventRef.set({ revealAt: null }, { merge: true });
-  const toggle = () => {
-    const question = state.revealOpen ? "Verrouiller le dévoilement ?" : "Activer le dévoilement ? Tout le monde pourra découvrir son invisible.";
-    if (confirm(question)) eventRef.set({ revealOpen: !state.revealOpen }, { merge: true });
+async function changeCode(force = false) {
+  const nouveau = await ask({ titre: force ? "Choisis ton nouveau code" : "Changer mon code", texte: force ? "L'organisateur t'a donné un code provisoire. Choisis maintenant ton propre code (6 caractères min.)." : "6 caractères minimum. Majuscules et minuscules comptent.", ok: "Enregistrer", icone: "key", champ: "", type: "password" });
+  if (nouveau === null) return force ? changeCode(true) : undefined;
+  if (nouveau.length < 6) { toast("Le code doit faire 6 caractères minimum"); return changeCode(force); }
+  try {
+    await auth.currentUser.updatePassword(nouveau);
+    await db.collection("users").doc(state.user.uid).update({ codeTemp: false }).catch(() => {});
+    toast("Code enregistré");
+  } catch (e) {
+    if (e.code === "auth/requires-recent-login") { toast("Reconnecte-toi puis réessaie."); auth.signOut(); }
+    else { toast("Changement impossible"); if (force) changeCode(true); }
+  }
+}
+
+function orgaView() {
+  const input = h("input", { type: "datetime-local", min: toLocalInput(new Date()) });
+  if (state.revealAt) input.value = toLocalInput(state.revealAt);
+  const annonce = h("input", { placeholder: "Écris ton message…", maxLength: 200 });
+
+  const save = () => {
+    if (!input.value) return toast("Choisis d'abord une date");
+    const rev = new Date(input.value);
+    if (rev <= new Date()) return toast("Choisis une date dans le futur");
+    const auj = new Date(); auj.setHours(0, 0, 0, 0);
+    const maj = { revealAt: firebase.firestore.Timestamp.fromDate(rev) };
+    if (!state.debut) maj.debut = firebase.firestore.Timestamp.fromDate(auj);
+    eventRef.set(maj, { merge: true })
+      .then(() => toast("Date enregistrée")).catch(() => toast("Enregistrement impossible"));
+  };
+  const clear = () => eventRef.set({ revealAt: null, debut: null }, { merge: true }).then(() => toast("Date retirée")).catch(() => toast("Action impossible"));
+  const toggle = async () => {
+    const ouvert = state.revealOpen;
+    const oui = await ask(ouvert
+      ? { titre: "Verrouiller le dévoilement ?", texte: "Plus personne ne pourra découvrir son invisible.", ok: "Verrouiller", icone: "lock", couleur: "rouge" }
+      : { titre: "Ouvrir le dévoilement ?", texte: "Tout le monde pourra découvrir son invisible.", ok: "Ouvrir", icone: "unlock", couleur: "vert" });
+    if (oui) eventRef.set({ revealOpen: !ouvert }, { merge: true });
   };
   const sendAnnonce = async () => {
     const text = annonce.value.trim();
-    if (!text || !confirm("Envoyer cette annonce à tout le monde ?")) return;
+    if (!text) return;
+    if (!await ask({ titre: "Envoyer cette annonce ?", texte: text, ok: "Envoyer à tous", icone: "megaphone" })) return;
     await db.collection("annonces").add({ text, at: firebase.firestore.FieldValue.serverTimestamp() });
     annonce.value = "";
     toast("Annonce envoyée");
@@ -1016,50 +1562,75 @@ function orgaView() {
     toast("Suppression en cours…");
     return p.then(() => toast(ok)).catch(() => toast("Échec : vérifie les règles Firestore"));
   };
-  const delOne = (id, nom) => {
-    if (confirm(`Retirer ${nom} du jeu ? Ses discussions seront supprimées.`)) busy(removeUser(id), `${nom} a été retiré`);
+  const delOne = async (id, nom) => {
+    if (await ask({ titre: `Retirer ${nom} ?`, texte: "Ses discussions seront supprimées.", ok: "Retirer", icone: "trash", couleur: "rouge", danger: true }))
+      busy(removeUser(id), `${nom} a été retiré`);
   };
-  const delAll = () => {
-    if (confirm("Vider TOUS les participants ? Leurs discussions et leurs choix seront supprimés. C'est définitif.") && confirm("Dernière confirmation : tout vider ?"))
+  const delAll = async () => {
+    if (!await ask({ titre: "Vider tous les participants ?", texte: "Leurs discussions et leurs choix seront supprimés. C'est définitif.", ok: "Continuer", icone: "trash", couleur: "rouge", danger: true })) return;
+    if (await ask({ titre: "Dernière confirmation", texte: "Tout sera effacé, sans retour possible.", ok: "Tout vider", icone: "trash", couleur: "rouge", danger: true }))
       busy(wipeAll(), "Participants vidés");
   };
 
-  const users = Object.entries(state.users).sort((a, b) => a[1].name.localeCompare(b[1].name));
-  const pending = users.filter(([, u]) => !u.chosen).length;
+  const users = Object.entries(state.users).sort(byName);
+  const choisis = users.filter(([, u]) => u.chosen).length;
+  const pct = users.length ? Math.round(choisis / users.length * 100) : 0;
+  const ouvert = state.revealOpen;
+  const stat = (n, label) => h("div", { class: "stat" }, h("b", {}, String(n)), h("span", {}, label));
+  const tete = (ico, c, titre, sous, droite) => h("div", { class: "oh" }, rond(ico, c),
+    h("div", { class: "nt" }, h("b", {}, titre), h("span", {}, sous)), droite || []);
+
+  const devoilement = h("section", { class: "carte entre", style: "--i:0" },
+    tete(ouvert ? "unlock" : "lock", "vert", "Dévoilement", ouvert ? "Chacun peut découvrir son invisible" : "Les invisibles restent cachés",
+      h("span", { class: "chip " + (ouvert ? "ok" : "off") }, ic(ouvert ? "unlock" : "lock", 14), ouvert ? "Ouvert" : "Verrouillé")),
+    h("button", { class: ouvert ? "btn clair danger" : "btn", onclick: toggle },
+      ic(ouvert ? "lock" : "unlock", 20), ouvert ? "Verrouiller le dévoilement" : "Ouvrir le dévoilement"));
+
+  const date = h("section", { class: "carte entre", style: "--i:1" },
+    tete("calendar", "rouge", "Date de révélation", "Lance le compte à rebours et le calendrier"),
+    h("p", { class: "dateg" }, state.revealAt ? dateText(state.revealAt) : "Aucune date définie"),
+    input,
+    h("div", { class: "duo2" },
+      h("button", { class: "btn", onclick: save }, "Enregistrer"),
+      h("button", { class: "btn clair vertc", onclick: clear }, "Retirer")));
+
+  const annonces = h("section", { class: "carte entre", style: "--i:2" },
+    tete("megaphone", "or", "Annonces", "Envoyées à tous les participants"),
+    annonce,
+    h("button", { class: "btn", onclick: sendAnnonce }, ic("megaphone", 20), "Envoyer à tous"),
+    state.annonces.slice(0, 3).map(a => h("div", { class: "ann" }, h("span", {}, a.text), h("small", {}, when(a.at)))));
+
+  const participants = h("section", { class: "carte entre", style: "--i:3" },
+    tete("users", "vert", "Participants", `${users.length} inscrit${users.length > 1 ? "s" : ""}`),
+    users.length ? users.map(([id, u]) => h("div", { class: "pers" },
+      avatarOf(u.name),
+      h("div", { class: "nt" }, h("b", {}, u.name || "Joueur", id === state.user.uid ? h("small", {}, " (toi)") : [])),
+      h("span", { class: "chip " + (u.chosen ? "ok" : "att") }, ic(u.chosen ? "tick" : "clock", 14), u.chosen ? "A choisi" : "En attente"),
+      id === state.user.uid ? [] : [
+        h("button", { class: "icobtn mini", ariaLabel: `Nouveau code pour ${u.name || "Joueur"}`, onclick: () => resetCode(id, u.name || "Joueur") }, ic("key", 16)),
+        h("button", { class: "icobtn mini", ariaLabel: `Retirer ${u.name || "Joueur"}`, onclick: () => delOne(id, u.name || "Joueur") }, ic("trash", 16))]))
+      : h("p", { class: "texte gris" }, "Personne n'est encore inscrit."));
+
+  const danger = h("section", { class: "carte danger entre", style: "--i:4" },
+    tete("trash", "rouge", "Zone sensible", "Action définitive"),
+    h("button", { class: "btn clair danger", onclick: delAll }, ic("trash", 20), "Vider tous les participants"));
 
   return h("div", { class: "page orga" },
     h("div", { class: "large" }, entete("Espace organisateur", () => go("plus"))),
-    h("section", { class: "carte colonne entre", style: "--i:0" },
-      h("div", { class: "rang" }, rond("calendar", "rouge"),
-        h("div", { class: "nt" }, h("b", {}, "Date de l'événement"), h("span", {}, state.revealAt ? dateText(state.revealAt) : "À définir")),
-        deco("tree", "mini")),
-      input,
-      h("button", { class: "btn", onclick: save }, "Enregistrer la date"),
-      h("button", { class: "btn clair", onclick: clear }, "Retirer la date")),
-    h("section", { class: "carte colonne entre", style: "--i:1" },
-      h("div", { class: "rang" }, rond(state.revealOpen ? "unlock" : "lock", "vert"),
-        h("div", { class: "nt" }, h("b", {}, "Dévoilement"), h("span", {}, state.revealOpen ? "Ouvert : tout le monde peut découvrir" : "Verrouillé pour l'instant"))),
-      h("button", { class: state.revealOpen ? "btn clair" : "btn vert", onclick: toggle },
-        ic(state.revealOpen ? "lock" : "unlock", 20), state.revealOpen ? "Verrouiller le dévoilement" : "Ouvrir le dévoilement")),
-    h("section", { class: "carte colonne entre", style: "--i:2" },
-      h("div", { class: "rang" }, rond("megaphone", "or"), h("div", { class: "nt" }, h("b", {}, "Annonces"), h("span", {}, "Envoyées à tout le monde"))),
-      annonce,
-      h("button", { class: "btn", onclick: sendAnnonce }, ic("megaphone", 20), "Envoyer à tous"),
-      state.annonces.slice(0, 3).map(a => h("div", { class: "ligne" }, h("span", {}, a.text), h("small", {}, when(a.at))))),
-    h("section", { class: "carte colonne entre", style: "--i:3" },
-      h("div", { class: "rang" }, rond("users", "vert"),
-        h("div", { class: "nt" }, h("b", {}, "Participants"), h("span", {}, `${users.length} inscrit${users.length > 1 ? "s" : ""} · ${pending} n'ont pas encore choisi`))),
-      users.map(([id, u]) => h("div", { class: "ligne" },
-        h("span", { class: "nom" }, u.name, id === state.user.uid ? h("small", {}, " (toi)") : []),
-        h("span", { class: u.chosen ? "ok" : "att" }, ic(u.chosen ? "check" : "clock", 18), u.chosen ? "a choisi" : "en attente"),
-        id === state.user.uid ? [] : h("button", { class: "icobtn mini", ariaLabel: `Retirer ${u.name}`, onclick: () => delOne(id, u.name) }, ic("trash", 16)))),
-      h("button", { class: "btn clair", onclick: delAll }, ic("trash", 20), "Vider tous les participants"))
-  );
+    h("div", { class: "stats large" },
+      stat(users.length, "Inscrits"), stat(choisis, "Ont choisi"), stat(users.length - choisis, "En attente"), stat(state.guessCount ?? "–", "Paris faits")),
+    h("div", { class: "suivi large" },
+      h("div", { class: "oh" }, h("span", {}, "Tirage au sort"), h("span", { class: "pousse" }, `${choisis} / ${users.length} ont choisi`)),
+      h("div", { class: "barre" }, h("i", { style: `width:${pct}%` }))),
+    h("div", { class: "col" }, devoilement, date, annonces),
+    h("div", { class: "col" }, participants, danger));
 }
 
 function plusView() {
   if (state.sub === "rules") return rulesView();
   if (state.sub === "wishes") return wishesView();
+  if (state.sub === "guess") return guessView();
+  if (state.sub === "results") return resultsView();
   if (state.sub === "orga" && state.isOrga) return orgaView();
   const row = (ico, c, titre, sous, fn, i) =>
     h("button", { class: "carte rang entre", style: `--i:${i}`, onclick: fn },
@@ -1067,17 +1638,20 @@ function plusView() {
   return h("div", { class: "page plus" },
     h("section", { class: "carte rang profil entre", style: "--i:0" },
       avatarOf(state.user.name),
-      h("div", { class: "nt" }, h("b", {}, state.user.name), h("span", {}, state.isOrga ? "Organisateur" : "Participant"))),
+      h("div", { class: "nt" }, h("b", {}, state.user.name || "Joueur"), h("span", {}, state.isOrga ? "Organisateur" : "Participant"))),
     row("info", "vert", "Les règles du jeu", "Comment ça marche", () => go("plus", "rules"), 1),
-    row("star", "or", "Ma liste de souhaits", "Aide ton invisible à bien choisir", () => go("plus", "wishes"), 2),
-    state.isOrga ? row("crown", "rouge", "Espace organisateur", "Date, dévoilement, annonces, participants", () => go("plus", "orga"), 3) : [],
-    h("button", { class: "btn clair entre", style: "--i:4", onclick: () => auth.signOut() }, ic("logout", 20), "Quitter"));
+    row("search", "or", "Devine ton invisible", state.myGuess ? `Ton pari : ${nameOf(state.myGuess)}` : "Fais ton pari", () => go("plus", "guess"), 2),
+    state.revealOpen ? row("crown", "rouge", "Ils ont trouvé", "Ceux qui ont deviné leur invisible", () => go("plus", "results"), 3) : [],
+    row("star", "or", "Ma liste de souhaits", "Aide ton invisible à bien choisir", () => go("plus", "wishes"), 4),
+    row("key", "vert", "Changer mon code", "Ton code secret de connexion", () => changeCode(), 5),
+    state.isOrga ? row("crown", "rouge", "Espace organisateur", "Date, dévoilement, annonces, participants", () => go("plus", "orga"), 5) : [],
+    h("button", { class: "btn clair entre", style: "--i:6", onclick: () => auth.signOut() }, ic("logout", 20), "Quitter"));
 }
 
-/* ---------- Affichage ---------- */
 const tabsList = () => [
   ["home", "tree", "Accueil"],
-  ["disc", "chat", "Discussion"],
+  ["recu", "eye-off", "Mon invisible"],
+  ["offre", "gift", "Mon cadeau"],
   ["notifs", "bell", "Notifs"],
   ["plus", "sliders", "Plus"]
 ];
@@ -1089,33 +1663,6 @@ const navBtn = ([id, ico, label]) => {
   return b;
 };
 
-function openDrawer() {
-  const esc = e => { if (e.key === "Escape") close(); };
-  const close = () => {
-    bg.classList.remove("open");
-    panel.classList.remove("open");
-    document.removeEventListener("keydown", esc);
-    setTimeout(() => { bg.remove(); panel.remove(); }, 300);
-  };
-  const link = (ico, label, fn) => h("button", { onclick: () => { close(); fn(); } }, ic(ico, 22), label);
-  const bg = h("div", { class: "drawer-bg", onclick: close });
-  const panel = h("aside", { class: "drawer" },
-    h("div", { class: "drawer-t" }, brand(), h("button", { class: "icobtn", ariaLabel: "Fermer le menu", onclick: close }, ic("x", 20))),
-    h("nav", {},
-      link("tree", "Accueil", () => go("home")),
-      link("chat", "Discussion", () => go("disc")),
-      link("bell", "Notifs", () => go("notifs")),
-      link("gift", "Ma liste de souhaits", () => go("plus", "wishes")),
-      link("info", "Règles du jeu", () => go("plus", "rules")),
-      state.isOrga ? link("crown", "Espace organisateur", () => go("plus", "orga")) : [],
-      link("sliders", "Plus", () => go("plus"))),
-    h("div", { class: "drawer-b" }, h("span", {}, state.user.name),
-      h("button", { class: "btn clair", onclick: () => { close(); auth.signOut(); } }, ic("logout", 18), "Quitter")));
-  document.body.append(bg, panel);
-  document.addEventListener("keydown", esc);
-  requestAnimationFrame(() => { bg.classList.add("open"); panel.classList.add("open"); });
-}
-
 function render() {
   if (state.chatUnsub) state.chatUnsub();
   state.chatUnsub = null;
@@ -1123,7 +1670,7 @@ function render() {
 
   if (!state.user) return root.replaceChildren(loginView());
 
-  const views = { home: homeView, disc: discView, notifs: notifsView, plus: plusView };
+  const views = { home: homeView, recu: recuView, offre: offreView, notifs: notifsView, plus: plusView };
   const bell = h("button", { class: "icobtn bell", ariaLabel: "Notifications", onclick: () => go("notifs") }, ic("bell", 22));
 
   root.replaceChildren(
@@ -1131,10 +1678,11 @@ function render() {
       h("aside", { class: "side" },
         brand(),
         h("nav", {}, tabsList().map(navBtn)),
+        h("div", { class: "side-tree" }, deco("tree"), h("p", {}, "Les Invisibles, c'est plus qu'un jeu…")),
         h("div", { class: "moi" }, h("span", {}, state.user.name),
           h("button", { onclick: () => auth.signOut() }, ic("logout", 16), "Quitter"))),
       h("header", { class: "top" },
-        h("div", { class: "tl" }, h("button", { class: "icobtn", ariaLabel: "Ouvrir le menu", onclick: openDrawer }, ic("menu", 22)), brand()),
+        brand(),
         bell),
       h("main", { class: "main" }, views[state.tab]()),
       h("nav", { class: "tabs" }, tabsList().map(navBtn)))
@@ -1146,9 +1694,9 @@ function stop() {
   state.unsubs.forEach(u => u());
   Object.values(state.watchers).forEach(u => u());
   Object.assign(state, {
-    unsubs: [], users: {}, target: undefined, incoming: undefined,
-    revealAt: null, revealOpen: false, passed: false, shown: false, tab: "home", sub: null, seenMe: false, isOrga: false,
-    annonce: null, annonces: [], unread: {}, msgs: {}, watchers: {}
+    unsubs: [], users: {}, taken: {}, target: undefined, incoming: undefined, giveThread: null, incomingGiver: null,
+    codeAsked: false, revealAt: null, debut: null, revealOpen: false, passed: false, shown: false, tab: "home", sub: null, seenMe: false, isOrga: false,
+    annonce: null, annonces: [], unread: {}, msgs: {}, watchers: {}, myGuess: undefined, guessCount: null
   });
 }
 
@@ -1175,9 +1723,16 @@ auth.onAuthStateChanged(async u => {
     return render();
   }
 
-  const snap = await db.collection("users").doc(u.uid).get();
-  state.user = { uid: u.uid, name: snap.exists ? snap.data().name : "Moi" };
   state.isOrga = u.email === emailOf(ORGANISATEUR);
+  const ref = db.collection("users").doc(u.uid);
+  const snap = await ref.get();
+  const saved = snap.exists ? snap.data().name : "";
+  const name = saved || fallbackName(u);
+  if (state.isOrga) {
+    if (!snap.exists) await ref.set({ name, chosen: false }).catch(() => {});
+    else if (!saved) await ref.update({ name }).catch(() => {});
+  }
+  state.user = { uid: u.uid, name };
 
   let premier = true;
   state.unsubs.push(
@@ -1194,6 +1749,7 @@ auth.onAuthStateChanged(async u => {
     eventRef.onSnapshot(d => {
       const data = d.exists ? d.data() : {};
       state.revealAt = data.revealAt ? data.revealAt.toDate() : null;
+      state.debut = data.debut ? data.debut.toDate() : null;
       state.revealOpen = data.revealOpen === true;
       state.passed = datePassed();
       renderSafe();
@@ -1203,28 +1759,47 @@ auth.onAuthStateChanged(async u => {
       const moi = state.users[u.uid];
       if (moi) {
         state.seenMe = true;
-        if (moi.name !== state.user.name) { state.user.name = moi.name; renderSafe(); return; }
+        if (moi.codeTemp === true && !state.codeAsked) { state.codeAsked = true; changeCode(true); }
+        if (moi.name && moi.name !== state.user.name) { state.user.name = moi.name; renderSafe(); return; }
       } else if (state.seenMe) {
         toast("Le jeu a été réinitialisé. Reconnecte-toi.");
         auth.signOut();
         return;
       }
-      if (state.tab === "disc" || state.tab === "plus") renderSafe();
+      if (state.tab === "offre" || state.tab === "plus" || state.tab === "home") renderSafe();
     }),
-    db.collection("threads").doc(u.uid).onSnapshot(d => {
+    db.collection("taken").onSnapshot(s => {
+      state.taken = Object.fromEntries(s.docs.map(d => [d.id, true]));
+      if (state.tab === "offre" && !state.target) renderSafe();
+    }, () => {}),
+    db.collection("liens").doc(u.uid).onSnapshot(d => {
       const target = d.exists ? d.data().receiver : null;
-      if (target !== state.target) { state.target = target; watch("give", target ? u.uid : null, "receiver"); render(); }
-    }),
+      const fil = d.exists ? d.data().thread : null;
+      if (target !== state.target || fil !== state.giveThread) {
+        state.target = target;
+        state.giveThread = fil;
+        watch("give", fil, "receiver");
+        render();
+      }
+    }, () => { state.target = null; render(); }),
     db.collection("threads").where("receiver", "==", u.uid).onSnapshot(s => {
       const id = s.docs[0] ? s.docs[0].id : null;
-      if (id !== state.incoming) { state.incoming = id; watch("receive", id, "giver"); render(); }
-    })
+      if (id !== state.incoming) { state.incoming = id; state.incomingGiver = null; watch("receive", id, "giver"); render(); }
+    }),
+    ...(state.isOrga ? [db.collection("guesses").onSnapshot(s => {
+      state.guessCount = s.size;
+      if (state.tab === "plus" && state.sub === "orga") renderSafe();
+    }, () => {})] : []),
+    db.collection("guesses").doc(u.uid).onSnapshot(d => {
+      state.myGuess = d.exists ? d.data().pick : null;
+      if (state.tab === "plus" || state.tab === "home") renderSafe();
+    }, () => { state.myGuess = null; })
   );
   render();
 });
 
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && state.user) markRead(state.tab === "disc" ? state.sub : state.tab);
+  if (!document.hidden && state.user) markRead(viewKey());
 });
 
 render();
