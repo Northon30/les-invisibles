@@ -1488,6 +1488,13 @@ async function removeUser(uid) {
   }
   await db.collection("guesses").doc(uid).delete().catch(() => {});
   await db.collection("users").doc(uid).delete();
+  await supprimerComptes({ uid });
+}
+
+// Supprime aussi les comptes de connexion (Authentication) via la Cloud Function
+async function supprimerComptes(data) {
+  try { await firebase.functions().httpsCallable("supprimerComptes")(data); }
+  catch { toast("Profils effacés, mais pas les comptes de connexion : supprime-les dans Authentication.", 6000); }
 }
 
 async function wipeAll() {
@@ -1500,6 +1507,7 @@ async function wipeAll() {
   [...gs.docs, ...tk.docs].forEach(d => b.delete(d.ref));
   us.docs.forEach(d => { if (d.id === state.user.uid) b.update(d.ref, { chosen: false, portes: [] }); else b.delete(d.ref); });
   await b.commit();
+  await supprimerComptes({ tous: true });
 }
 
 async function resetCode(id, nom) {
@@ -1563,11 +1571,11 @@ function orgaView() {
     return p.then(() => toast(ok)).catch(() => toast("Échec : vérifie les règles Firestore"));
   };
   const delOne = async (id, nom) => {
-    if (await ask({ titre: `Retirer ${nom} ?`, texte: "Ses discussions seront supprimées.", ok: "Retirer", icone: "trash", couleur: "rouge", danger: true }))
+    if (await ask({ titre: `Retirer ${nom} ?`, texte: "Son compte et ses discussions seront supprimés. Son prénom redeviendra libre.", ok: "Retirer", icone: "trash", couleur: "rouge", danger: true }))
       busy(removeUser(id), `${nom} a été retiré`);
   };
   const delAll = async () => {
-    if (!await ask({ titre: "Vider tous les participants ?", texte: "Leurs discussions et leurs choix seront supprimés. C'est définitif.", ok: "Continuer", icone: "trash", couleur: "rouge", danger: true })) return;
+    if (!await ask({ titre: "Vider tous les participants ?", texte: "Leurs comptes, discussions et choix seront supprimés (sauf le tien). Leurs prénoms redeviendront libres. C'est définitif.", ok: "Continuer", icone: "trash", couleur: "rouge", danger: true })) return;
     if (await ask({ titre: "Dernière confirmation", texte: "Tout sera effacé, sans retour possible.", ok: "Tout vider", icone: "trash", couleur: "rouge", danger: true }))
       busy(wipeAll(), "Participants vidés");
   };
