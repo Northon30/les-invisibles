@@ -45,6 +45,9 @@ textarea:focus{border-color:var(--or);box-shadow:0 0 0 4px #f4c64f33}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.5;cursor:default}
+.btn.charge,.btn.charge:disabled{opacity:1;cursor:progress;filter:saturate(.85)}
+.btn .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid #ffffff55;border-top-color:#fff;animation:tourne .8s linear infinite;flex:none}
+.formulaire input:disabled{opacity:.6}
 .btn.clair{background:transparent;color:var(--or);border:2px solid var(--or);box-shadow:none}
 .btn.clair::after,.btn.env::after,.btn.env2::after{display:none}
 .btn.or{background:linear-gradient(#ffd96b,#e0a82e);color:#3a2600;box-shadow:0 8px 20px #f4c64f44,inset 0 1px 0 #fff9;animation:lueur 1.8s infinite}
@@ -943,7 +946,7 @@ const guessButton = () =>
   h("button", { class: "btn clair", onclick: () => go("plus", "guess") }, ic("search", 20),
     state.myGuess ? `Mon pari : ${nameOf(state.myGuess)}` : "Deviner mon invisible");
 
-async function enter(name, code) {
+async function enter(name, code, etape = () => {}) {
   const email = emailOf(name);
   if (email.startsWith("@")) throw { code: "auth/invalid-email" };
   let cred;
@@ -953,6 +956,7 @@ async function enter(name, code) {
     const echec = ["auth/invalid-credential", "auth/invalid-login-credentials", "auth/wrong-password", "auth/user-not-found"];
     if (!echec.includes(e.code)) throw e;
     try {
+      etape("Création de ton compte…");
       cred = await auth.createUserWithEmailAndPassword(email, code);
     } catch (e2) {
       throw e2.code === "auth/email-already-in-use" ? { code: "deja-pris" } : e2;
@@ -967,15 +971,37 @@ function loginView() {
   const name = h("input", { placeholder: "Ton prénom", autocomplete: "given-name" });
   const code = h("input", { type: "password", placeholder: "Ton code secret" });
   const err = h("div", { class: "err" });
+  const label = h("span", {}, "Entrer dans le jeu");
+  const icone = ic("arrow");
+  const bouton = h("button", { class: "btn" }, label, icone);
+  let enCours = false;
+
+  const charge = (oui, texte) => {
+    enCours = oui;
+    bouton.disabled = name.disabled = code.disabled = oui;
+    bouton.classList.toggle("charge", oui);
+    bouton.setAttribute("aria-busy", String(oui));
+    label.textContent = oui ? texte : "Entrer dans le jeu";
+    bouton.replaceChildren(...(oui ? [h("span", { class: "spin" }), label] : [label, icone]));
+  };
+
   const submit = async () => {
+    if (enCours) return;
     err.textContent = "";
-    if (!name.value.trim() || !code.value) return;
+    if (!name.value.trim()) { err.textContent = "Entre ton prénom"; return name.focus(); }
+    if (!code.value) { err.textContent = "Entre ton code secret"; return code.focus(); }
+    charge(true, "Connexion…");
     try {
-      await enter(name.value, code.value);
+      await enter(name.value, code.value, t => { label.textContent = t; });
+      label.textContent = "Ouverture du jeu…";
     } catch (e) {
+      charge(false);
       err.textContent = errors[e.code] || "Connexion impossible";
+      code.focus();
     }
   };
+  bouton.addEventListener("click", submit);
+  name.addEventListener("keydown", e => e.key === "Enter" && code.focus());
   code.addEventListener("keydown", e => e.key === "Enter" && submit());
   return h("div", { class: "login" },
     h("div", { class: "login-in" },
@@ -988,7 +1014,7 @@ function loginView() {
         h("div", { class: "champ" }, ic("key"), code),
         h("p", { class: "aide" }, "Première fois ? Choisis un code secret (6 caractères min.). Majuscules et minuscules comptent pour le code, pas pour le prénom."),
         err,
-        h("button", { class: "btn", onclick: submit }, "Entrer dans le jeu", ic("arrow")),
+        bouton,
         deco("gift", "g1"), deco("tree", "g2")
       )
     )
